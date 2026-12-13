@@ -82,6 +82,9 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
   and 6` can give 1 or 6.
 - **A rule is a line of its own**, and only in a word: it ends the word.
 - **`HAND` and `hand` are two names.** In a body, the capitals are what the word was given.
+- **Two files with a word written alike** stop a line that either reads: choose with
+  `(2 + 5 from lib/math)`, `from lib/math:` over lines, or `prefer lib/math` before them
+  (`use lib/statements`).
 
 ## Tools
 

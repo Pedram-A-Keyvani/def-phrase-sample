@@ -56,6 +56,7 @@ only [a few of its own](../deflang-c/README.md#keywords).
 | `naming` | [Which word reads a line](#which-word-reads-a-line) |
 | `[inside NAMES]` | [Which word reads a line](#which-word-reads-a-line) |
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
+| `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
 | `answers` | [the compiler's README](../deflang-c/README.md#questions-answered-while-compiling) |
 | `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
@@ -138,7 +139,19 @@ group it, and keeps the one way where each word gets what it takes, in the shape
 
 A line that still reads two ways is an error that shows both readings; say which with brackets,
 a comma, or a name for a part. If words from two files read a line equally well, that is an error
-naming both. `deflang read FILE` shows how each line was grouped, and an error about a word given
+that shows what each does and how to choose. `lib/statements` gives three ways, from the nearest:
+
+```
+use lib/statements
+
+say (2 + 5 from lib/math)     // the words in the brackets take lib/math's
+from lib/vectors:             // the lines under it take lib/vectors'
+    say a + b
+prefer lib/math, lib/vectors  // the lines after it in its block: lib/math's, else lib/vectors'
+say c + d
+```
+
+A file names itself to take its own word: `(2 + 5 from hello-world)`. `deflang read FILE` shows how each line was grouped, and an error about a word given
 the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one
 page, with the traps.
 
