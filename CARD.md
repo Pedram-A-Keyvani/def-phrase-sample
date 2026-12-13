@@ -30,7 +30,8 @@ say what hand is worth           // bust
 
 The comment over a word says what it gives, and an `// Example:` shows it at work (deflang-c's
 `make check` runs those of deflang-lib). A rule (`... when ...`) answers and ends the word when its question
-holds; otherwise the word's value is that of its last line.
+holds; otherwise the word's value is that of its last line. A rule is not a branch: to run lines only when
+something holds, ask a question (`total > 21?`) with them indented under it.
 
 | Line | Says |
 |---|---|

@@ -41,6 +41,18 @@ say fibonacci size
 - **A name** exists in the body that sets it. A word cannot set what it was given.
 - **Lists and tables** are copied when a name or another list or table keeps them.
 - **A question** is a line ending in `?`; the lines indented under it run if it is true.
+- **`when` or `?`.** `ACTION when QUESTION` is a rule: inside a word, when QUESTION holds, ACTION is
+  what the word gives, and the word ends there. To run some lines only when something holds, ask a
+  question instead:
+
+  ```
+  def grade SCORE
+      "pass" when SCORE >= 50     // a rule: the word gives "pass" and ends
+      "fail"
+
+  score >= 50?                    // a question: the lines under it run if it is true
+      say "well done"
+  ```
 - **A loop** takes what follows `:`, or the lines indented under it.
 
 ## Keywords

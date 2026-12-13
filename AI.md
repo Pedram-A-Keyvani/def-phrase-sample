@@ -27,6 +27,7 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
   (`say "x: " x` is `say ("x: " x)`), so a line often reads other than it looks.
 - **A list or a table is copied when a name is set to it**, as in `other is basket`: changing one does not change the other.
 - **Rules end the word.** `"bust" when the total of HAND > 21` is a line of its own in a word, and when it holds the word ends and gives it.
+  It is not a way to branch: to run lines only when something holds, write a question, `total > 21?`, with the lines indented under it.
 
 ## When a line does not read
 
