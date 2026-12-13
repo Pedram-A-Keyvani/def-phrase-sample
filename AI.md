@@ -8,8 +8,10 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 
 1. Read the phrases once: `deflang index > PHRASES.md`. It lists every phrase of every library, a
    line each, under the `use` line that brings it, with what it does and an example.
-2. For one thing: `deflang find "add to a list"`. It ranks the phrases that say it, and shows the `use` line
-   each needs (none, when the file can write it already), what it does, an example and the kinds it takes.
+2. For one thing: `deflang find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
+   the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the `use` line it
+   needs; then it ranks the phrases that say something like it, with what each does, an example and the
+   kinds it takes. It matches words, not meaning: read what it writes before you take it.
 3. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
 
 ## While writing
@@ -34,7 +36,7 @@ Run it (or `deflang read FILE`). The error names the line and one of these:
 |---|---|
 | `cannot read this line without `use lib/lists`` | add that `use` line |
 | `cannot read this line without `use NAME from FILE`` | a name another file shares: add that line |
-| `no word fits it, or it uses a name that is never set`, then `did you mean ...` | take the phrase it lists, or look for another with `deflang find` |
+| `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the line as the phrases would write it (tried to read there first, or with the `use` it needs): take it if it means what you meant, or look for another with `deflang find` |
 | the same, with no suggestion | a name may be unset, or the phrase is not written the way any word is: `deflang find` the idea in other words |
 | `does not take a whole number`, with `read as: ...` | the line was grouped another way than you meant: add parentheses where `read as` is wrong |
 | `this line reads two ways: ..., and ...` | it shows both readings: write parentheses (or a comma) for the one you meant |
