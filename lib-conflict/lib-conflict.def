@@ -1,0 +1,21 @@
+use lib/console
+use lib/languages
+use lib/joined
+use lib/math
+use lib/forms
+use lib/statements/prefer
+use lib/statements/from
+
+def LEFT + RIGHT
+    LEFT "" RIGHT
+
+prefer lib-conflict
+say "From lib-conflict: 1 + 2 = " + 3
+
+from lib/math:
+    x is 1 + 2
+    say "From lib/math: 1 + 2 = " x
+
+say "Combined: 1 + 2 = " + (1 + 2 from lib/math)
+
+
