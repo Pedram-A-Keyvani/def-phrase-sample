@@ -151,7 +151,7 @@ prefer lib/math, lib/vectors  // the lines after it in its block: lib/math's, el
 say c + d
 ```
 
-A file names itself to take its own word: `(2 + 5 from hello-world)`. `deflang read FILE` shows how each line was grouped, and an error about a word given
+`from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`. `deflang read FILE` shows how each line was grouped, and an error about a word given
 the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one
 page, with the traps.
 
