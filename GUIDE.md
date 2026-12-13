@@ -23,7 +23,7 @@ A program is a file of lines. `use` brings in a library: a file of words, in a p
 ```
 use lib/languages      // to write `def`
 use lib/forms          // is, if ... otherwise
-use lib/console        // give, say
+use lib/console        // ask for, say
 use lib/comparison     // <
 use lib/math           // + -
 
@@ -32,7 +32,7 @@ def fibonacci NUMBER
     lowest is NUMBER - 2
     NUMBER if NUMBER < 2 otherwise fibonacci lower + fibonacci lowest
 
-give size
+ask for size
 say fibonacci size
 ```
 

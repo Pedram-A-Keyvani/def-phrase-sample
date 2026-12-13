@@ -40,7 +40,7 @@ holds; otherwise the word's value is that of its last line.
 | `QUESTION ?` (or `is QUESTION ?`) | the lines indented under it run when it holds |
 | `for each ITEM in ITEMS : ...` | the rest of the line, or the lines under it, for each item |
 | `repeat COUNT times : ...`, `repeat while QUESTION : ...` | again and again |
-| `say VALUE`, `give NAME` | write a line; read one into NAME |
+| `say VALUE`, `ask for NAME` (or `give NAME`) | write a line; read one into NAME |
 | `fail with MESSAGE` | stop, with the message |
 
 A word's places are in CAPITALS (`the total of HAND`); in its body, `HAND` is what it was given
