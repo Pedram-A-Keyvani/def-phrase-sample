@@ -1,6 +1,7 @@
 // A web server for this computer only (127.0.0.1), answering one request at a time.
 // The C below only talks to the network; reading a request and writing an answer is def-lang.
-use lib/languages
+use lib/languages/def
+use lib/languages/machine
 use lib/statements
 use lib/flags
 use lib/forms

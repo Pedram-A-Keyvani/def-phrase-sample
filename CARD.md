@@ -6,7 +6,7 @@ The [guide](GUIDE.md) says more, and [DEFLANG.md](../deflang-lib/DEFLANG.md) how
 ## A file
 
 ```
-use lib/languages        // def-lang itself: always first
+use lib/languages/def    // def-lang itself: always first
 use lib/forms            // is, when, for each, repeat, if ... otherwise
 use lib/console          // say, give
 use lib/lists            // sum of

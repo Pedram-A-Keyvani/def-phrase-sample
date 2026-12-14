@@ -1,5 +1,5 @@
 use lib/console
-use lib/languages
+use lib/languages/def
 use lib/joined
 use lib/math
 use lib/forms

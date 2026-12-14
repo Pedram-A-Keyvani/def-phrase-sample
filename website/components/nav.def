@@ -1,6 +1,6 @@
 use languages/html
 use languages/css
-use lib/languages
+use lib/languages/def
 use lib/text
 use lib/forms
 

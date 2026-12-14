@@ -2,7 +2,7 @@
 // A card counts its number, a jack, queen or king 10, an ace 1 or 11. Blackjack, 21 with the first
 // two cards, pays 3 to 2 (half a chip is rounded). The dealer draws until 17. A bet of 0 ends the game.
 // Cards are drawn in color: set NO_COLOR (`NO_COLOR=1 deflang run black-jack`) for plain text.
-use lib/languages
+use lib/languages/def
 use lib/statements
 use lib/forms
 use lib/console

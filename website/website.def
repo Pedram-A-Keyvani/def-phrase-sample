@@ -7,7 +7,7 @@
 //   server.def          the web server words
 //   languages/          `html`, `css` and `javascript` blocks
 
-use lib/languages
+use lib/languages/def
 use lib/forms
 use lib/comparison
 use lib/logic
