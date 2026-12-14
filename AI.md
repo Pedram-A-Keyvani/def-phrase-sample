@@ -18,7 +18,8 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 
 - **A file starts with its `use` lines.** The compiler has no words of its own: `def` is in
   `lib/languages`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `sum of` in `lib/lists`.
-  A file reads only what it `use`s itself, not what the files it uses use.
+  A file reads only what it `use`s itself, not what the files it uses use. So every program
+  starts with `use lib/languages`: def-lang reads its lines.
 - **Write the phrase as it is listed.** `sum of NUMBERS` is `sum of nums`, not `the sum of nums` or
   `summ of nums`. A word that is nearly right is not a word.
 - **Put a comment over every word you define**, with an `// Example:` and the result on the next line

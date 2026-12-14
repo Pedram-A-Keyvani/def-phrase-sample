@@ -21,7 +21,7 @@ needs github.com/Pedram-A-Keyvani/deflang-lib v0.3.0 as lib
 A program is a file of lines. `use` brings in a library: a file of words, in a package the app lists.
 
 ```
-use lib/languages      // to write `def`
+use lib/languages      // def-lang: reads these lines, and `def`
 use lib/forms          // is, if ... otherwise
 use lib/console        // ask for, say
 use lib/comparison     // <
@@ -111,6 +111,7 @@ A name belongs to the body that sets it. For data that words share while the app
 once with `shared` (from `lib/statements`):
 
 ```
+use lib/languages
 use lib/statements
 
 shared total is 0
@@ -154,6 +155,7 @@ a comma, or a name for a part. If words from two files read a line equally well,
 that shows what each does and how to choose. `lib/statements` gives three ways, from the nearest:
 
 ```
+use lib/languages
 use lib/statements
 
 say (2 + 5 from lib/math)     // the words in the brackets take lib/math's
