@@ -9,7 +9,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | Sample | Shows |
 |---|---|
 | `hello-world/` | the smallest program: `say "Hello world!"` |
-| `black-jack/` | blackjack against the dealer, for chips: a deck of cards in `cards.def`, rules (`ACTION when QUESTION`), asking for moves |
+| `black-jack/` | blackjack against the dealer, for chips: a deck of cards in `cards.def`, cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
 | `bmi/` | a program in two files, and questions inside a word |
 | `times-table/` | a loop, and text joined with math |
 | `website/` | a web server and a single page app, with its own words in `server.def` and `languages/` |
@@ -70,8 +70,8 @@ answers one request at a time. Its words are libraries of the app itself:
   lines, and lines starting with `//`, are left out of the block.
 - `server.def`: waiting for a request, reading `?name=...`, and answering. Only the network is
   C (listen, wait for a visitor, write, close); reading the request, `%`-decoding and the
-  answer's header are def-lang. What is done with a request is written as rules, one line each
-  (`ACTION when QUESTION`): only `GET` is answered (other methods get 405), an address without
+  answer's header are def-lang. What is done with a request is written as cases, one line each
+  (`finish with VALUE when QUESTION`): only `GET` is answered (other methods get 405), an address without
   `/` gets 400, a request longer than 8 KB gets 431, and `website.def` answers 404 for an
   address with no page or API.
 

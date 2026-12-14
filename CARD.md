@@ -20,8 +20,8 @@ def the total of HAND
 
 // "bust", "twenty-one", or the total of HAND.
 def what HAND is worth
-    "bust" when the total of HAND > 21
-    "twenty-one" when the total of HAND = 21
+    finish with "bust" when the total of HAND > 21
+    finish with "twenty-one" when the total of HAND = 21
     the total of HAND
 
 hand is [10, 9, 5]
@@ -29,18 +29,20 @@ say what hand is worth           // bust
 ```
 
 The comment over a word says what it gives, and an `// Example:` shows it at work (deflang-c's
-`make check` runs those of deflang-lib). A rule (`... when ...`) answers and ends the word when its question
-holds; otherwise the word's value is that of its last line. A rule is not a branch: to run lines only when
-something holds, ask a question (`total > 21?`) with them indented under it.
+`make check` runs those of deflang-lib). `finish with VALUE` ends the word, which gives VALUE;
+otherwise the word's value is that of its last line. `STEP when QUESTION` runs one step when its question
+holds; to run several lines, ask a question (`total > 21?`) with them indented under it.
 
 | Line | Says |
 |---|---|
 | `NAME is VALUE` | sets a name: lower case, and it belongs to the body that sets it |
-| `ACTION when QUESTION` | a rule: when QUESTION holds, ACTION runs, gives the word's value, and the word ends |
+| `finish with VALUE` | ends the word, which gives VALUE (`finish` alone gives what it has) |
+| `STEP when QUESTION` | runs STEP only when QUESTION holds: `finish with "none" when N = 0` |
 | `VALUE if QUESTION otherwise OTHER` | one of two values; only the one chosen is worked out |
 | `QUESTION ?` (or `is QUESTION ?`) | the lines indented under it run when it holds |
-| `for each ITEM in ITEMS : ...` | the rest of the line, or the lines under it, for each item |
-| `repeat COUNT times : ...`, `repeat while QUESTION : ...` | again and again |
+| `if QUESTION`, lines, `otherwise`, lines | the lines under `if` when it holds, else those under `otherwise` |
+| `for each ITEM in ITEMS` | the lines indented under it, for each item |
+| `repeat COUNT times`, `repeat while QUESTION` | the lines indented under it, again and again |
 | `say VALUE`, `ask for NAME` (or `give NAME`) | write a line; read one into NAME |
 | `fail with MESSAGE` | stop, with the message |
 

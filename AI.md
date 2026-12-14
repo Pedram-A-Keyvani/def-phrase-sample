@@ -27,8 +27,9 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 - **Parenthesize what you are not sure of.** A phrase that starts with a word takes all that follows
   (`say "x: " x` is `say ("x: " x)`), so a line often reads other than it looks.
 - **A list or a table is copied when a name is set to it**, as in `other is basket`: changing one does not change the other.
-- **Rules end the word.** `"bust" when the total of HAND > 21` is a line of its own in a word, and when it holds the word ends and gives it.
-  It is not a way to branch: to run lines only when something holds, write a question, `total > 21?`, with the lines indented under it.
+- **`finish with` ends the word.** `finish with "bust" when the total of HAND > 21` is a line of its own in a word, and when it holds the word ends and gives "bust".
+  To run several lines only when something holds, write a question, `total > 21?`, with the lines indented under it, or `if` with `otherwise`.
+- **A loop's lines are indented under it**: `for each card in hand`, `repeat 3 times`, `repeat while total < 17`.
 
 ## When a line does not read
 
