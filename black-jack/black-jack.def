@@ -52,7 +52,8 @@ def BET after HAND plays
 // The dealer turns the hidden card of HAND over and draws until the hand counts 17 or more.
 def the dealer plays HAND
     say "Dealer: " (HAND shown)
-    repeat while (the total of HAND) < 17 : HAND draws a card saying "Dealer draws"
+    repeat while (the total of HAND) < 17
+        HAND draws a card saying "Dealer draws"
 
 // Draws a card from the deck into HAND, and says so after NOTE: "You draw 7♦: 7♦ 9♠ (16)".
 def HAND draws a card saying NOTE
