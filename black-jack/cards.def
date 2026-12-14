@@ -74,7 +74,8 @@ def HAND is bust
 //          → "A♠ K♥ (21)", each card drawn as a card
 def HAND shown
     faces is []
-    for each card in HAND : add (the face of card) to faces
+    for each card in HAND
+        add (the face of card) to faces
     (faces joined with " ") " (" (the total of HAND) ")"
 
 // CARD face up, as a white card: hearts and diamonds in red, spades and clubs in black. With the
