@@ -43,8 +43,8 @@ def the rank of CARD
 //          → 10
 def the value of CARD
     rank is the rank of CARD
-    11 when rank = "A"
-    10 when ["J", "Q", "K"] contains rank
+    finish with 11 when rank = "A"
+    finish with 10 when ["J", "Q", "K"] contains rank
     rank as a number
 
 // What HAND counts for. An ace counts 1 instead of 11 for as long as the hand is over 21.
@@ -83,13 +83,13 @@ def HAND shown
 // Example: the face of "Q♥"
 //          → " Q♥ " in red on white
 def the face of CARD
-    CARD when colors are off
-    (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦")
+    finish with CARD when colors are off
+    finish with (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦")
     (" " CARD " ") in black on white
 
 // A card face down: its blue back.
 def a card face down
-    "??" when colors are off
+    finish with "??" when colors are off
     " ?? " in white on blue
 
 // Each of COLORS on each of BACKGROUNDS: the codes of both.

@@ -114,12 +114,12 @@ def the next request on port PORT
 // Example: the address in "GET /hello HTTP/1.1" (with its empty line)
 //          → "/hello"
 def the address in ASKED
-    turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off
-    hung up when ASKED never ended
+    finish with turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off
+    finish with hung up when ASKED never ended
     method is the method of ASKED
     address is the address of ASKED
-    turned away with "405 Method Not Allowed" saying "Only GET is answered." when not (method = "GET")
-    turned away with "400 Bad Request" saying "An address starts with /." when not (address starts with "/")
+    finish with turned away with "405 Method Not Allowed" saying "Only GET is answered." when not (method = "GET")
+    finish with turned away with "400 Bad Request" saying "An address starts with /." when not (address starts with "/")
     address
 
 // A request ends with an empty line.

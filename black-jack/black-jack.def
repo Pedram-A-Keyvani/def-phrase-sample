@@ -26,9 +26,9 @@ def a round for BET
     dealer is [a card drawn from deck, a card drawn from deck]
     say "Dealer: " (the face of (dealer # 1)) " " a card face down
     say "You: " (player shown)
-    (BET * (blackjack odds of player against dealer)) rounded when either (player is a blackjack) or (dealer is a blackjack)
+    finish with (BET * (blackjack odds of player against dealer)) rounded when either (player is a blackjack) or (dealer is a blackjack)
     bet is BET after player plays
-    paid (0 - bet) saying "You went over 21." when player is bust
+    finish with paid (0 - bet) saying "You went over 21." when player is bust
     the dealer plays dealer
     bet * (the odds of player against dealer)
 
@@ -65,15 +65,15 @@ def HAND draws a card saying NOTE
 // 1.5 (3 to 2), 0 when both are, or -1.
 def blackjack odds of PLAYER against DEALER
     say "Dealer: " (DEALER shown)
-    paid 0 saying "Both have blackjack: your bet comes back." when both (PLAYER is a blackjack) and (DEALER is a blackjack)
-    paid 1.5 saying "Blackjack! It pays 3 to 2." when PLAYER is a blackjack
+    finish with paid 0 saying "Both have blackjack: your bet comes back." when both (PLAYER is a blackjack) and (DEALER is a blackjack)
+    finish with paid 1.5 saying "Blackjack! It pays 3 to 2." when PLAYER is a blackjack
     paid -1 saying "The dealer has blackjack."
 
 // What PLAYER wins against DEALER once the dealer has played, as a share of the bet: 1, 0 or -1.
 def the odds of PLAYER against DEALER
-    paid 1 saying "The dealer went over 21: you win." when DEALER is bust
-    paid 1 saying "You win." when (the total of PLAYER) > (the total of DEALER)
-    paid -1 saying "The dealer wins." when (the total of PLAYER) < (the total of DEALER)
+    finish with paid 1 saying "The dealer went over 21: you win." when DEALER is bust
+    finish with paid 1 saying "You win." when (the total of PLAYER) > (the total of DEALER)
+    finish with paid -1 saying "The dealer wins." when (the total of PLAYER) < (the total of DEALER)
     paid 0 saying "A push: your bet comes back."
 
 // Says MESSAGE in the color of AMOUNT, and gives AMOUNT.
@@ -86,9 +86,9 @@ def paid AMOUNT saying MESSAGE
 // Example: "You win." colored by 10
 //          → "You win." in green
 def MESSAGE colored by AMOUNT
-    MESSAGE when colors are off
-    MESSAGE in green when AMOUNT > 0
-    MESSAGE in red when AMOUNT < 0
+    finish with MESSAGE when colors are off
+    finish with MESSAGE in green when AMOUNT > 0
+    finish with MESSAGE in red when AMOUNT < 0
     MESSAGE in yellow
 
 // Asks for a bet until it is a whole number from 0 to CHIPS.
@@ -101,7 +101,7 @@ def a bet out of CHIPS
     bet
 
 def BET fits CHIPS
-    false when not (BET is a whole number)
+    finish with false when not (BET is a whole number)
     both BET >= 0 and BET <= CHIPS
 
 say "Blackjack. You have " chips " chips."

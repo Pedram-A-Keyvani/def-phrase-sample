@@ -21,6 +21,6 @@ def bmi of A0 and A1
 // Example: verdict for 22.9
 //          → "healthy"
 def verdict for BMI
-    "underweight" when BMI < 18.5
-    "overweight" when BMI >= 25
+    finish with "underweight" when BMI < 18.5
+    finish with "overweight" when BMI >= 25
     "healthy"

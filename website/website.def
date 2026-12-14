@@ -28,22 +28,22 @@ use components/bmi
 // other the page, which shows the view for the address. PATHS are the addresses of its views.
 def answer ADDRESS with PAGE of PATHS
     path is first of (ADDRESS split by "?")
-    give the data at path for ADDRESS when path starts with "/api/"
-    respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when not (PATHS contains (the view path of path))
+    finish with give the data at path for ADDRESS when path starts with "/api/"
+    finish with respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when not (PATHS contains (the view path of path))
     respond "200 OK" with PAGE typed "text/html; charset=utf-8"
 
 // Answers with the data of an address PATH under /api/, as JSON.
 def give the data at PATH for ADDRESS
-    respond "404 Not Found" with (nothing at PATH) typed "application/json" when not (we have PATH)
+    finish with respond "404 Not Found" with (nothing at PATH) typed "application/json" when not (we have PATH)
     data is the data at PATH for ADDRESS
-    respond "400 Bad Request" with (data as json) typed "application/json" when data has "error"
+    finish with respond "400 Bad Request" with (data as json) typed "application/json" when data has "error"
     respond "200 OK" with (data as json) typed "application/json"
 
 // What each address under /api/ gives.
 def the data at PATH for ADDRESS
-    the visit data when PATH = "/api/visit"
-    the greeting data for ADDRESS when PATH = "/api/hello"
-    the bmi data for ADDRESS when PATH = "/api/bmi"
+    finish with the visit data when PATH = "/api/visit"
+    finish with the greeting data for ADDRESS when PATH = "/api/hello"
+    finish with the bmi data for ADDRESS when PATH = "/api/bmi"
     a new table
 
 def we have PATH
