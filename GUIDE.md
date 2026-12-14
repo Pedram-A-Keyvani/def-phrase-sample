@@ -2,7 +2,7 @@
 
 An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
 and the words come from those packages, mostly [deflang-lib](https://github.com/Pedram-A-Keyvani/deflang-lib).
-This is how an app is written. The [compiler's README](../deflang-c/README.md) says how the compiler reads it,
+This is how an app is written. [DEFLANG.md](../deflang-lib/DEFLANG.md) in deflang-lib says how its lines are read,
 and [README.md](README.md) here says how to run the samples, all of which are written this way.
 
 ```console
@@ -58,7 +58,7 @@ say fibonacci size
 ## Keywords
 
 The words that a library gives a program to write words with. They come from `deflang-lib`; the compiler reads
-only [a few of its own](../deflang-c/README.md#keywords).
+only [a few of its own](../deflang-c/KERNEL.md#the-six-words).
 
 | Keyword | Where |
 |---|---|
@@ -70,7 +70,7 @@ only [a few of its own](../deflang-c/README.md#keywords).
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
-| `answers` | [the compiler's README](../deflang-c/README.md#questions-answered-while-compiling) |
+| `answers` | [DEFLANG.md](../deflang-lib/DEFLANG.md#questions-answered-while-compiling) |
 | `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
 
 ## Writing a word

@@ -1,7 +1,7 @@
 # def-lang on one page
 
 A program reads like a journal of how a job is done: each line says one thing, in words.
-The [guide](GUIDE.md) says more, and the [compiler's README](../deflang-c/README.md) how it is read.
+The [guide](GUIDE.md) says more, and [DEFLANG.md](../deflang-lib/DEFLANG.md) how it is read.
 
 ## A file
 
