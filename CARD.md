@@ -1,7 +1,7 @@
 # def-lang on one page
 
 A program reads like a journal of how a job is done: each line says one thing, in words.
-The [guide](GUIDE.md) says more, and [DEFLANG.md](../deflang-lib/DEFLANG.md) how it is read.
+The [guide](GUIDE.md) says more, and [DEFLANG.md](../def-phrase-lib/DEFLANG.md) how it is read.
 
 ## A file
 
@@ -28,8 +28,8 @@ hand is [10, 9, 5]
 say what hand is worth           // bust
 ```
 
-The comment over a word says what it gives, and an `// Example:` shows it at work (deflang-c's
-`make check` runs those of deflang-lib). `finish with VALUE` ends the word, which gives VALUE;
+The comment over a word says what it gives, and an `// Example:` shows it at work (def-phrase's
+`make check` runs those of def-phrase-lib). `finish with VALUE` ends the word, which gives VALUE;
 otherwise the word's value is that of its last line. `STEP when QUESTION` runs one step when its question
 holds; to run several lines, ask a question (`total > 21?`) with them indented under it.
 
@@ -63,7 +63,7 @@ Words say nothing about grouping: a line is read the one way where every word ge
 | a comma closes all before it, as far as it can | `w / h squared, rounded to 1 place` is `(w / (h squared)), rounded to 1 place` |
 
 A line that still reads two ways is an error showing both. Parentheses group a line any other way.
-`deflang read FILE` shows how each line was grouped, and an error about a word given the wrong kind of value shows it too:
+`def-phrase read FILE` shows how each line was grouped, and an error about a word given the wrong kind of value shows it too:
 
 ```
 shop.def, line 6: `count of ITEMS` does not take a whole number
@@ -93,7 +93,7 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
 
 | Command | Does |
 |---|---|
-| `deflang run APP` | build and run |
-| `deflang read FILE` | each line, grouped |
-| `deflang words FILE` | every word the file can use, and where it is |
-| `deflang install APP` | fetch the packages its `package.txt` needs |
+| `def-phrase run APP` | build and run |
+| `def-phrase read FILE` | each line, grouped |
+| `def-phrase words FILE` | every word the file can use, and where it is |
+| `def-phrase install APP` | fetch the packages its `package.txt` needs |

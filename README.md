@@ -1,8 +1,8 @@
-# deflang-sample
+# def-phrase-sample
 
 Sample programs in def-lang, for the compiler in
-[deflang-c](https://github.com/Pedram-A-Keyvani/deflang-c) and the words in
-[deflang-lib](https://github.com/Pedram-A-Keyvani/deflang-lib).
+[def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase) and the words in
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
 
 How an app is written, with the words of the library, is in the [guide](GUIDE.md), and the language on one page in the [card](CARD.md). An AI writing def-lang should start with [AI.md](AI.md).
 
@@ -20,31 +20,31 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 Install the compiler (it needs Linux, `git`, `make` and `gcc`), and get the samples:
 
 ```console
-git clone https://github.com/Pedram-A-Keyvani/deflang-c.git
-git clone https://github.com/Pedram-A-Keyvani/deflang-sample.git
-make -C deflang-c install
+git clone https://github.com/Pedram-A-Keyvani/def-phrase.git
+git clone https://github.com/Pedram-A-Keyvani/def-phrase-sample.git
+make -C def-phrase install
 ```
 
 `~/.local/bin` must be on your PATH. Every sample is an app with a `package.txt` that lists
-[deflang-lib](https://github.com/Pedram-A-Keyvani/deflang-lib), the words of the language, as its
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib), the words of the language, as its
 only package. Fetch it once for each sample. A command takes the sample's folder, or none to use
 the folder you are in, whose `package.txt` says which file the program starts in (`start`):
 
 ```console
-deflang install hello-world      # from deflang-sample
-deflang run hello-world
+def-phrase install hello-world      # from def-phrase-sample
+def-phrase run hello-world
 
 cd bmi                           # or from inside the sample
-deflang install
-deflang run
-deflang build . bmi-app
+def-phrase install
+def-phrase run
+def-phrase build . bmi-app
 ```
 
 A benchmark reads its size, or its text, from the input:
 
 ```console
-deflang install benchmarks
-deflang build benchmarks/fib.def fib-app
+def-phrase install benchmarks
+def-phrase build benchmarks/fib.def fib-app
 echo 35 | ./fib-app
 ```
 
@@ -59,8 +59,8 @@ python3 -c "print(', '.join('w%d' % (i % 1000) for i in range(1000000)))" | ./te
 ## The website
 
 ```console
-deflang install website          # from deflang-sample; inside website: deflang install
-deflang run website              # inside website: deflang run
+def-phrase install website          # from def-phrase-sample; inside website: def-phrase install
+def-phrase run website              # inside website: def-phrase run
 ```
 
 Then open http://localhost:8000; Ctrl+C stops it. It listens only to your own computer and
@@ -75,7 +75,7 @@ answers one request at a time. Its words are libraries of the app itself:
   `/` gets 400, a request longer than 8 KB gets 431, and `website.def` answers 404 for an
   address with no page or API.
 
-They are the app's own files: a package of web words would be added with `deflang add`.
+They are the app's own files: a package of web words would be added with `def-phrase add`.
 
 The samples as they were for the first def-lang, written in Python, are at the git tag
 `python-samples`.

@@ -1,19 +1,19 @@
-# Writing an app with deflang-lib
+# Writing an app with def-phrase-lib
 
 An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
-and the words come from those packages, mostly [deflang-lib](https://github.com/Pedram-A-Keyvani/deflang-lib).
-This is how an app is written. [DEFLANG.md](../deflang-lib/DEFLANG.md) in deflang-lib says how its lines are read,
+and the words come from those packages, mostly [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
+This is how an app is written. [DEFLANG.md](../def-phrase-lib/DEFLANG.md) in def-phrase-lib says how its lines are read,
 and [README.md](README.md) here says how to run the samples, all of which are written this way.
 
 ```console
-deflang new my-app       # my-app/package.txt, my-app.def and a package.sum
-deflang run my-app
+def-phrase new my-app       # my-app/package.txt, my-app.def and a package.sum
+def-phrase run my-app
 ```
 
 ```
 // my-app/package.txt
 start my-app.def
-needs github.com/Pedram-A-Keyvani/deflang-lib v0.3.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.3.0 as lib
 ```
 
 ## A program
@@ -63,8 +63,8 @@ say fibonacci size
 
 ## Keywords
 
-The words that a library gives a program to write words with. They come from `deflang-lib`; the compiler reads
-only [a few of its own](../deflang-c/KERNEL.md#the-six-words).
+The words that a library gives a program to write words with. They come from `def-phrase-lib`; the compiler reads
+only [a few of its own](../def-phrase/KERNEL.md#the-six-words).
 
 | Keyword | Where |
 |---|---|
@@ -76,7 +76,7 @@ only [a few of its own](../deflang-c/KERNEL.md#the-six-words).
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
-| `answers` | [DEFLANG.md](../deflang-lib/DEFLANG.md#questions-answered-while-compiling) |
+| `answers` | [DEFLANG.md](../def-phrase-lib/DEFLANG.md#questions-answered-while-compiling) |
 | `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
 
 ## Writing a word
@@ -171,7 +171,7 @@ prefer lib/math, lib/vectors  // the lines after it in its block: lib/math's, el
 say c + d
 ```
 
-`from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`. `deflang read FILE` shows how each line was grouped, and an error about a word given
+`from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`. `def-phrase read FILE` shows how each line was grouped, and an error about a word given
 the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one
 page, with the traps.
 
@@ -190,7 +190,7 @@ An abbreviation is in capitals too, so say that it is part of the phrase:
 
 ## The library
 
-[deflang-lib](https://github.com/Pedram-A-Keyvani/deflang-lib) is the package of the language's own
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib) is the package of the language's own
 words, one file for each subject: its README lists them. The rule: **a word is written in def-lang unless it cannot be**.
 C is for what def-lang is built on (arithmetic, text and list access, the clock, chance)
 and for the few words whose speed matters (`sum of`, `largest of`, comparisons). Words

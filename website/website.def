@@ -1,5 +1,5 @@
-// A website, as a program: run it with `deflang run website`, then open http://localhost:8000
-// (another port: `PORT=9000 deflang run website`)
+// A website, as a program: run it with `def-phrase run website`, then open http://localhost:8000
+// (another port: `PORT=9000 def-phrase run website`)
 //
 //   website.def         the addresses it answers
 //   page.def            the one page: its HTML, style and script, and the views in it
