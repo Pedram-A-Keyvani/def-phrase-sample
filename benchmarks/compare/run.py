@@ -5,11 +5,12 @@
 
 Every program reads the same input and must print the same lines as the def-phrase one, or the
 script says so. A time is the fastest of N runs (5 unless --runs says; one, when the first takes
-more than 10 seconds), the memory the most any run held. --small runs tiny inputs, to check the outputs quickly. It needs `def-phrase` on the PATH (or
-DEF_PHRASE set to it) with the benchmarks' packages installed (`def-phrase install benchmarks`),
+more than 10 seconds), and the memory the most any run held, as measure.c, which starts each run,
+sees it. --small runs tiny inputs, to check the outputs quickly. It needs `def-phrase` on the PATH
+(or DEF_PHRASE set to it) with the benchmarks' packages installed (`def-phrase install benchmarks`),
 and skips any other language whose compiler is missing.
 """
-import argparse, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCHMARKS = os.path.dirname(HERE)
@@ -61,22 +62,19 @@ def source(language, name):
     return os.path.join(HERE, language, name + LANGUAGES[language][0])
 
 
-def run_once(command, data):
+def run_once(command, data, measure):
     """the output, the seconds it took and the most memory it held, in MB"""
-    with tempfile.TemporaryFile() as given, tempfile.TemporaryFile() as said:
+    with tempfile.TemporaryFile() as given, tempfile.TemporaryFile() as said, \
+            tempfile.NamedTemporaryFile('r') as measured:
         given.write(data.encode()), given.seek(0)
-        start = time.perf_counter()
-        child = subprocess.Popen(command, stdin=given, stdout=said, stderr=subprocess.PIPE)
-        _, status, usage = os.wait4(child.pid, 0)
-        seconds = time.perf_counter() - start
-        child.returncode = os.waitstatus_to_exitcode(status)
-        error = child.stderr.read().decode()
+        done = subprocess.run([measure, measured.name] + command, stdin=given, stdout=said, stderr=subprocess.PIPE)
+        if done.returncode:
+            raise RuntimeError(f'{" ".join(command)} failed: {done.stderr.decode().strip()}')
+        seconds, memory = measured.read().split()
         said.seek(0)
         output = said.read().decode()
-    if child.returncode:
-        raise RuntimeError(f'{" ".join(command)} failed: {error.strip()}')
     output = re.sub(r'^ *(size|data)\? ', '', output)  # what `give size` asks, before it reads
-    return output, seconds, usage.ru_maxrss / 1024
+    return output, float(seconds), int(memory) / 1024
 
 
 def main():
@@ -89,6 +87,8 @@ def main():
     names = args.only.split(',')
     languages = [l for l in args.languages.split(',') if LANGUAGES[l][1] or print(f'no {l}: skipped', file=sys.stderr)]
     work = tempfile.mkdtemp(prefix='compare-')
+    measure = os.path.join(work, 'measure')
+    subprocess.run([tool('gcc', 'CC') or 'cc', '-O2', '-o', measure, os.path.join(HERE, 'measure.c')], check=True)
     commands = {}
     for language in languages:
         ending, _, build, run = LANGUAGES[language]
@@ -117,7 +117,7 @@ def main():
                 continue
             best, most = None, 0.0
             for _ in range(1 if args.small else args.runs):
-                output, seconds, memory = run_once(commands[name, language], data)
+                output, seconds, memory = run_once(commands[name, language], data, measure)
                 if expected is None:
                     expected = output
                 elif output != expected:
