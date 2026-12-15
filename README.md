@@ -75,8 +75,8 @@ with gcc 13.3 (`-O3`), rustc 1.97 (`-C opt-level=3`), Go 1.24, Node 22 and Pytho
 | `fib` | 38 | 0.127 s (1.8×), 2 MB | 0.070 s, 2 MB | 0.113 s (1.6×), 2 MB | 0.212 s (3.0×), 2 MB | 0.417 s (6.0×), 40 MB | 4.309 s (62×), 11 MB |
 | `loop` | 300 million | 0.174 s (0.8×), 2 MB | 0.217 s, 2 MB | 0.437 s (2.0×), 2 MB | 0.110 s (0.5×), 2 MB | 0.404 s (1.9×), 39 MB | 24.904 s (115×), 11 MB |
 | `list` | 20 million | 0.100 s (1.0×), 156 MB | 0.105 s, 154 MB | 0.129 s (1.2×), 155 MB | 1.137 s (10.8×), 680 MB | 0.893 s (8.5×), 522 MB | 1.779 s (17×), 776 MB |
-| `words` | 5 million words | 0.115 s (1.0×), 67 MB | 0.115 s, 101 MB | 0.144 s (1.3×), 102 MB | 0.236 s (2.1×), 126 MB | 1.208 s (10.5×), 479 MB | 0.680 s (5.9×), 314 MB |
-| `count` | 5 million words | 0.176 s (1.6×), 68 MB | 0.110 s, 101 MB | 0.126 s (1.2×), 25 MB | 0.340 s (3.1×), 126 MB | 1.516 s (13.8×), 479 MB | 0.779 s (7.1×), 314 MB |
+| `words` | 5 million words | 0.121 s (1.0×), 67 MB | 0.115 s, 101 MB | 0.144 s (1.3×), 102 MB | 0.236 s (2.1×), 126 MB | 1.208 s (10.5×), 479 MB | 0.680 s (5.9×), 314 MB |
+| `count` | 5 million words | 0.134 s (1.1×), 48 MB | 0.110 s, 101 MB | 0.126 s (1.2×), 25 MB | 0.340 s (3.1×), 126 MB | 1.516 s (13.8×), 479 MB | 0.779 s (7.1×), 314 MB |
 | `letter` | 5 million words | 0.248 s (1.9×), 68 MB | 0.133 s, 101 MB | 0.116 s (0.9×), 25 MB | 0.249 s (1.9×), 126 MB | 1.336 s (10.1×), 480 MB | 1.048 s (7.9×), 314 MB |
 | `text` | 5 million words | 0.198 s (1.1×), 137 MB | 0.186 s, 139 MB | 0.209 s (1.1×), 139 MB | 0.387 s (2.1×), 169 MB | 3.168 s (17×), 889 MB | 0.808 s (4.3×), 611 MB |
 | `replace` | 5 million words | 0.151 s (1.4×), 95 MB | 0.110 s, 62 MB | 0.107 s (1.0×), 63 MB | 0.239 s (2.2×), 93 MB | 1.362 s (12.4×), 550 MB | 0.208 s (1.9×), 78 MB |
@@ -89,8 +89,10 @@ What the numbers do not show:
 - C has no table, so `count.c` has its own; Python's `json` is written in C; JavaScript, Go, Rust
   and C write the JSON by hand, because their own JSON writers escape other letters.
 - The times include starting the program: about 30 ms for Node and 15 ms for Python.
-- The `count` and `json` rows of def-phrase are from library v0.13.0, which made them faster;
-  the rest were measured with v0.11.0, and v0.13.0 runs them in as many instructions or fewer.
+- The `count` and `words` rows of def-phrase are from library v0.14.0, whose `words of` makes
+  no list for a loop, and their times against C from the same run; `json` is from v0.13.0, and the
+  rest from v0.11.0. v0.14.0 runs every one in as many instructions or fewer: `count` 30% fewer
+  than v0.13.0, `letter` 8%, `words` 6%, `json` 6%.
 
 ## The website
 
