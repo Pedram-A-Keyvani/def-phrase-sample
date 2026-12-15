@@ -2,7 +2,7 @@
 
 An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
 and the words come from those packages, mostly [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
-This is how an app is written. [DEFLANG.md](../def-phrase-lib/DEFLANG.md) in def-phrase-lib says how its lines are read,
+This is how an app is written. [DEFLANG.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/DEFLANG.md) in def-phrase-lib says how its lines are read,
 and [README.md](README.md) here says how to run the samples, all of which are written this way.
 
 ```console
@@ -13,7 +13,7 @@ def-phrase run my-app
 ```
 // my-app/package.txt
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.3.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.11.0 as lib
 ```
 
 ## A program
@@ -64,7 +64,7 @@ say fibonacci size
 ## Keywords
 
 The words that a library gives a program to write words with. They come from `def-phrase-lib`; the compiler reads
-only [a few of its own](../def-phrase/KERNEL.md#the-six-words).
+only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md#the-six-words).
 
 | Keyword | Where |
 |---|---|
@@ -76,7 +76,7 @@ only [a few of its own](../def-phrase/KERNEL.md#the-six-words).
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
-| `answers` | [DEFLANG.md](../def-phrase-lib/DEFLANG.md#questions-answered-while-compiling) |
+| `answers` | [DEFLANG.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/DEFLANG.md#questions-answered-while-compiling) |
 | `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
 
 ## Writing a word
@@ -198,7 +198,6 @@ that only combine other words, like `average of`, `first of`, `last of`, `random
 `is between` and `is empty`, are def-lang. One word has one body.
 
 An error inside a library word is reported at the line of the program that used it.
-
 
 The samples in this repository show these words at work: `hello-world` and `bmi` are the smallest,
 `black-jack` and `times-table` use lists and loops, `benchmarks` are small programs read from the input,

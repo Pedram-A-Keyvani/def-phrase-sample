@@ -1,7 +1,7 @@
 # def-lang on one page
 
 A program reads like a journal of how a job is done: each line says one thing, in words.
-The [guide](GUIDE.md) says more, and [DEFLANG.md](../def-phrase-lib/DEFLANG.md) how it is read.
+The [guide](GUIDE.md) says more, and [DEFLANG.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/DEFLANG.md) how it is read.
 
 ## A file
 
@@ -83,7 +83,7 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
   `say hand is bust` is an error. Name things apart from the words of phrases.
 - **`is between` includes its ends:** `10 is between 1 and 10` holds, as `random number between 1
   and 6` can give 1 or 6.
-- **A rule is a line of its own**, and only in a word: it ends the word.
+- **`finish with` is a line of its own**, and only in a word: it ends the word.
 - **`HAND` and `hand` are two names.** In a body, the capitals are what the word was given.
 - **Two files with a word written alike** stop a line that either reads: choose with
   `(2 + 5 from lib/math)`, `from lib/math:` over lines, or `prefer lib/math` before them
