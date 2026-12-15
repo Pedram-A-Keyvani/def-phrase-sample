@@ -56,6 +56,40 @@ tabs or letters past ASCII, as JSON writes those differently. A text of a millio
 python3 -c "print(', '.join('w%d' % (i % 1000) for i in range(1000000)))" | ./text-app
 ```
 
+### Against other languages
+
+`benchmarks/compare/` has each benchmark in C, Rust, Go, JavaScript and Python: the same steps as
+the def-phrase program, written the usual way in each language, with its standard library only.
+Every program prints the same lines as the def-phrase one for the same input, or the script stops.
+
+```console
+def-phrase install benchmarks
+python3 benchmarks/compare/run.py            # --small checks the outputs in a second
+```
+
+A time is the fastest of 5 runs; the memory is the most a run held. On 4 cores of a 2.1 GHz Xeon,
+with gcc 13.3 (`-O3`), rustc 1.97 (`-C opt-level=3`), Go 1.24, Node 22 and Python 3.13, against C:
+
+| Benchmark | Input | def-phrase | C | Rust | Go | JavaScript | Python |
+|---|---|---|---|---|---|---|---|
+| `fib` | 38 | 0.127 s (1.8×), 2 MB | 0.070 s, 2 MB | 0.113 s (1.6×), 2 MB | 0.212 s (3.0×), 2 MB | 0.417 s (6.0×), 40 MB | 4.309 s (62×), 11 MB |
+| `loop` | 300 million | 0.174 s (0.8×), 2 MB | 0.217 s, 2 MB | 0.437 s (2.0×), 2 MB | 0.110 s (0.5×), 2 MB | 0.404 s (1.9×), 39 MB | 24.904 s (115×), 11 MB |
+| `list` | 20 million | 0.100 s (1.0×), 156 MB | 0.105 s, 154 MB | 0.129 s (1.2×), 155 MB | 1.137 s (10.8×), 680 MB | 0.893 s (8.5×), 522 MB | 1.779 s (17×), 776 MB |
+| `words` | 5 million words | 0.115 s (1.0×), 67 MB | 0.115 s, 101 MB | 0.144 s (1.3×), 102 MB | 0.236 s (2.1×), 126 MB | 1.208 s (10.5×), 479 MB | 0.680 s (5.9×), 314 MB |
+| `count` | 5 million words | 0.222 s (2.0×), 68 MB | 0.110 s, 101 MB | 0.126 s (1.2×), 25 MB | 0.340 s (3.1×), 126 MB | 1.516 s (13.8×), 479 MB | 0.779 s (7.1×), 314 MB |
+| `letter` | 5 million words | 0.248 s (1.9×), 68 MB | 0.133 s, 101 MB | 0.116 s (0.9×), 25 MB | 0.249 s (1.9×), 126 MB | 1.336 s (10.1×), 480 MB | 1.048 s (7.9×), 314 MB |
+| `text` | 5 million words | 0.198 s (1.1×), 137 MB | 0.186 s, 139 MB | 0.209 s (1.1×), 139 MB | 0.387 s (2.1×), 169 MB | 3.168 s (17×), 889 MB | 0.808 s (4.3×), 611 MB |
+| `replace` | 5 million words | 0.151 s (1.4×), 95 MB | 0.110 s, 62 MB | 0.107 s (1.0×), 63 MB | 0.239 s (2.2×), 93 MB | 1.362 s (12.4×), 550 MB | 0.208 s (1.9×), 78 MB |
+| `json` | 1 million words | 1.228 s (10.7×), 497 MB | 0.115 s, 62 MB | 0.246 s (2.1×), 229 MB | 0.859 s (7.5×), 503 MB | 1.933 s (16.9×), 467 MB | 0.595 s (5.2×), 314 MB |
+
+What the numbers do not show:
+
+- def-phrase checks every `+`, `-` and `*` of whole numbers for overflow, unless it can tell the
+  result is small; C, Go and Rust (built for speed) let it wrap silently.
+- C has no table, so `count.c` has its own; Python's `json` is written in C; JavaScript, Go, Rust
+  and C write the JSON by hand, because their own JSON writers escape other letters.
+- The times include starting the program: about 30 ms for Node and 15 ms for Python.
+
 ## The website
 
 ```console
