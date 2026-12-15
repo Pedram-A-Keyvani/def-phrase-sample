@@ -1,12 +1,12 @@
-# def-lang on one page
+# def-phrase on one page
 
 A program reads like a journal of how a job is done: each line says one thing, in words.
-The [guide](GUIDE.md) says more, and [DEFLANG.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/DEFLANG.md) how it is read.
+The [guide](GUIDE.md) says more, and [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) how it is read.
 
 ## A file
 
 ```
-use lib/languages/def    // def-lang itself: always first
+use lib/languages/def    // def-phrase itself: always first
 use lib/forms            // is, when, for each, repeat, if ... otherwise
 use lib/console          // say, give
 use lib/lists            // sum of

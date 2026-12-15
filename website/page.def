@@ -20,13 +20,13 @@ html site page
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>def-lang</title>
+        <title>def-phrase</title>
         <style>{style}</style>
     </head>
 
     <body>
         <header>
-            <strong>def-lang</strong>
+            <strong>def-phrase</strong>
             <nav>{nav}</nav>
         </header>
         <main aria-live="polite">

@@ -2,7 +2,7 @@
 
 An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
 and the words come from those packages, mostly [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
-This is how an app is written. [DEFLANG.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/DEFLANG.md) in def-phrase-lib says how its lines are read,
+This is how an app is written. [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) in def-phrase-lib says how its lines are read,
 and [README.md](README.md) here says how to run the samples, all of which are written this way.
 
 ```console
@@ -21,7 +21,7 @@ needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.11.0 as lib
 A program is a file of lines. `use` brings in a library: a file of words, in a package the app lists.
 
 ```
-use lib/languages/def  // def-lang: reads these lines, and `def`
+use lib/languages/def  // def-phrase: reads these lines, and `def`
 use lib/forms          // is, if ... otherwise
 use lib/console        // ask for, say
 use lib/comparison     // <
@@ -76,12 +76,12 @@ only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
-| `answers` | [DEFLANG.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/DEFLANG.md#questions-answered-while-compiling) |
+| `answers` | [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md#questions-answered-while-compiling) |
 | `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
 
 ## Writing a word
 
-In def-lang:
+In def-phrase:
 
 ```
 def NUMBER squared
@@ -191,11 +191,11 @@ An abbreviation is in capitals too, so say that it is part of the phrase:
 ## The library
 
 [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib) is the package of the language's own
-words, one file for each subject: its README lists them. The rule: **a word is written in def-lang unless it cannot be**.
-C is for what def-lang is built on (arithmetic, text and list access, the clock, chance)
+words, one file for each subject: its README lists them. The rule: **a word is written in def-phrase unless it cannot be**.
+C is for what def-phrase is built on (arithmetic, text and list access, the clock, chance)
 and for the few words whose speed matters (`sum of`, `largest of`, comparisons). Words
 that only combine other words, like `average of`, `first of`, `last of`, `random item of`,
-`is between` and `is empty`, are def-lang. One word has one body.
+`is between` and `is empty`, are def-phrase. One word has one body.
 
 An error inside a library word is reported at the line of the program that used it.
 

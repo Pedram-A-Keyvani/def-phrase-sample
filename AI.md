@@ -1,6 +1,6 @@
-# Writing def-lang as an AI
+# Writing def-phrase as an AI
 
-def-lang is not in any training data, and its words are phrases of ordinary English, so a phrase that
+def-phrase is not in any training data, and its words are phrases of ordinary English, so a phrase that
 sounds right is often not a word. Do not write from memory: look the words up, and let the compiler
 tell you what is wrong. The [card](CARD.md) is the language on one page; this page is how to work.
 
@@ -19,7 +19,7 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 - **A file starts with its `use` lines.** The compiler has no words of its own: `def` is in
   `lib/languages/def`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `sum of` in `lib/lists`.
   A file reads only what it `use`s itself, not what the files it uses use. So every program
-  starts with `use lib/languages/def`: def-lang reads its lines.
+  starts with `use lib/languages/def`: def-phrase reads its lines.
 - **Write the phrase as it is listed.** `sum of NUMBERS` is `sum of nums`, not `the sum of nums` or
   `summ of nums`. A word that is nearly right is not a word.
 - **Put a comment over every word you define**, with an `// Example:` and the result on the next line

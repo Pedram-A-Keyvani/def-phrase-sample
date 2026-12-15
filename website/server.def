@@ -1,5 +1,5 @@
 // A web server for this computer only (127.0.0.1), answering one request at a time.
-// The C below only talks to the network; reading a request and writing an answer is def-lang.
+// The C below only talks to the network; reading a request and writing an answer is def-phrase.
 use lib/languages/def
 use lib/languages/machine
 use lib/statements
@@ -22,7 +22,7 @@ cshared
     #include <errno.h>
     static int dl_listener = -1, dl_visitor = -1;
 
-// ---- what def-lang cannot do for itself: the network, and the bytes of a text
+// ---- what def-phrase cannot do for itself: the network, and the bytes of a text
 
 // Listens on the port PORT of this computer, the first time it is asked.
 // Example: listen on port 8000
@@ -97,7 +97,7 @@ machine the number or text in TEXT
         dl_value number;
         return dl_read_number(TEXT, &number) > 0 ? number : dl_keep(dl_of_text(TEXT));
 
-// ---- the rest is def-lang
+// ---- the rest is def-phrase
 
 // Waits for a visitor of the port PORT, and gives the address asked for, like "/bmi?weight=70".
 // A visitor that asks for no address gets its answer here, and the next one is waited for.

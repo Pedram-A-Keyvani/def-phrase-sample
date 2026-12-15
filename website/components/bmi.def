@@ -10,7 +10,7 @@ use lib/kinds
 use lib/tables
 use server
 
-// The BMI calculator: def-lang works it out, from a height in m or cm.
+// The BMI calculator: def-phrase works it out, from a height in m or cm.
 html bmi view
     <view path="/bmi" title="BMI calculator">
         <style>{style}</style>

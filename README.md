@@ -1,10 +1,10 @@
 # def-phrase-sample
 
-Sample programs in def-lang, for the compiler in
+Sample programs in def-phrase, for the compiler in
 [def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase) and the words in
 [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
 
-How an app is written, with the words of the library, is in the [guide](GUIDE.md), and the language on one page in the [card](CARD.md). An AI writing def-lang should start with [AI.md](AI.md).
+How an app is written, with the words of the library, is in the [guide](GUIDE.md), and the language on one page in the [card](CARD.md). An AI writing def-phrase should start with [AI.md](AI.md).
 
 | Sample | Shows |
 |---|---|
@@ -70,7 +70,7 @@ answers one request at a time. Its words are libraries of the app itself:
   lines, and lines starting with `//`, are left out of the block.
 - `server.def`: waiting for a request, reading `?name=...`, and answering. Only the network is
   C (listen, wait for a visitor, write, close); reading the request, `%`-decoding and the
-  answer's header are def-lang. What is done with a request is written as cases, one line each
+  answer's header are def-phrase. What is done with a request is written as cases, one line each
   (`finish with VALUE when QUESTION`): only `GET` is answered (other methods get 405), an address without
   `/` gets 400, a request longer than 8 KB gets 431, and `website.def` answers 404 for an
   address with no page or API.

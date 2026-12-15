@@ -9,7 +9,7 @@ use lib/phrases
 use lib/tables
 use server
 
-// Asks for a name and shows def-lang's greeting.
+// Asks for a name and shows def-phrase's greeting.
 html hello view
     <view path="/hello" title="Say hello">
         <style>{style}</style>
@@ -23,7 +23,7 @@ html hello view
         <script def="count the characters left">{script}</script>
     </view>
 
-// While the visitor types, says how many characters the name may still have. It happens in the browser on each key: def-lang on the server only hears about the name when the form is sent.
+// While the visitor types, says how many characters the name may still have. It happens in the browser on each key: def-phrase on the server only hears about the name when the form is sent.
 javascript count the characters left
     // the limit is the input's maxlength; the browser keeps to it
     const input = view.querySelector('input[name="name"]');

@@ -10,9 +10,9 @@ use lib/time
 
 // The front page: counts the visit and shows the time.
 html home view
-    <view path="/" title="Served by def-lang" loads="/api/visit">
+    <view path="/" title="Served by def-phrase" loads="/api/visit">
         <style>{style}</style>
-        <h1>Served by def-lang</h1>
+        <h1>Served by def-phrase</h1>
         <p hidden>This site has been visited <strong>{visits}</strong> times.
             It is {time} on {today}.</p>
         <p>Every view is part of one page: switching between them doesn't reload it.</p>
