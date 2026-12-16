@@ -1,2 +1,2 @@
 start hello-world.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.18.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.19.0 as lib
