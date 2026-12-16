@@ -1,3 +1,6 @@
+A list of the numbers up to the size you give, and its count, sum and largest.
+==============================================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console

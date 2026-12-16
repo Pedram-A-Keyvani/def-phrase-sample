@@ -1,3 +1,6 @@
+The words of a long text, and how long they are: give it words joined by spaces.
+================================================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console

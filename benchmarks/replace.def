@@ -1,5 +1,5 @@
 Replacing in a long text: give it words joined by ", ".
-═══════════════════════════════════════════════════════
+=======================================================
 use lib/languages/def
 use lib/forms
 use lib/console

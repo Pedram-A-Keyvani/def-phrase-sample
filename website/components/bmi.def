@@ -1,3 +1,6 @@
+The BMI view: a form for a weight and a height, and the data at /api/bmi that answers it.
+=========================================================================================
+
 use languages/html
 use languages/css
 use lib/languages/def
@@ -11,7 +14,7 @@ use lib/tables
 use server
 
 The BMI calculator: def-phrase works it out, from a height in m or cm.
-──────────────────────────────────────────────────────────────────────
+----------------------------------------------------------------------
 html bmi view
     <view path="/bmi" title="BMI calculator">
         <style>{style}</style>
@@ -25,7 +28,7 @@ html bmi view
     </view>
 
 How the BMI view looks: the result is larger, and the BMI and verdict stand out. It only styles this view.
-──────────────────────────────────────────────────────────────────────────────────────────────────────────
+----------------------------------------------------------------------------------------------------------
 css bmi style
     .result {
         font-size: 1.2rem;
@@ -36,17 +39,17 @@ css bmi style
     }
 
 The view with its style and script written into it.
-───────────────────────────────────────────────────
+---------------------------------------------------
 def the bmi part
     part is bmi view with "{style}" replaced by bmi style
     part
 
 its data
-────────
+--------
 
 The BMI for the weight and height asked for, or why there is none.
 Example: the bmi data for "/api/bmi?weight=70&height=175"
-──────────────────────────────────────────────────────────────────
+------------------------------------------------------------------
 def the bmi data for ADDRESS
     weight is "weight" asked in ADDRESS
     height is "height" asked in ADDRESS
@@ -60,7 +63,7 @@ def the bmi data for ADDRESS
 A height in meters. A number over 3 can only be centimeters, so it is divided by 100.
 Example: 175 as meters
          → 1.75
-─────────────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------------
 def HEIGHT as meters
     HEIGHT / 100 if HEIGHT > 3 otherwise HEIGHT
 

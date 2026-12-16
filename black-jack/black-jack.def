@@ -2,7 +2,7 @@ Blackjack against the dealer, for chips. Come closer to 21 than the dealer witho
 A card counts its number, a jack, queen or king 10, an ace 1 or 11. Blackjack, 21 with the first
 two cards, pays 3 to 2 (half a chip is rounded). The dealer draws until 17. A bet of 0 ends the game.
 Cards are drawn in color: set NO_COLOR (`NO_COLOR=1 def-phrase run black-jack`) for plain text.
-═════════════════════════════════════════════════════════════════════════════════════════════════════
+=====================================================================================================
 use lib/languages/def
 use lib/statements
 use lib/forms
@@ -17,13 +17,13 @@ use lib/joined
 use cards
 
 What the game has: the player's chips, and the cards left to draw.
-──────────────────────────────────────────────────────────────────
+------------------------------------------------------------------
 shared chips is 100
 shared deck is a new deck
 
 One round, for the bet BET: what the player wins, or loses as a negative number. The first rule
 that fits ends the round.
-───────────────────────────────────────────────────────────────────────────────────────────────
+-----------------------------------------------------------------------------------------------
 def a round for BET
     player is [a card drawn from deck, a card drawn from deck]
     dealer is [a card drawn from deck, a card drawn from deck]
@@ -37,7 +37,7 @@ def a round for BET
 
 The player's turn with HAND: hit, stand or double, until they stand, double, or reach 21. A
 double doubles the bet BET, if the chips allow it, and takes one card more. Gives the bet.
-───────────────────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------------------
 def BET after HAND plays
     bet is BET
     going is (the total of HAND) < 21
@@ -54,14 +54,14 @@ def BET after HAND plays
     bet
 
 The dealer turns the hidden card of HAND over and draws until the hand counts 17 or more.
-─────────────────────────────────────────────────────────────────────────────────────────
+-----------------------------------------------------------------------------------------
 def the dealer plays HAND
     say "Dealer: " (HAND shown)
     repeat while (the total of HAND) < 17
         HAND draws a card saying "Dealer draws"
 
 Draws a card from the deck into HAND, and says so after NOTE: "You draw 7♦: 7♦ 9♠ (16)".
-────────────────────────────────────────────────────────────────────────────────────────
+----------------------------------------------------------------------------------------
 def HAND draws a card saying NOTE
     card is a card drawn from deck
     add card to HAND
@@ -69,7 +69,7 @@ def HAND draws a card saying NOTE
 
 What PLAYER wins against DEALER, as a share of the bet, when one of the two hands is a blackjack:
 1.5 (3 to 2), 0 when both are, or -1.
-─────────────────────────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------------------------
 def blackjack odds of PLAYER against DEALER
     say "Dealer: " (DEALER shown)
     finish with paid 0 saying "Both have blackjack: your bet comes back." when both (PLAYER is a blackjack) and (DEALER is a blackjack)
@@ -77,7 +77,7 @@ def blackjack odds of PLAYER against DEALER
     paid -1 saying "The dealer has blackjack."
 
 What PLAYER wins against DEALER once the dealer has played, as a share of the bet: 1, 0 or -1.
-──────────────────────────────────────────────────────────────────────────────────────────────
+----------------------------------------------------------------------------------------------
 def the odds of PLAYER against DEALER
     finish with paid 1 saying "The dealer went over 21: you win." when DEALER is bust
     finish with paid 1 saying "You win." when (the total of PLAYER) > (the total of DEALER)
@@ -85,7 +85,7 @@ def the odds of PLAYER against DEALER
     paid 0 saying "A push: your bet comes back."
 
 Says MESSAGE in the color of AMOUNT, and gives AMOUNT.
-──────────────────────────────────────────────────────
+------------------------------------------------------
 def paid AMOUNT saying MESSAGE
     say MESSAGE colored by AMOUNT
     AMOUNT
@@ -94,7 +94,7 @@ MESSAGE in the color of what the round pays, AMOUNT: green for a win, red for a 
 the bet comes back. With NO_COLOR set, as it is.
 Example: "You win." colored by 10
          → "You win." in green
-─────────────────────────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------------------------
 def MESSAGE colored by AMOUNT
     finish with MESSAGE when colors are off
     finish with MESSAGE in green when AMOUNT > 0
@@ -102,7 +102,7 @@ def MESSAGE colored by AMOUNT
     MESSAGE in yellow
 
 Asks for a bet until it is a whole number from 0 to CHIPS.
-──────────────────────────────────────────────────────────
+----------------------------------------------------------
 def a bet out of CHIPS
     say "Your bet, 1 to " CHIPS " (0 ends the game):"
     give bet

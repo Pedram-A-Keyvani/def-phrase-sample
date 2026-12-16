@@ -1,3 +1,6 @@
+The times table of a number, from 1 times it to 10 times it.
+============================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console
@@ -7,7 +10,7 @@ use lib/math
 Prints the times table of N, from 1 x N to 10 x N.
 Example: times table of 3
          → prints 1 x 3 = 3, 2 x 3 = 6 … 10 x 3 = 30
-────────────────────────────────────────────────────
+----------------------------------------------------
 def times table of N
     for each n in numbers from 1 to 10
         say n " x " N " = " n * N

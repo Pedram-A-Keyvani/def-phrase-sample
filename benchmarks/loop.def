@@ -1,3 +1,6 @@
+A loop up to the size you give, that adds and takes away as it goes.
+====================================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console

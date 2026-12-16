@@ -23,7 +23,7 @@ A program is a file of lines. `use` brings in a library: a file of words, in a p
 
 ```
 The Fibonacci number of a size you give.
-════════════════════════════════════════
+========================================
 
 use lib/languages/def
 use lib/forms
@@ -34,7 +34,7 @@ use lib/math
 The NUMBER-th Fibonacci number: each is the sum of the two before it.
 Example: fibonacci 10
          → 55
-─────────────────────────────────────────────────────────────────────
+---------------------------------------------------------------------
 def fibonacci NUMBER
     lower is NUMBER - 1
     lowest is NUMBER - 2
@@ -48,9 +48,9 @@ say fibonacci size
 and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`, and `lib/math`
 `+` and `-`.
 
-- **A comment** is plain lines with a line drawn under them: `═══` under what the file is, at its
-  top, and `───` under any other. Three marks are enough. Its lines are the ones just over the
-  drawn line, back to an empty line, so a comment in a body has an empty line over it. There is no
+- **A comment** is plain lines with `---` under them, or `===` under what the file is, at its top.
+  Three marks are enough. Its lines are the ones just over the marks, back to an empty line, so a
+  comment in a body has an empty line over it. There is no
   comment at the end of a line. The comment over a word says what it gives, with an `Example:`.
 - **A word** is a phrase with a body. Words in capitals, like `NUMBER`, stand for what it is given.
 - **A body's value** is that of its last line that has one.

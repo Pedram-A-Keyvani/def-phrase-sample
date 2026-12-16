@@ -34,9 +34,8 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
   starts with `use lib/languages/def`: def-phrase reads its lines.
 - **Write the phrase as it is listed.** `sum of NUMBERS` is `sum of nums`, not `the sum of nums` or
   `summ of nums`. A word that is nearly right is not a word.
-- **Put a comment over every word you define.** A comment is plain lines with a line drawn under
-  them: `───` under what a word does, `═══` under what the file is, at its top; three marks are
-  enough. It says what the word gives, with an `Example:` and the result on the next line, under
+- **Put a comment over every word you define.** A comment is plain lines with `---` under them,
+  or `===` under what the file is, at its top; three marks are enough. It says what the word gives, with an `Example:` and the result on the next line, under
   it; `make check` runs the examples of the library. There is no `//`, and no comment at the end
   of a line:
 
@@ -44,7 +43,7 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
   The total of the cards in HAND.
   Example: the total of [10, 9]
            → 19
-  ───
+  ---
   def the total of HAND
       sum of HAND
   ```

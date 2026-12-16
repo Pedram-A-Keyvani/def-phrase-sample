@@ -1,3 +1,6 @@
+The hello view: a form for a name, and the greeting at /api/hello.
+==================================================================
+
 use languages/html
 use languages/css
 use languages/javascript
@@ -10,7 +13,7 @@ use lib/tables
 use server
 
 Asks for a name and shows def-phrase's greeting.
-────────────────────────────────────────────────
+------------------------------------------------
 html hello view
     <view path="/hello" title="Say hello">
         <style>{style}</style>
@@ -25,7 +28,7 @@ html hello view
     </view>
 
 While the visitor types, says how many characters the name may still have. It happens in the browser on each key: def-phrase on the server only hears about the name when the form is sent.
-───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 javascript count the characters left
     // the limit is the input's maxlength; the browser keeps to it
     const input = view.querySelector('input[name="name"]');
@@ -36,7 +39,7 @@ javascript count the characters left
     });
 
 How the hello view looks: the hint under the name is small and gray, and the greeting is larger. It only styles this view.
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+--------------------------------------------------------------------------------------------------------------------------
 css hello style
     .hint {
         color: var(--muted);
@@ -49,18 +52,18 @@ css hello style
     }
 
 The view with its style and script written into it.
-───────────────────────────────────────────────────
+---------------------------------------------------
 def the hello part
     part is hello view with "{style}" replaced by hello style
     part is part with "{script}" replaced by count the characters left
     part
 
 its data
-────────
+--------
 
 Hello, and the name asked for, or stranger.
 Example: the greeting data for "/api/hello?name=Sam"
-────────────────────────────────────────────────────
+----------------------------------------------------
 def the greeting data for ADDRESS
     name is "" ("name" asked in ADDRESS)
     is name empty?

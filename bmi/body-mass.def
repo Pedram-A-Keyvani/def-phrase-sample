@@ -1,3 +1,6 @@
+Asks for a weight and a height, and says the body mass index and what it says.
+==============================================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console

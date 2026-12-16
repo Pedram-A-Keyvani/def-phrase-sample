@@ -1,13 +1,13 @@
 A website, as a program: run it with `def-phrase run website`, then open http://localhost:8000
 (another port: `PORT=9000 def-phrase run website`)
-══════════════════════════════════════════════════════════════════════════════════════════════
+==============================================================================================
 
   website.def         the addresses it answers
   page.def            the one page: its HTML, style and script, and the views in it
   components/         one file per view: its HTML, style, script and data
   server.def          the web server words
   languages/          `html`, `css` and `javascript` blocks
-═══════════════════════════════════════════════════════════════════════════════════
+===================================================================================
 
 use lib/languages/def
 use lib/forms
@@ -28,7 +28,7 @@ use components/bmi
 
 Answers one request, by the first rule that fits it: an address under /api/ gets its data, any
 other the page, which shows the view for the address. PATHS are the addresses of its views.
-──────────────────────────────────────────────────────────────────────────────────────────────
+----------------------------------------------------------------------------------------------
 def answer ADDRESS with PAGE of PATHS
     path is first of (ADDRESS split by "?")
     finish with give the data at path for ADDRESS when path starts with "/api/"
@@ -36,7 +36,7 @@ def answer ADDRESS with PAGE of PATHS
     respond "200 OK" with PAGE typed "text/html; charset=utf-8"
 
 Answers with the data of an address PATH under /api/, as JSON.
-──────────────────────────────────────────────────────────────
+--------------------------------------------------------------
 def give the data at PATH for ADDRESS
     finish with respond "404 Not Found" with (nothing at PATH) typed "application/json" when not (we have PATH)
     data is the data at PATH for ADDRESS
@@ -44,7 +44,7 @@ def give the data at PATH for ADDRESS
     respond "200 OK" with (data as json) typed "application/json"
 
 What each address under /api/ gives.
-────────────────────────────────────
+------------------------------------
 def the data at PATH for ADDRESS
     finish with the visit data when PATH = "/api/visit"
     finish with the greeting data for ADDRESS when PATH = "/api/hello"
@@ -55,7 +55,7 @@ def we have PATH
     ["/api/visit", "/api/hello", "/api/bmi"] contains PATH
 
 What an address under /api/ with no data says, as JSON.
-───────────────────────────────────────────────────────
+-------------------------------------------------------
 def nothing at PATH
     said is a new table
     put "There is nothing at " PATH "." in said at "error"
@@ -64,7 +64,7 @@ def nothing at PATH
 The addresses the views of PAGE are for, from their `<view path="...">`, without `*`.
 Example: the paths of "<view path=\"/\"></view><view path=\"*\"></view>"
          → ["/"]
-─────────────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------------
 def the paths of PAGE
     paths is []
     marker is "<view path=" (letter with code 34)
@@ -79,7 +79,7 @@ def the paths of PAGE
 The path as the page reads it: without the slashes at its end, and `/` for none.
 Example: the view path of "/hello/"
          → "/hello"
-────────────────────────────────────────────────────────────────────────────────
+--------------------------------------------------------------------------------
 def the view path of PATH
     path is PATH
     repeat while both (path ends with "/") and ((length of path) > 1)

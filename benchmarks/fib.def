@@ -1,3 +1,7 @@
+The Fibonacci number of the size you give, worked out the slow way: a word that calls itself
+twice.
+============================================================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console

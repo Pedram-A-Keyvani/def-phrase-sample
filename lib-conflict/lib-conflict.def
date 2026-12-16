@@ -1,3 +1,6 @@
+Two words written alike: this file's `+` and lib/math's, and how a line chooses one.
+====================================================================================
+
 use lib/console
 use lib/languages/def
 use lib/joined

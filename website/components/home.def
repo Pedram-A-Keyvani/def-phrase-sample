@@ -1,3 +1,6 @@
+The home view: the visits counted, and the time, from /api/visit.
+=================================================================
+
 use languages/html
 use languages/css
 use lib/languages/def
@@ -9,7 +12,7 @@ use lib/tables
 use lib/time
 
 The front page: counts the visit and shows the time.
-────────────────────────────────────────────────────
+----------------------------------------------------
 html home view
     <view path="/" title="Served by def-phrase" loads="/api/visit">
         <style>{style}</style>
@@ -20,25 +23,25 @@ html home view
     </view>
 
 How the home view looks: the visit count stands out. It only styles this view.
-──────────────────────────────────────────────────────────────────────────────
+------------------------------------------------------------------------------
 css home style
     strong {
         color: var(--accent);
     }
 
 The view with its style and script written into it.
-───────────────────────────────────────────────────
+---------------------------------------------------
 def the home part
     part is home view with "{style}" replaced by home style
     part
 
 its data
-────────
+--------
 
 shared visits is 0
 
 Counts a visit, and gives what the home view shows.
-───────────────────────────────────────────────────
+---------------------------------------------------
 def the visit data
     visits is visits + 1
     data is a new table

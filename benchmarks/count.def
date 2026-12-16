@@ -1,3 +1,6 @@
+Counting words in a table: give it words joined by spaces.
+==========================================================
+
 use lib/languages/def
 use lib/forms
 use lib/console

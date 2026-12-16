@@ -1,3 +1,6 @@
+The website's one page: its HTML, its style and its script, with every view in it.
+==================================================================================
+
 use lib/languages/def
 use lib/forms
 use lib/joined
@@ -13,7 +16,7 @@ use components/bmi
 use components/missing
 
 This website's one page: its name and links at the top, every view (shown inside <main>, where their templates are), the site's style, and the script that switches views. Each element with def="..." gets that def's HTML.
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 html site page
     <!doctype html>
     <html lang="en">
@@ -39,7 +42,7 @@ html site page
     </html>
 
 How the whole site looks: the colors (light and dark), the header, and the headings, links, forms and buttons every view uses. A view's own look is in its view file.
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 css site style
     :root {
         --bg: #f6f5f2;
@@ -134,7 +137,7 @@ css site style
 
 The script of a single page application: shows the view for the address, switches views
 without loading the page again, sends a <form api="..."> and fills each {name} with the answer.
-───────────────────────────────────────────────────────────────────────────────────────────────
+-----------------------------------------------------------------------------------------------
 javascript web script
     (() => {
       const templates = [...document.querySelectorAll('template')].filter(t => t.content.querySelector('view'));
@@ -241,7 +244,7 @@ javascript web script
     })();
 
 The one page, with every view in a <template> of its own.
-─────────────────────────────────────────────────────────
+---------------------------------------------------------
 def the whole page
     views is ""
     for each part in [the home part, the hello part, the bmi part, the missing part]
