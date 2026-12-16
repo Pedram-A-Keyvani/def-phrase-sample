@@ -11,7 +11,10 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    squared. say the bmi rounded to 1 place"`. It drafts the program a step at a
    time: `it` and `them` are the last value named, and a line indented under another is a part of it.
    The lines say what they do, so a step gets no comment, but one no phrase says is left as a comment
-   with the closest phrases: write that one yourself. Comments are for what a word does, over its
+   with the closest phrases, and a new word that would say it (`def the bmi of HEIGHT and WEIGHT`, with
+   its line): write that one yourself. A plan under a def's line is its body:
+   `def-phrase plan "def the bmi of HEIGHT and WEIGHT
+       the weight divided by the height squared"` writes `WEIGHT / HEIGHT squared`. Comments are for what a word does, over its
    header. Check the draft with `def-phrase problems` before you build on it; `def-phrase plan --json
    "..."` gives each step, its lines and the phrases closest to it. `def-phrase help` lists the other
    commands, and a line the compiler cannot read says when a plan could write it.
