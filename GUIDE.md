@@ -13,7 +13,7 @@ def-phrase run my-app
 ```
 // my-app/package.txt
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.14.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.15.0 as lib
 ```
 
 ## A program
