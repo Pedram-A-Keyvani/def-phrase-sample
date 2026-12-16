@@ -6,29 +6,40 @@ The [guide](GUIDE.md) says more, and [READING.md](https://github.com/Pedram-A-Ke
 ## A file
 
 ```
-use lib/languages/def    // def-phrase itself: always first
-use lib/forms            // is, when, for each, repeat, if ... otherwise
-use lib/console          // say, give
-use lib/lists            // sum of
-use lib/comparison       // > =
+A hand of cards, and what it is worth.
+══════════════════════════════════════
 
-// The total of the cards in HAND.
-// Example: the total of [10, 9]
-//          → 19
+use lib/languages/def
+use lib/forms
+use lib/console
+use lib/lists
+use lib/comparison
+
+The total of the cards in HAND.
+Example: the total of [10, 9]
+         → 19
+───────────────────────────────
 def the total of HAND
     sum of HAND
 
-// "bust", "twenty-one", or the total of HAND.
+"bust", "twenty-one", or the total of HAND.
+───────────────────────────────────────────
 def what HAND is worth
     finish with "bust" when the total of HAND > 21
     finish with "twenty-one" when the total of HAND = 21
     the total of HAND
 
 hand is [10, 9, 5]
-say what hand is worth           // bust
+say what hand is worth
 ```
 
-The comment over a word says what it gives, and an `// Example:` shows it at work (def-phrase's
+It says `bust`. `lib/languages/def` is def-phrase itself, and comes first; `lib/forms` has `is`,
+`when`, `for each`, `repeat` and `if ... otherwise`, `lib/console` has `say` and `give`, `lib/lists`
+`sum of`, and `lib/comparison` `>` and `=`.
+
+A comment is plain lines with a line drawn under them: `═══` under what the file is, `───` under any
+other. Three marks are enough. There is no comment at the end of a line. The comment over a word
+says what it gives, and an `Example:` in it shows it at work (def-phrase's
 `make check` runs those of def-phrase-lib). `finish with VALUE` ends the word, which gives VALUE;
 otherwise the word's value is that of its last line. `STEP when QUESTION` runs one step when its question
 holds; to run several lines, ask a question (`total > 21?`) with them indented under it.

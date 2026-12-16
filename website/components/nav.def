@@ -4,14 +4,16 @@ use lib/languages/def
 use lib/text
 use lib/forms
 
-// The links at the top of every view. The page puts them in its <nav def="site nav">.
+The links at the top of every view. The page puts them in its <nav def="site nav">.
+───────────────────────────────────────────────────────────────────────────────────
 html site nav
     <style>{style}</style>
     <a href="/">Home</a>
     <a href="/hello">Hello</a>
     <a href="/bmi">BMI</a>
 
-// How the links look: gray in a row, and the one for the open view underlined.
+How the links look: gray in a row, and the one for the open view underlined.
+────────────────────────────────────────────────────────────────────────────
 css site nav style
     nav {
         display: flex;

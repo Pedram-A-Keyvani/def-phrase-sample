@@ -1,5 +1,6 @@
-// `html NAME`, and the lines below it, make a word that gives those lines as one text.
-// Blank lines, and lines that start with //, are left out.
+`html NAME`, and the lines below it, make a word that gives those lines as one text.
+Blank lines, and comments, are left out.
+────────────────────────────────────────────────────────────────────────────────────
 language html
     hook define
         self->word->does = CCODE;

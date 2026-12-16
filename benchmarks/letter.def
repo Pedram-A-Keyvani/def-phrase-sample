@@ -1,4 +1,5 @@
-// Letters of many words, one by one: give it words joined by spaces.
+Letters of many words, one by one: give it words joined by spaces.
+══════════════════════════════════════════════════════════════════
 use lib/languages/def
 use lib/forms
 use lib/console

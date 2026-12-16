@@ -10,8 +10,9 @@ def-phrase new my-app       # my-app/package.txt, my-app.def and a package.sum
 def-phrase run my-app
 ```
 
+`my-app/package.txt`:
+
 ```
-// my-app/package.txt
 start my-app.def
 needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.19.0 as lib
 ```
@@ -21,12 +22,19 @@ needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.19.0 as lib
 A program is a file of lines. `use` brings in a library: a file of words, in a package the app lists.
 
 ```
-use lib/languages/def  // def-phrase: reads these lines, and `def`
-use lib/forms          // is, if ... otherwise
-use lib/console        // ask for, say
-use lib/comparison     // <
-use lib/math           // + -
+The Fibonacci number of a size you give.
+════════════════════════════════════════
 
+use lib/languages/def
+use lib/forms
+use lib/console
+use lib/comparison
+use lib/math
+
+The NUMBER-th Fibonacci number: each is the sum of the two before it.
+Example: fibonacci 10
+         → 55
+─────────────────────────────────────────────────────────────────────
 def fibonacci NUMBER
     lower is NUMBER - 1
     lowest is NUMBER - 2
@@ -36,6 +44,14 @@ ask for size
 say fibonacci size
 ```
 
+`lib/languages/def` is def-phrase itself: it reads these lines, and has `def`. `lib/forms` has `is`
+and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`, and `lib/math`
+`+` and `-`.
+
+- **A comment** is plain lines with a line drawn under them: `═══` under what the file is, at its
+  top, and `───` under any other. Three marks are enough. Its lines are the ones just over the
+  drawn line, back to an empty line, so a comment in a body has an empty line over it. There is no
+  comment at the end of a line. The comment over a word says what it gives, with an `Example:`.
 - **A word** is a phrase with a body. Words in capitals, like `NUMBER`, stand for what it is given.
 - **A body's value** is that of its last line that has one.
 - **A name** exists in the body that sets it. A word cannot set what it was given.
@@ -47,17 +63,20 @@ say fibonacci size
 
   ```
   def grade SCORE
-      finish with "pass" when SCORE >= 50     // the word gives "pass" and ends
+      finish with "pass" when SCORE >= 50
       "fail"
 
-  score >= 50?                    // a question: the lines under it run if it is true
+  score >= 50?
       say "well done"
 
-  if score >= 50                  // the lines under `if` if it is true, else those under `otherwise`
+  if score >= 50
       say "well done"
   otherwise
       say "try again"
   ```
+
+  `grade` gives "pass" and ends when the score is 50 or more. The lines under the question run if
+  it is true; those under `if` run if it is true, else those under `otherwise`.
 - **A loop** runs the lines indented under it: `for each ITEM in ITEMS`, `repeat COUNT times`,
   `repeat while QUESTION`.
 
@@ -130,11 +149,11 @@ def count ONE
 asking, and `use` of the file alone does not:
 
 ```
-use total from counter               // `total` here is counter's
-use total as visits from counter     // or under a name of your own
+use total from counter
+use total as visits from counter
 ```
 
-That takes the one name, not the file's words, and is not passed on. Without it, a `total` set in a
+The first makes `total` here counter's; the second gives it a name of your own. That takes the one name, not the file's words, and is not passed on. Without it, a `total` set in a
 word is that word's own. What was given to a word hides a shared name. Data fixed when the program is written is better kept in the
 kernel, which is looked up while compiling.
 
@@ -164,12 +183,15 @@ that shows what each does and how to choose. `lib/statements` gives three ways, 
 use lib/languages/def
 use lib/statements
 
-say (2 + 5 from lib/math)     // the words in the brackets take lib/math's
-from lib/vectors:             // the lines under it take lib/vectors'
+say (2 + 5 from lib/math)
+from lib/vectors:
     say a + b
-prefer lib/math, lib/vectors  // the lines after it in its block: lib/math's, else lib/vectors'
+prefer lib/math, lib/vectors
 say c + d
 ```
+
+The words in the brackets take lib/math's, the lines under `from lib/vectors:` take lib/vectors',
+and the lines after `prefer` in its block take lib/math's, else lib/vectors'.
 
 `from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`. `def-phrase read FILE` shows how each line was grouped, and an error about a word given
 the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one

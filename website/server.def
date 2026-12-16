@@ -1,5 +1,6 @@
-// A web server for this computer only (127.0.0.1), answering one request at a time.
-// The C below only talks to the network; reading a request and writing an answer is def-phrase.
+A web server for this computer only (127.0.0.1), answering one request at a time.
+The C below only talks to the network; reading a request and writing an answer is def-phrase.
+═════════════════════════════════════════════════════════════════════════════════════════════
 use lib/languages/def
 use lib/languages/machine
 use lib/statements
@@ -22,10 +23,12 @@ cshared
     #include <errno.h>
     static int dl_listener = -1, dl_visitor = -1;
 
-// ---- what def-phrase cannot do for itself: the network, and the bytes of a text
+what def-phrase cannot do for itself: the network, and the bytes of a text
+──────────────────────────────────────────────────────────────────────────
 
-// Listens on the port PORT of this computer, the first time it is asked.
-// Example: listen on port 8000
+Listens on the port PORT of this computer, the first time it is asked.
+Example: listen on port 8000
+──────────────────────────────────────────────────────────────────────
 machine listen on port PORT
     given int
         if (dl_listener >= 0) return;
@@ -37,8 +40,9 @@ machine listen on port PORT
             || bind(dl_listener, (struct sockaddr *)&here, sizeof here) || listen(dl_listener, 16))
             dl_error(where, "cannot listen on port %lld: %s", (long long)PORT, strerror(errno));
 
-// Waits for the next visitor, and gives what it sent, up to the empty line that ends a request:
-// at most 8 KB, or what came in 2 seconds, so a silent visitor does not hold up the others.
+Waits for the next visitor, and gives what it sent, up to the empty line that ends a request:
+at most 8 KB, or what came in 2 seconds, so a silent visitor does not hold up the others.
+─────────────────────────────────────────────────────────────────────────────────────────────
 machine what the next visitor asks
     given nothing, gives text
         if (dl_listener < 0) dl_error(where, "listen on a port first");
@@ -57,7 +61,8 @@ machine what the next visitor asks
         }
         return dl_text_new(asked, length);
 
-// Sends TEXT to the visitor, as it is.
+Sends TEXT to the visitor, as it is.
+────────────────────────────────────
 machine write TEXT to the visitor
     given text
         for (size_t at = 0; dl_visitor >= 0 && at < TEXT->length;) {
@@ -66,8 +71,9 @@ machine write TEXT to the visitor
             at += (size_t)sent;
         }
 
-// Ends the answer: the visitor has all of it. What it sent that was not read (a request too long)
-// is read away first, for at most a fifth of a second: closing with it unread would lose the answer.
+Ends the answer: the visitor has all of it. What it sent that was not read (a request too long)
+is read away first, for at most a fifth of a second: closing with it unread would lose the answer.
+──────────────────────────────────────────────────────────────────────────────────────────────────
 machine close the visitor
     given nothing
         if (dl_visitor < 0) return;
@@ -78,30 +84,35 @@ machine close the visitor
         for (int n = 0; n < 16 && recv(dl_visitor, unread, sizeof unread, 0) > 0; n++) {}
         close(dl_visitor), dl_visitor = -1;
 
-// How many bytes TEXT has: a letter past ASCII has more than one.
+How many bytes TEXT has: a letter past ASCII has more than one.
+───────────────────────────────────────────────────────────────
 machine size of TEXT in bytes
     given text, gives int
         return (int64_t)TEXT->length;
 
-// The text of one byte, from 0 to 255: bytes of a letter past ASCII join into it.
+The text of one byte, from 0 to 255: bytes of a letter past ASCII join into it.
+───────────────────────────────────────────────────────────────────────────────
 machine the byte CODE
     given int, gives text
         char byte = (char)CODE;
         return dl_text_new(&byte, 1);
 
-// The number TEXT holds, or TEXT if it holds none.
-// Example: the number or text in "70"
-//          → 70
+The number TEXT holds, or TEXT if it holds none.
+Example: the number or text in "70"
+         → 70
+────────────────────────────────────────────────
 machine the number or text in TEXT
     given text, gives int or float or text
         dl_value number;
         return dl_read_number(TEXT, &number) > 0 ? number : dl_keep(dl_of_text(TEXT));
 
-// ---- the rest is def-phrase
+the rest is def-phrase
+──────────────────────
 
-// Waits for a visitor of the port PORT, and gives the address asked for, like "/bmi?weight=70".
-// A visitor that asks for no address gets its answer here, and the next one is waited for.
-// Example: the next request on port 8000
+Waits for a visitor of the port PORT, and gives the address asked for, like "/bmi?weight=70".
+A visitor that asks for no address gets its answer here, and the next one is waited for.
+Example: the next request on port 8000
+─────────────────────────────────────────────────────────────────────────────────────────────
 def the next request on port PORT
     listen on port PORT
     address is ""
@@ -109,10 +120,11 @@ def the next request on port PORT
         address is the address in what the next visitor asks
     address
 
-// The address a request ASKED asks for, like "/hello", by these rules in this order: the first that
-// fits answers the visitor, who is then turned away with no address ("").
-// Example: the address in "GET /hello HTTP/1.1" (with its empty line)
-//          → "/hello"
+The address a request ASKED asks for, like "/hello", by these rules in this order: the first that
+fits answers the visitor, who is then turned away with no address ("").
+Example: the address in "GET /hello HTTP/1.1" (with its empty line)
+         → "/hello"
+─────────────────────────────────────────────────────────────────────────────────────────────────
 def the address in ASKED
     finish with turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off
     finish with hung up when ASKED never ended
@@ -122,16 +134,19 @@ def the address in ASKED
     finish with turned away with "400 Bad Request" saying "An address starts with /." when not (address starts with "/")
     address
 
-// A request ends with an empty line.
+A request ends with an empty line.
+──────────────────────────────────
 def ASKED never ended
     line is (letter with code 13) "" (letter with code 10)
     not (ASKED contains (line "" line))
 
-// What did not end in the 8 KB kept of it is too long.
+What did not end in the 8 KB kept of it is too long.
+────────────────────────────────────────────────────
 def ASKED was cut off
     both (ASKED never ended) and ((size of ASKED in bytes) >= 8191)
 
-// The first word of a request, like "GET", and the second, its address.
+The first word of a request, like "GET", and the second, its address.
+─────────────────────────────────────────────────────────────────────
 def the method of ASKED
     asked is words of ASKED
     (asked # 1) if (count of asked) > 0 otherwise ""
@@ -139,22 +154,25 @@ def the address of ASKED
     asked is words of ASKED
     (asked # 2) if (count of asked) > 1 otherwise ""
 
-// Answers the visitor with STATUS and MESSAGE as plain text, and gives no address.
-// Example: turned away with "400 Bad Request" saying "no"
-//          → ""
+Answers the visitor with STATUS and MESSAGE as plain text, and gives no address.
+Example: turned away with "400 Bad Request" saying "no"
+         → ""
+────────────────────────────────────────────────────────────────────────────────
 def turned away with STATUS saying MESSAGE
     respond STATUS with MESSAGE typed "text/plain; charset=utf-8"
     ""
 
-// Closes the visitor with no answer, and gives no address.
+Closes the visitor with no answer, and gives no address.
+────────────────────────────────────────────────────────
 def hung up
     close the visitor
     ""
 
-// What NAME is in the address ADDRESS: a number or a text, empty if it is not there. What
-// follows the first `?` is `name=value` pairs with `&` between; the first pair for NAME counts.
-// Example: "weight" asked in "/api/bmi?weight=70"
-//          → 70
+What NAME is in the address ADDRESS: a number or a text, empty if it is not there. What
+follows the first `?` is `name=value` pairs with `&` between; the first pair for NAME counts.
+Example: "weight" asked in "/api/bmi?weight=70"
+         → 70
+─────────────────────────────────────────────────────────────────────────────────────────────
 def NAME asked in ADDRESS
     mark is position of "?" in ADDRESS
     query is (part of ADDRESS from (mark + 1) to (length of ADDRESS)) if mark > 0 otherwise ""
@@ -167,9 +185,10 @@ def NAME asked in ADDRESS
             found is true
     the number or text in value
 
-// A value as an address writes it, as it is: `+` is a space and `%` with two hex digits is a byte.
-// Example: decoded "J%C3%A9r%C3%B4me+B"
-//          → "Jérôme B"
+A value as an address writes it, as it is: `+` is a space and `%` with two hex digits is a byte.
+Example: decoded "J%C3%A9r%C3%B4me+B"
+         → "Jérôme B"
+────────────────────────────────────────────────────────────────────────────────────────────────
 def decoded TEXT
     done is []
     place is 1
@@ -183,15 +202,17 @@ def decoded TEXT
         place is place + (3 if escaped otherwise 1)
     done joined with ""
 
-// The value of a hex digit, or -1 for a letter that is not one.
-// Example: hex value of "b"
-//          → 11
+The value of a hex digit, or -1 for a letter that is not one.
+Example: hex value of "b"
+         → 11
+─────────────────────────────────────────────────────────────
 def hex value of LETTER
     (position of (LETTER in lower case) in "0123456789abcdef") - 1
 
-// Answers the visitor with the status STATUS and BODY, of the type TYPE, and sees them out. A 405
-// says which method is answered.
-// Example: respond "404 Not Found" with "<p>lost</p>" typed "text/html"
+Answers the visitor with the status STATUS and BODY, of the type TYPE, and sees them out. A 405
+says which method is answered.
+Example: respond "404 Not Found" with "<p>lost</p>" typed "text/html"
+───────────────────────────────────────────────────────────────────────────────────────────────
 def respond STATUS with BODY typed TYPE
     line is (letter with code 13) "" (letter with code 10)
     allow is ("Allow: GET" line) if STATUS starts with "405" otherwise ""

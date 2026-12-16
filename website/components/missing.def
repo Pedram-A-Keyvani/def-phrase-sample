@@ -4,7 +4,8 @@ use lib/languages/def
 use lib/text
 use lib/forms
 
-// Shown for an address the app doesn't know (path="*" means any other address).
+Shown for an address the app doesn't know (path="*" means any other address).
+─────────────────────────────────────────────────────────────────────────────
 html missing view
     <view path="*" title="Not found">
         <style>{style}</style>
@@ -12,7 +13,8 @@ html missing view
         <p>Do you need help? <a href="/">Yes, navigate me home</a>.</p>
     </view>
 
-// How the missing view looks: centered, with a big heading. It only styles this view.
+How the missing view looks: centered, with a big heading. It only styles this view.
+───────────────────────────────────────────────────────────────────────────────────
 css missing style
     & {
         text-align: center;
@@ -22,7 +24,8 @@ css missing style
         font-size: 3rem;
     }
 
-// The view with its style and script written into it.
+The view with its style and script written into it.
+───────────────────────────────────────────────────
 def the missing part
     part is missing view with "{style}" replaced by missing style
     part

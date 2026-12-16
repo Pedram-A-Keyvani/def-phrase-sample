@@ -1,4 +1,5 @@
-// `css NAME` is written as `html NAME` is: the lines below it are the style sheet.
+`css NAME` is written as `html NAME` is: the lines below it are the style sheet.
+════════════════════════════════════════════════════════════════════════════════
 use html
 use lib/languages/def
 use lib/kernel

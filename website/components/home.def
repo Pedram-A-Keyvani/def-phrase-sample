@@ -8,7 +8,8 @@ use lib/math
 use lib/tables
 use lib/time
 
-// The front page: counts the visit and shows the time.
+The front page: counts the visit and shows the time.
+────────────────────────────────────────────────────
 html home view
     <view path="/" title="Served by def-phrase" loads="/api/visit">
         <style>{style}</style>
@@ -18,22 +19,26 @@ html home view
         <p>Every view is part of one page: switching between them doesn't reload it.</p>
     </view>
 
-// How the home view looks: the visit count stands out. It only styles this view.
+How the home view looks: the visit count stands out. It only styles this view.
+──────────────────────────────────────────────────────────────────────────────
 css home style
     strong {
         color: var(--accent);
     }
 
-// The view with its style and script written into it.
+The view with its style and script written into it.
+───────────────────────────────────────────────────
 def the home part
     part is home view with "{style}" replaced by home style
     part
 
-// ---- its data
+its data
+────────
 
 shared visits is 0
 
-// Counts a visit, and gives what the home view shows.
+Counts a visit, and gives what the home view shows.
+───────────────────────────────────────────────────
 def the visit data
     visits is visits + 1
     data is a new table
