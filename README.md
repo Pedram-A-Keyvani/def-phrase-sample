@@ -94,7 +94,8 @@ What the numbers do not show:
   object, with their times against C from the same run; `count` and `words` are from v0.14.0, whose
   `words of` makes no list for a loop, and the rest from v0.11.0. v0.16.0 runs every one in as many
   instructions as v0.14.0 or fewer: `letter` 40% fewer, `json` 5%, `words` 5%, `replace` 3%,
-  `text` 1%.
+  `text` 1%. v0.17.0 changes only `def-phrase find` and the comments, and writes the same C for
+  every benchmark as v0.16.0.
 
 ## The website
 
