@@ -4,10 +4,10 @@ use lib/console
 use lib/comparison
 use lib/math
 
-def fibonacci A0
-    lower is A0 - 1
-    lowest is A0 - 2
-    A0 if A0 < 2 otherwise fibonacci lower + fibonacci lowest
+def fibonacci N
+    lower is N - 1
+    lowest is N - 2
+    N if N < 2 otherwise fibonacci lower + fibonacci lowest
 
 give size
 say fibonacci size

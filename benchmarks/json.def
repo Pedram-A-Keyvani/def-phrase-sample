@@ -8,14 +8,14 @@ use lib/lists
 use lib/tables
 use lib/text
 
-def encode A0
+def encode TEXT
     rows is []
-    for each word in words of A0
+    for each word in words of TEXT
         row is a new table
         put word in row at "word"
         add row to rows
     say length of (rows as json)
-    say length of (json text of A0)
+    say length of (json text of TEXT)
 
 give data
 encode data

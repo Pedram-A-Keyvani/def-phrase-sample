@@ -6,8 +6,8 @@ use lib/math
 use lib/text
 use lib/lists
 
-def churn A0
-    swapped is A0 with "," replaced by "; "
+def churn TEXT
+    swapped is TEXT with "," replaced by "; "
     say length of swapped
 
 give data

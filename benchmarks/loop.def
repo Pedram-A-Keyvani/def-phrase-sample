@@ -4,9 +4,9 @@ use lib/console
 use lib/comparison
 use lib/math
 
-def walk to A0
+def walk to LAST
     total is 0
-    for each n in numbers from 1 to A0
+    for each n in numbers from 1 to LAST
         total is total - n if total > n otherwise total + n + 7
     total
 

@@ -6,14 +6,14 @@ use lib/math
 use lib/text
 use lib/lists
 
-def seen A0 in A1
-    old is A1 at A0
-    new is old + 1 if A1 has A0 otherwise 1
-    put new in A1 at A0
+def seen WORD in COUNTS
+    old is COUNTS at WORD
+    new is old + 1 if COUNTS has WORD otherwise 1
+    put new in COUNTS at WORD
 
-def tally A0
+def tally TEXT
     counts is a new table
-    for each word in words of A0
+    for each word in words of TEXT
         seen word in counts
     say count of names of counts
     say counts at "w7"

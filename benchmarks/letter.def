@@ -6,9 +6,9 @@ use lib/math
 use lib/text
 use lib/lists
 
-def scan A0
+def scan TEXT
     found is 0
-    for each word in words of A0
+    for each word in words of TEXT
         found is found + code of (letter 2 of word)
         found is found + length of (word trimmed)
     say found
