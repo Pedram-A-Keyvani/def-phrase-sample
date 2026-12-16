@@ -11,7 +11,10 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 2. For one thing: `def-phrase find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
    the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the `use` line it
    needs; then it ranks the phrases that say something like it, with what each does, an example and the
-   kinds it takes. It matches words, not meaning: read what it writes before you take it.
+   kinds it takes. It matches a phrase's words, the comment that says what it does, and a few words
+   that mean the same (`biggest` finds `largest of`, `how many` finds `count of`): read what it writes
+   before you take it. `def-phrase find --json "..."` gives the same as JSON, and
+   `def-phrase problems --json PROGRAM` gives the error with its line, column and the `use` it needs.
 3. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
 
 ## While writing
