@@ -15,7 +15,13 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    that mean the same (`biggest` finds `largest of`, `how many` finds `count of`): read what it writes
    before you take it. `def-phrase find --json "..."` gives the same as JSON, and
    `def-phrase problems --json PROGRAM` gives the error with its line, column and the `use` it needs.
-3. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
+3. For a whole program: `def-phrase plan "ask for the height and the weight. the bmi is the weight
+   divided by the height squared. say the bmi rounded to 1 place"`. It drafts the program a step at a
+   time, each under a comment that says the step: `it` and `them` are the last value named, and a line
+   indented under another is a part of it. A step no phrase says is left as a comment with the closest
+   phrases: write that one yourself. Check the draft with `def-phrase problems` before you build on it;
+   `def-phrase plan --json "..."` gives each step, its lines and the phrases closest to it.
+4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
 
 ## While writing
 
