@@ -3,8 +3,6 @@ use lib/forms
 use lib/comparison
 use lib/math
 
-// BMI is weight (kg) divided by height (m) squared
-
 // A height in meters. A number over 3 can only be centimeters, so it is divided by 100.
 // Example: 175 as meters
 //          → 1.75

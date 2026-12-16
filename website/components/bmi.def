@@ -52,10 +52,14 @@ def the bmi data for ADDRESS
             data is the result for weight and height
     data
 
+// A height in meters. A number over 3 can only be centimeters, so it is divided by 100.
+// Example: 175 as meters
+//          → 1.75
+def HEIGHT as meters
+    HEIGHT / 100 if HEIGHT > 3 otherwise HEIGHT
+
 def the result for WEIGHT and HEIGHT
-    // a height over 3 can only be centimeters
-    meters is HEIGHT / 100 if HEIGHT > 3 otherwise HEIGHT
-    bmi is WEIGHT / meters squared, rounded to 1 place
+    bmi is WEIGHT / HEIGHT as meters squared, rounded to 1 place
     data is a new table
     put bmi in data at "bmi"
     put the verdict for bmi in data at "verdict"
