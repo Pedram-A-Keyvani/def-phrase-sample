@@ -12,7 +12,8 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    time: `it` and `them` are the last value named, and a line indented under another is a part of it.
    The lines say what they do, so a step gets no comment, but one no phrase says is left as a comment
    with the closest phrases, and a new word that would say it (`def the bmi of HEIGHT and WEIGHT`, with
-   its line): write that one yourself. A plan under a def's line is its body:
+   its line): write that one yourself. A value it works out that no step after uses is said
+   (`calculate the bmi` gives `say bmi` too). A plan under a def's line is its body:
    `def-phrase plan "def the bmi of HEIGHT and WEIGHT
        the weight divided by the height squared"` writes `WEIGHT / HEIGHT squared`. Comments are for what a word does, over its
    header. Check the draft with `def-phrase problems` before you build on it; `def-phrase plan --json
