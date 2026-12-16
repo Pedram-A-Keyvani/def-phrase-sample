@@ -4,7 +4,7 @@ Sample programs in def-phrase, for the compiler in
 [def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase) and the words in
 [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
 
-How an app is written, with the words of the library, is in the [guide](GUIDE.md), and the language on one page in the [card](CARD.md). An AI writing def-phrase should start with [AI.md](AI.md).
+How an app is written, with the words of the library, is in the [guide](GUIDE.md), and the language on one page in the [card](CARD.md). An AI writing def-phrase should start with [AI.md](AI.md). To start a program, say what it does in plain words: `def-phrase plan "ask for a name. say hello and the name"` writes it as phrases.
 
 | Sample | Shows |
 |---|---|

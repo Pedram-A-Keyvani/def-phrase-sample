@@ -6,21 +6,24 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 
 ## Before writing
 
-1. Read the phrases once: `def-phrase index > PHRASES.md`. It lists every phrase of every library, a
+1. Start from a plan: say what the program does in plain words, and `def-phrase plan` writes it.
+   `def-phrase plan "ask for the height and the weight. the bmi is the weight divided by the height
+   squared. say the bmi rounded to 1 place"`. It drafts the program a step at a
+   time: `it` and `them` are the last value named, and a line indented under another is a part of it.
+   The lines say what they do, so a step gets no comment, but one no phrase says is left as a comment
+   with the closest phrases: write that one yourself. Comments are for what a word does, over its
+   header. Check the draft with `def-phrase problems` before you build on it; `def-phrase plan --json
+   "..."` gives each step, its lines and the phrases closest to it. `def-phrase help` lists the other
+   commands, and a line the compiler cannot read says when a plan could write it.
+2. Read the phrases once: `def-phrase index > PHRASES.md`. It lists every phrase of every library, a
    line each, under the `use` line that brings it, with what it does and an example.
-2. For one thing: `def-phrase find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
+3. For one thing: `def-phrase find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
    the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the `use` line it
    needs; then it ranks the phrases that say something like it, with what each does, an example and the
    kinds it takes. It matches a phrase's words, the comment that says what it does, and a few words
    that mean the same (`biggest` finds `largest of`, `how many` finds `count of`): read what it writes
    before you take it. `def-phrase find --json "..."` gives the same as JSON, and
    `def-phrase problems --json PROGRAM` gives the error with its line, column and the `use` it needs.
-3. For a whole program: `def-phrase plan "ask for the height and the weight. the bmi is the weight
-   divided by the height squared. say the bmi rounded to 1 place"`. It drafts the program a step at a
-   time: `it` and `them` are the last value named, and a line indented under another is a part of it.
-   The lines say what they do, so a step gets no comment, but one no phrase says is left as a comment
-   with the closest phrases: write that one yourself. Comments are for what a word does, over its header. Check the draft with `def-phrase problems` before you build on it;
-   `def-phrase plan --json "..."` gives each step, its lines and the phrases closest to it.
 4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
 
 ## While writing
