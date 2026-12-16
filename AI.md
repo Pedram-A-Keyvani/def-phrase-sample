@@ -17,9 +17,9 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    `def-phrase problems --json PROGRAM` gives the error with its line, column and the `use` it needs.
 3. For a whole program: `def-phrase plan "ask for the height and the weight. the bmi is the weight
    divided by the height squared. say the bmi rounded to 1 place"`. It drafts the program a step at a
-   time, each under a comment that says the step: `it` and `them` are the last value named, and a line
-   indented under another is a part of it. A step no phrase says is left as a comment with the closest
-   phrases: write that one yourself. Check the draft with `def-phrase problems` before you build on it;
+   time: `it` and `them` are the last value named, and a line indented under another is a part of it.
+   The lines say what they do, so a step gets no comment, but one no phrase says is left as a comment
+   with the closest phrases: write that one yourself. Comments are for what a word does, over its header. Check the draft with `def-phrase problems` before you build on it;
    `def-phrase plan --json "..."` gives each step, its lines and the phrases closest to it.
 4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
 
