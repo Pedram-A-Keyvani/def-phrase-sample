@@ -52,6 +52,7 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
   Three marks are enough. Its lines are the ones just over the marks, back to an empty line, so a
   comment in a body has an empty line over it. There is no
   comment at the end of a line. The comment over a word says what it gives, with an `Example:`.
+  `def-phrase describe LINE FILE` drafts one from the def at LINE, a line for each of its lines.
 - **A word** is a phrase with a body. Words in capitals, like `NUMBER`, stand for what it is given.
 - **A body's value** is that of its last line that has one.
 - **A name** exists in the body that sets it. A word cannot set what it was given.
