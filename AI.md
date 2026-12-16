@@ -38,8 +38,9 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
   or `===` under what the file is, at its top; three marks are enough. It says what the word gives,
   with an `Example:` and the result on the next line, under it; `make check` runs the examples of
   the library. `def-phrase describe LINE FILE` drafts it from the def at LINE: a line for each of
-  its lines, a sign said in words (`N * 2` is `N times 2`). Say why the word is there and add the
-  example yourself. There is no `//`, and no comment at the end of a line:
+  its lines, a sign said in words (`N * 2` is `N times 2`); for a word that gives one of a few
+  values, them and an example (`"underweight", "healthy" or "overweight" for a BMI.`). Say why the
+  word is there yourself. There is no `//`, and no comment at the end of a line:
 
   ```
   The total of the cards in HAND.
