@@ -167,7 +167,9 @@ group it, and keeps the one way where each word gets what it takes, in the shape
    is one word or in brackets. `+ - * /` take numbers.
 2. `if ... otherwise` takes whole sides, and `both`, `either` and `not` whole questions.
 3. Signs and comparisons join whole phrases, `* /` before `+ -`, from the left: `2 + 3 * 4` is
-   `2 + (3 * 4)`, and `length of name + 1 > 2` is `((length of name) + 1) > 2`.
+   `2 + (3 * 4)`, and `length of name + 1 > 2` is `((length of name) + 1) > 2`. A phrase
+   `A is ... B` compares whole phrases too: `weight / height is more than 25` is
+   `(weight / height) is more than 25`.
 4. A phrase that starts with a word takes all that follows it (`half of n squared` is
    `half of (n squared)`); one with places at both ends reads from the left (`a minus b plus c` is
    `(a minus b) plus c`).
