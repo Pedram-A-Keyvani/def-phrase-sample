@@ -21,8 +21,10 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    header. Check the draft with `def-phrase problems` before you build on it; `def-phrase plan --json
    "..."` gives each step, its lines and the phrases closest to it. `def-phrase help` lists the other
    commands, and a line the compiler cannot read says when a plan could write it.
-2. Read the phrases once: `def-phrase index > PHRASES.md`. It lists every phrase of every library, a
-   line each, under the `use` line that brings it, with what it does and an example.
+2. Read the language and its phrases once: `def-phrase index --models > PHRASES.md`. It says how a
+   program and a new word are written and how a line is grouped, then lists every phrase of every
+   library, a line each, under the `use` line that brings it, with what it does, an example and the
+   kinds it takes (`def-phrase index` alone gives the phrases).
 3. For one thing: `def-phrase find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
    the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the `use` line it
    needs; then it ranks the phrases that say something like it, with what each does, an example and the
