@@ -10,10 +10,12 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    `def-phrase plan "ask for the height and the weight. the bmi is the weight divided by the height
    squared. say the bmi rounded to 1 place"`. It drafts the program a step at a
    time: `it` and `them` are the last value named, and a line indented under another is a part of it.
-   The lines say what they do, so a step gets no comment, but one no phrase says is left as a comment
-   with the closest phrases, and a new word that would say it (`def the bmi of HEIGHT and WEIGHT`, with
-   its line): write that one yourself. A value it works out that no step after uses is said
-   (`calculate the bmi` gives `say bmi` too). A plan under a def's line is its body:
+   The lines say what they do, so a step gets no comment. For a step that works out a value no phrase
+   says, it writes a new word over the program (`def[literal BMI] BMI of HEIGHT and WEIGHT`), its body
+   what is left to describe (`describe how you want to calculate BMI`, with `---` under it), and its line
+   in the step's place (`bmi is BMI of height and weight`); other steps no phrase says stay comments,
+   with the closest phrases. A value it works out that no step after uses is said (`say "The BMI is: "
+   bmi`). Describe the new word in its body, in words, and plan that: a plan under a def's line is its body:
    `def-phrase plan "def the bmi of HEIGHT and WEIGHT
        the weight divided by the height squared"` writes `WEIGHT / HEIGHT squared`. Comments are for what a word does, over its
    header. Check the draft with `def-phrase problems` before you build on it; `def-phrase plan --json
