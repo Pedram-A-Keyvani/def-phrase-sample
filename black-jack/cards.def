@@ -13,6 +13,7 @@ use lib/console
 use lib/kinds
 use lib/tables
 use lib/kernel as self
+use lib/flags
 
 A deck of 52 cards: the thirteen ranks of each of the four suits, like "A♠" or "10♥".
 Example: count of a new deck
@@ -132,14 +133,14 @@ TEXT in bold in the color COLOR, one of the names above.
 Example: "You win." in green
          → "You win." in bold green
 --------------------------------------------------------
-def TEXT in (COLOR as written)
+def[COLOR is its name] TEXT in COLOR
     TEXT with the codes self["colors"][COLOR]
 
 TEXT in bold in the color COLOR, on BACKGROUND.
 Example: " Q♥ " in red on white
          → " Q♥ " in bold red on white
 -----------------------------------------------
-def TEXT in (COLOR as written) on (BACKGROUND as written)
+def[COLOR BACKGROUND is its name] TEXT in COLOR on BACKGROUND
     TEXT with the codes self["colors on"][COLOR][BACKGROUND]
 
 TEXT with the codes CODES of the terminal, which the colors above say for it.
