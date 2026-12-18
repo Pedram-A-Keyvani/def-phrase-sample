@@ -94,9 +94,10 @@ What the numbers do not show:
   object, with their times against C from the same run; `count` and `words` are from v0.14.0, whose
   `words of` makes no list for a loop, and the rest from v0.11.0. v0.16.0 runs every one in as many
   instructions as v0.14.0 or fewer: `letter` 40% fewer, `json` 5%, `words` 5%, `replace` 3%,
-  `text` 1%. v0.17.0 to v0.34.0 change only `def-phrase find`, `plan`, `describe`, `help`, `index`, the messages, the comments,
+  `text` 1%. v0.17.0 to v0.35.0 change only `def-phrase find`, `plan`, `describe`, `help`, `index`, the messages, the comments,
   comparisons in words (`is more than`), new words (`square root of`, `to the power of`) and
-  formulas in a file of their own (`use lib/formulas`),
+  formulas in a file of their own (`use lib/formulas`), the flags `[NAME has its name]` and
+  `[ITEM is its name]` in place of `naming` and `[ITEM as written]`,
   and build the same program for every benchmark as v0.16.0: from v0.27.0 its C also holds the
   new words, unused.
 

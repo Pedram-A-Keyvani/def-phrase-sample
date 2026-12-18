@@ -14,7 +14,7 @@ def-phrase run my-app
 
 ```
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.34.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.35.0 as lib
 ```
 
 ## A program
@@ -91,11 +91,11 @@ only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main
 | `def`, `machine` | [Writing a word](#writing-a-word) |
 | `given`, `gives` | [Writing a word](#writing-a-word) |
 | `cshared` | [Writing a word](#writing-a-word) |
-| `naming` | [Which word reads a line](#which-word-reads-a-line) |
 | `[inside NAMES]` | [Which word reads a line](#which-word-reads-a-line) |
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
+| `[NAME has its name]`, `[ITEM is its name]` | [Arguments and flags](#arguments-and-flags) |
 | `answers` | [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md#questions-answered-while-compiling) |
 | `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
 
@@ -200,9 +200,6 @@ and the lines after `prefer` in its block take lib/math's, else lib/vectors'.
 the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one
 page, with the traps.
 
-`naming` before `machine` makes the first argument the name of a variable: the word gets the name as a
-text, and the name gets what the word gives. `give` is written that way.
-
 Phrases written one under another, with no body between, share the next body.
 
 ## Arguments and flags
@@ -212,6 +209,14 @@ language: `machine[for SIGN in [>=, >, <=, <]] A SIGN B` makes the four orders f
 
 An abbreviation is in capitals too, so say that it is part of the phrase:
 `def[literal HTML] VALUE as HTML`. An argument that the body never uses is reported as an error.
+
+`[NAME has its name]` (`use lib/flags`) makes NAME the name of a variable: the word gets the name as
+a text, and the variable gets what the word gives. `give NAME` and `NAME is VALUE` are written that
+way, and the place need not be the first: `def[NAME has its name] keep VALUE as NAME`.
+
+`[ITEM is its name]` makes the value of ITEM the name written there, as a text: with
+`def[ITEM is its name] ITEM of TABLE` and the body `TABLE[ITEM]`, `x of point` is `point["x"]`, and
+`x of point is 3` sets it.
 
 ## The library
 
