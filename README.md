@@ -99,9 +99,12 @@ What the numbers do not show:
   formulas in a file of their own (`use lib/formulas`), the flags `[NAME has its name]` and
   `[ITEM is its name]` in place of `naming` and `[ITEM as written]`,
   and build the same program for every benchmark as v0.16.0: from v0.27.0 its C also holds the
-  new words, unused. v0.36.0 moves C the library shared into words of its own. With
-  the compiler as it is now, on small inputs, `count` runs 15% fewer instructions, `letter` 28%
-  fewer, `json` 0.3% fewer, `words` 1.3% more, and the rest as many. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
+  new words, unused. v0.36.0 moves C the library shared into words of its own. v0.37.0 adds
+  `an empty list`, `an empty text` and `an empty table`, and versions of `for each`, `count of`,
+  `#`, `sum of` and `largest of` for a list of whole numbers. With the compiler as it is now, on
+  small inputs, `count` runs 17% fewer instructions, `letter` 28% fewer, `json` 4% fewer, `list`
+  3% more, and the rest as many: `list` has one padding instruction in a loop one instruction
+  shorter, and takes about 10% less time. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
 
 ## The website
 
