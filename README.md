@@ -106,7 +106,8 @@ What the numbers do not show:
   3% more, and the rest as many: `list` has one padding instruction in a loop one instruction
   shorter, and takes about 10% less time. v0.38.0 adds `the number TEXT holds` and keeps one
   version of `count of` for every list; `words` runs 0.45% more instructions, in the same time,
-  and the rest as with v0.37.0. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
+  and the rest as with v0.37.0. v0.39.0 writes `random number between` and the compiler's records
+  in def-phrase, and builds the same program for every benchmark as v0.38.0. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
 
 ## The website
 
