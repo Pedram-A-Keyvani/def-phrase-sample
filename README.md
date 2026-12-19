@@ -104,7 +104,9 @@ What the numbers do not show:
   `#`, `sum of` and `largest of` for a list of whole numbers. With the compiler as it is now, on
   small inputs, `count` runs 17% fewer instructions, `letter` 28% fewer, `json` 4% fewer, `list`
   3% more, and the rest as many: `list` has one padding instruction in a loop one instruction
-  shorter, and takes about 10% less time. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
+  shorter, and takes about 10% less time. v0.38.0 adds `the number TEXT holds` and keeps one
+  version of `count of` for every list; `words` runs 0.45% more instructions, in the same time,
+  and the rest as with v0.37.0. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
 
 ## The website
 

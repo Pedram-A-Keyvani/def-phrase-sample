@@ -11,6 +11,7 @@ use lib/logic
 use lib/joined
 use lib/math
 use lib/numbers
+use lib/kinds
 use lib/text
 use lib/lists
 
@@ -101,10 +102,9 @@ The number TEXT holds, or TEXT if it holds none.
 Example: the number or text in "70"
          → 70
 ------------------------------------------------
-machine the number or text in TEXT
-    given text, gives int or float or text
-        dl_value number;
-        return dl_read_number(TEXT, &number) > 0 ? number : dl_keep(dl_of_text(TEXT));
+def the number or text in TEXT
+    number is the number TEXT holds
+    TEXT if number is nothing otherwise number
 
 the rest is def-phrase
 ----------------------
