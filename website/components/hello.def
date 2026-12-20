@@ -65,7 +65,7 @@ Hello, and the name asked for, or stranger.
 Example: the greeting data for "/api/hello?name=Sam"
 ----------------------------------------------------
 def the greeting data for ADDRESS
-    name is "" ("name" asked in ADDRESS)
+    name is ("name" asked in ADDRESS) as a text
     is name empty?
         name is "stranger"
     data is a new table

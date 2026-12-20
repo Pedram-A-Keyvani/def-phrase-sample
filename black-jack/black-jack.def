@@ -45,7 +45,7 @@ def BET after HAND plays
         doubles is both (count of HAND) = 2 and (BET * 2) <= chips
         say "h: hit, s: stand" (", d: double" if doubles otherwise "")
         give move
-        move is ("" move) in lower case
+        move is (move as a text) in lower case
         doubling is both move = "d" and doubles
         bet is BET * 2 if doubling otherwise bet
         either move = "h" or doubling ?
