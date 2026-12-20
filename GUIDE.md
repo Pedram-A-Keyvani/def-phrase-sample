@@ -14,7 +14,7 @@ def-phrase run my-app
 
 ```
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.39.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.40.0 as lib
 ```
 
 ## A program
@@ -129,7 +129,7 @@ machine A > B
 
 A C body borrows what it is given, and what it returns is the caller's: use
 `dl_keep` to return something it was given. `where` says which line used the word,
-for `dl_error(where, ...)`. A `cshared` block holds C that words share.
+for `dl_error(where, ...)`. The lines under `cshared` hold C that words share.
 
 ## Shared names
 
@@ -194,7 +194,7 @@ say c + d
 ```
 
 The words in the brackets take lib/math's, the lines under `from lib/vectors:` take lib/vectors',
-and the lines after `prefer` in its block take lib/math's, else lib/vectors'.
+and the lines after `prefer` at its indent take lib/math's, else lib/vectors'.
 
 `from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`. `def-phrase read FILE` shows how each line was grouped, and an error about a word given
 the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one

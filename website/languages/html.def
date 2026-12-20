@@ -10,7 +10,7 @@ language html
         self->word->reads = BODY_VERSIONS;
     hook body
         Line *header = self->word->line;
-        if (self->word->takes) fail(header, "a block of text takes no arguments");
+        if (self->word->takes) fail(header, "a word of html takes no arguments");
         Text code = {0};
         add(&code, "return dl_text_new(\"");
         List left = {0}; /* the lines still to write, the next one last */

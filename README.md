@@ -12,6 +12,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | `black-jack/` | blackjack against the dealer, for chips: a deck of cards in `cards.def`, cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
 | `bmi/` | a program in two files, and questions inside a word |
 | `times-table/` | a loop, and text joined with math |
+| `primes/` | work in parallel (`use lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
 | `website/` | a web server and a single page app, with its own words in `server.def` and `languages/` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |
 
@@ -107,7 +108,9 @@ What the numbers do not show:
   shorter, and takes about 10% less time. v0.38.0 adds `the number TEXT holds` and keeps one
   version of `count of` for every list; `words` runs 0.45% more instructions, in the same time,
   and the rest as with v0.37.0. v0.39.0 writes `random number between` and the compiler's records
-  in def-phrase, and builds the same program for every benchmark as v0.38.0. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
+  in def-phrase, and builds the same program for every benchmark as v0.38.0. v0.40.0 says
+  `[indented BODY]` for `[block BODY]`, which is all the compiler now reads, adds `use lib/parallel`, and
+  builds the same program for every benchmark again. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
 
 ## The website
 
@@ -119,8 +122,8 @@ def-phrase run website              # inside website: def-phrase run
 Then open http://localhost:8000; Ctrl+C stops it. It listens only to your own computer and
 answers one request at a time. Its words are libraries of the app itself:
 
-- `languages/`: `html`, `css` and `javascript`, which make a word of a block of text. Blank
-  lines, and comments, are left out of the block.
+- `languages/`: `html`, `css` and `javascript`, which make a word of the text indented under it.
+  Blank lines, and comments, are left out of it.
 - `server.def`: waiting for a request, reading `?name=...`, and answering. Only the network is
   C (listen, wait for a visitor, write, close); reading the request, `%`-decoding and the
   answer's header are def-phrase. What is done with a request is written as cases, one line each

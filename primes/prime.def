@@ -1,0 +1,38 @@
+Prime numbers: whether a number is one, and how many there are up to a limit.
+=============================================================================
+
+use lib/languages/def
+use lib/forms
+use lib/math
+use lib/comparison
+use lib/kinds
+use lib/logic
+
+True if DIVISOR goes into N a whole number of times.
+Example: 3 divides 12
+         → True
+----------------------------------------------------
+def DIVISOR divides N
+    (N / DIVISOR) is a whole number
+
+True if N is a prime number: a whole number above 1 that only 1 and itself divide.
+Example: 13 is prime
+         → True
+----------------------------------------------------------------------------------
+def N is prime
+    finish with false when N < 2
+    divisor is 2
+    repeat while divisor * divisor <= N
+        finish with false when divisor divides N
+        divisor is divisor + 1
+    true
+
+How many prime numbers there are from 2 up to LIMIT.
+Example: primes up to 10
+         → 4
+----------------------------------------------------
+def primes up to LIMIT
+    count is 0
+    for each n in numbers from 2 to LIMIT
+        count is count + 1 when n is prime
+    count
