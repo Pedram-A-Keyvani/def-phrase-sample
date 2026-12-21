@@ -111,7 +111,7 @@ What the numbers do not show:
   in def-phrase, and builds the same program for every benchmark as v0.38.0. v0.40.0 says
   `[indented BODY]` for `[block BODY]`, which is all the compiler now reads, adds `use lib/parallel`, and
   builds the same program for every benchmark again. v0.41.0 adds `VALUE as a text`, which gives a
-  text as it is, with nothing copied, where `"" VALUE` copied it, and builds the same program again. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
+  text as it is, with nothing copied, where `"" VALUE` copied it, and builds the same program again. v0.42.0 adds each library's standard find index: `find` and `plan` rank their phrases from `find.index`, written by `def-phrase index --write`. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
 
 ## The website
 
