@@ -35,7 +35,7 @@ repeat while bet > 0
         say "Dealer: " the cards of dealer
     otherwise
         play hand from deck for bet out of chips
-        not (hand is bust)?
+        hand is still in the game?
             say "Dealer: " the cards of dealer
             repeat while the total of dealer < 17
                 dealer draws from deck saying "Dealer draws"

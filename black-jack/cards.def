@@ -90,6 +90,13 @@ Over 21.
 def HAND is bust
     (the total of HAND) > 21
 
+Not over 21.
+Example: ["K♠", "9♥"] is still in the game
+         → True
+------------------------------------------
+def HAND is still in the game
+    not (HAND is bust)
+
 The cards of HAND, as they are shown: face up, and what they count for.
 Example: the cards of ["A♠", "K♥"]
          → "A♠ K♥ (21)", each card drawn as a card
