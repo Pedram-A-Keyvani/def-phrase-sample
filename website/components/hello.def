@@ -8,7 +8,7 @@ use lib/languages/def
 use lib/text
 use lib/forms
 use lib/joined
-use lib/phrases
+use lib/lists
 use lib/tables
 use server
 
