@@ -9,6 +9,7 @@ Cards are drawn in color: set NO_COLOR (`NO_COLOR=1 def-phrase run black-jack`) 
   cards.def           the deck, the hands, and how they look
 ======================================================================
 use lib/languages/def
+use lib/statements
 use lib/forms
 use lib/console
 use lib/comparison
@@ -18,7 +19,10 @@ use lib/joined
 use cards
 use game
 
-chips is 100
+buy-in is always 100
+dealer-limit is always 17
+
+chips is buy-in
 deck is a new deck
 say "Blackjack. You have " chips " chips."
 bet is a bet out of chips
@@ -37,7 +41,7 @@ repeat while bet > 0
         play hand from deck for bet out of chips
         hand is still in the game?
             say "Dealer: " the cards of dealer
-            repeat while the total of dealer < 17
+            repeat while the total of dealer < dealer-limit
                 dealer draws from deck saying "Dealer draws"
 
     result is the result of hand against dealer
@@ -46,4 +50,4 @@ repeat while bet > 0
     say "You have " chips " chips."
     bet is a bet out of chips
 
-say goodbye with chips after coming with 100
+say goodbye with chips after coming with buy-in

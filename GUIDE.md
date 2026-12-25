@@ -103,6 +103,7 @@ only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main
 | `cshared` | [Writing a word](#writing-a-word) |
 | `[inside NAMES]` | [Which word reads a line](#which-word-reads-a-line) |
 | `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
+| `is always` | [Names that never change](#names-that-never-change) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
 | `[NAME has its name]`, `[ITEM is its name]` | [Arguments and flags](#arguments-and-flags) |
@@ -167,6 +168,19 @@ use total as visits from counter
 The first makes `total` here counter's; the second gives it a name of your own. That takes the one name, not the file's words, and is not passed on. Without it, a `total` set in a
 word is that word's own. What was given to a word hides a shared name. Data fixed when the program is written is better kept in the
 kernel, which is looked up while compiling.
+
+## Names that never change
+
+`NAME is always VALUE` (from `lib/statements`) names a number, a text or a truth once and for all:
+
+```
+buy-in is always 100
+chips is buy-in
+```
+
+A line that sets `buy-in` again, anywhere, is an error, so a value the program counts on is written
+once and stays what it says. The file's words read it, and another file takes it as it takes a shared
+name, with `use buy-in from FILE`. A list or a table is not one, as what is in it can change.
 
 ## Which word reads a line
 
