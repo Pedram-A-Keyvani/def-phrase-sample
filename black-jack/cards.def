@@ -31,7 +31,7 @@ Example: a card drawn from deck
          → a card like "7♦", and deck has one card fewer
 --------------------------------------------------------
 def a card drawn from DECK
-    place is random number between 1 and count of DECK
+    place is a random number between 1 and the count of DECK
     card is DECK # place
     remove item place of DECK
     card
@@ -108,9 +108,9 @@ Each of COLORS on each of BACKGROUNDS: the codes of both.
 ---------------------------------------------------------
 def COLORS on BACKGROUNDS
     both is a new table
-    for each color in names of COLORS
+    for each color in the names of COLORS
         both[color] is a new table
-        for each background in names of BACKGROUNDS
+        for each background in the names of BACKGROUNDS
             both[color][background] is (COLORS[color]) "" (BACKGROUNDS[background])
     both
 

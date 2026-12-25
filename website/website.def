@@ -30,7 +30,7 @@ Answers one request, by the first rule that fits it: an address under /api/ gets
 other the page, which shows the view for the address. PATHS are the addresses of its views.
 ----------------------------------------------------------------------------------------------
 def answer ADDRESS with PAGE of PATHS
-    path is first of (ADDRESS split by "?")
+    path is the first item of (ADDRESS split by "?")
     finish with give the data at path for ADDRESS when path starts with "/api/"
     finish with respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when not (PATHS contains (the view path of path))
     respond "200 OK" with PAGE typed "text/html; charset=utf-8"
@@ -67,12 +67,12 @@ Example: the paths of "<view path=\"/\"></view><view path=\"*\"></view>"
 -------------------------------------------------------------------------------------
 def the paths of PAGE
     paths is []
-    marker is "<view path=" (letter with code 34)
+    marker is "<view path=" a quotation mark
     pieces is PAGE split by marker
     for each piece in pieces
-        end is position of (letter with code 34) in piece
-        path is part of piece from 1 to (end - 1)
-        both (both end > 1 and not (piece = first of pieces)) and not (path = "*") ?
+        end is the place of a quotation mark in piece
+        path is the part of piece from 1 to (end - 1)
+        both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*") ?
             add path to paths
     paths
 

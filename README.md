@@ -114,7 +114,11 @@ What the numbers do not show:
   the flag `[ITEM is changed]`, for a def that sets the name it is given. Against v0.35.0, on
   small inputs, `count` runs 17% fewer instructions, `letter` 21% fewer, `json` 88% more,
   `text` 25% more, `replace` 20% more, `list` 3% more (a padding instruction in its loop, in the
-  same time), `fib` 1% more and the rest as many. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`.
+  same time), `fib` 1% more and the rest as many. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`. v0.44.0
+  reads the words as a journal says them: `the sum of`, `the first item of`, `a random number
+  between`, `a line break`, `put together` and `is empty`, and keeps the steps of its own words
+  (`[own]`) out of programs and `find`. `text` now runs 23% more than v0.35.0 and `words` 2% more
+  (the same C less one wrapper, laid out differently by the C compiler, in the same time).
 
 ## The website
 

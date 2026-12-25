@@ -115,8 +115,8 @@ Example: the next request on port 8000
 ---------------------------------------------------------------------------------------------
 def the next request on port PORT
     listen on port PORT
-    address is ""
-    repeat while address = ""
+    address is an empty text
+    repeat while address is empty
         address is the address in what the next visitor asks
     address
 
@@ -137,7 +137,7 @@ def the address in ASKED
 A request ends with an empty line.
 ----------------------------------
 def ASKED never ended
-    line is (letter with code 13) "" (letter with code 10)
+    line is [the letter with code 13, a line break] put together
     not (ASKED contains (line "" line))
 
 What did not end in the 8 KB kept of it is too long.
@@ -148,10 +148,10 @@ def ASKED was cut off
 The first word of a request, like "GET", and the second, its address.
 ---------------------------------------------------------------------
 def the method of ASKED
-    asked is words of ASKED
+    asked is the words of ASKED
     (asked # 1) if (count of asked) > 0 otherwise ""
 def the address of ASKED
-    asked is words of ASKED
+    asked is the words of ASKED
     (asked # 2) if (count of asked) > 1 otherwise ""
 
 Answers the visitor with STATUS and MESSAGE as plain text, and gives no address.
@@ -192,7 +192,7 @@ Example: decoded "J%C3%A9r%C3%B4me+B"
 def decoded TEXT
     done is []
     place is 1
-    last is length of TEXT
+    last is the length of TEXT
     repeat while place <= last
         c is letter place of TEXT
         high is (hex value of (letter (place + 1) of TEXT)) if place + 2 <= last otherwise -1
@@ -200,7 +200,7 @@ def decoded TEXT
         escaped is both c = "%" and (both high >= 0 and low >= 0)
         add ((the byte (high * 16 + low)) if escaped otherwise (" " if c = "+" otherwise c)) to done
         place is place + (3 if escaped otherwise 1)
-    done joined with ""
+    done put together
 
 The value of a hex digit, or -1 for a letter that is not one.
 Example: hex value of "b"
@@ -214,7 +214,7 @@ says which method is answered.
 Example: respond "404 Not Found" with "<p>lost</p>" typed "text/html"
 -----------------------------------------------------------------------------------------------
 def respond STATUS with BODY typed TYPE
-    line is (letter with code 13) "" (letter with code 10)
+    line is [the letter with code 13, a line break] put together
     allow is ("Allow: GET" line) if STATUS starts with "405" otherwise ""
     head is ["HTTP/1.1 " STATUS, "Content-Type: " TYPE, "Content-Length: " (size of BODY in bytes), allow "Connection: close"]
     write ((head joined with line) "" line "" line) to the visitor
