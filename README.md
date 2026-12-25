@@ -9,11 +9,11 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | Sample | Shows |
 |---|---|
 | `hello-world/` | the smallest program: `say "Hello world!"` |
-| `black-jack/` | blackjack against the dealer, for chips: a deck of cards in `cards.def`, cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
+| `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of `game.def` and `cards.def`; cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
 | `bmi/` | a program in two files, and questions inside a word |
 | `times-table/` | a loop, and text joined with math |
 | `primes/` | work in parallel (`use lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
-| `website/` | a web server and a single page app, with its own words in `server.def` and `languages/` |
+| `website/` | a web server and a single page app, with its own words in `answers.def`, `server.def` and `languages/` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |
 
 ## Running a sample
@@ -137,7 +137,7 @@ answers one request at a time. Its words are libraries of the app itself:
   C (listen, wait for a visitor, write, close); reading the request, `%`-decoding and the
   answer's header are def-phrase. What is done with a request is written as cases, one line each
   (`finish with VALUE when QUESTION`): only `GET` is answered (other methods get 405), an address without
-  `/` gets 400, a request longer than 8 KB gets 431, and `website.def` answers 404 for an
+  `/` gets 400, a request longer than 8 KB gets 431, and `answers.def` answers 404 for an
   address with no page or API.
 
 They are the app's own files: a package of web words would be added with `def-phrase add`.

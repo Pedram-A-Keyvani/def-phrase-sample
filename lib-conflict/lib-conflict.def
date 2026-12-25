@@ -1,5 +1,5 @@
-Two words written alike: this file's `+` and lib/math's, and how a line chooses one.
-====================================================================================
+Two words written alike: the `+` of plus.def and lib/math's, and how a line chooses one.
+========================================================================================
 
 use lib/console
 use lib/languages/def
@@ -8,17 +8,13 @@ use lib/math
 use lib/forms
 use lib/statements/prefer
 use lib/statements/from
+use plus
 
-def LEFT + RIGHT
-    LEFT "" RIGHT
-
-prefer lib-conflict
-say "From lib-conflict: 1 + 2 = " + 3
+prefer plus
+say "From plus: 1 + 2 = " + 3
 
 from lib/math:
     x is 1 + 2
     say "From lib/math: 1 + 2 = " x
 
 say "Combined: 1 + 2 = " + (1 + 2 from lib/math)
-
-

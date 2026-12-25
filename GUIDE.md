@@ -81,6 +81,16 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
 - **A loop** runs the lines indented under it: `for each ITEM in ITEMS`, `repeat COUNT times`,
   `repeat while QUESTION`.
 
+## A program that reads like a journal
+
+Keep the file a program starts in free of `def`: only its `use` lines, and what it does, in order.
+The words it is told in go in files of their own beside it. Someone who has never seen the language
+can then read the program as they would a README, and opens a word's file only to learn how it is
+done. `black-jack.def` is told this way, in the words of `game.def` and `cards.def`.
+
+A phrase that starts with a word of its own reads best there: in `say "You: " the cards of hand`
+there is one way to group the line, where `say "You: " hand shown` has two and needs brackets.
+
 ## Keywords
 
 The words that a library gives a program to write words with. They come from `def-phrase-lib`; the compiler reads

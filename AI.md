@@ -32,7 +32,8 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    that mean the same (`biggest` finds `largest of`, `how many` finds `count of`): read what it writes
    before you take it. `def-phrase find --json "..."` gives the same as JSON, and
    `def-phrase problems --json PROGRAM` gives the error with its line, column and the `use` it needs.
-4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it.
+4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it: the
+   program holds no `def`, only what it does in order, and its words are in files beside it.
 
 ## While writing
 

@@ -1,0 +1,124 @@
+The words a game of blackjack is told in: a bet, the player's turn, and how a round ends.
+=========================================================================================
+use lib/languages/def
+use lib/flags
+use lib/forms
+use lib/console
+use lib/comparison
+use lib/logic
+use lib/math
+use lib/text
+use lib/lists
+use lib/tables
+use lib/kinds
+use lib/joined
+use cards
+
+Asks for a bet until it is a whole number from 0 to CHIPS. With no chips left the bet is 0.
+-------------------------------------------------------------------------------------------
+def a bet out of CHIPS
+    finish with 0 when CHIPS <= 0
+    say "Your bet, 1 to " CHIPS " (0 ends the game):"
+    give bet
+    repeat while not (bet fits CHIPS)
+        say "A bet is a whole number from 0 to " CHIPS "."
+        give bet
+    bet
+
+Whether BET can be paid out of CHIPS: a whole number from 0 to CHIPS.
+Example: 20 fits 100
+         → True
+---------------------------------------------------------------------
+def BET fits CHIPS
+    finish with false when not (BET is a whole number)
+    BET is between 0 and CHIPS
+
+Draws a card from DECK into HAND, and says so after NOTE: "You draw 7♦: 7♦ 9♠ (16)".
+------------------------------------------------------------------------------------
+def HAND draws from DECK saying NOTE
+    card is a card drawn from DECK
+    add card to HAND
+    say NOTE " " (the face of card) ": " (the cards of HAND)
+
+The player's turn with HAND: hit, stand or double, until they stand, double, or reach 21. A
+double doubles the bet BET, if the chips CHIPS allow it, and takes one card more.
+-------------------------------------------------------------------------------------------
+def[BET is changed] play HAND from DECK for BET out of CHIPS
+    move is "hit"
+    repeat while both move = "hit" and (the total of HAND) < 21
+        move is the move chosen with HAND for BET out of CHIPS
+        BET is BET * 2 when move = "double"
+        not (move = "stand")?
+            HAND draws from DECK saying "You draw"
+
+Asks for a move until it is one the player may make: "hit", "stand" or "double". A double is for
+the first two cards, with the chips for twice the bet.
+------------------------------------------------------------------------------------------------
+def the move chosen with HAND for BET out of CHIPS
+    moves is a new table
+    moves["h"] is "hit"
+    moves["s"] is "stand"
+    both (count of HAND) = 2 and (BET * 2) <= CHIPS ?
+        moves["d"] is "double"
+    move is ""
+    repeat while not (moves has move)
+        say "h: hit, s: stand" (", d: double" if moves has "d" otherwise "")
+        give move
+        move is (move as a text) in lower case
+    moves[move]
+
+MESSAGE in the color of what it brings, AMOUNT: green for a win, red for a loss, yellow when the
+bet comes back. With NO_COLOR set, as it is.
+Example: "You win." colored by 10
+         → "You win." in green
+------------------------------------------------------------------------------------------------
+def MESSAGE colored by AMOUNT
+    finish with MESSAGE when colors are off
+    finish with MESSAGE in green when AMOUNT > 0
+    finish with MESSAGE in red when AMOUNT < 0
+    MESSAGE in yellow
+
+How a round ended: its news, and its odds, what it pays for each chip of the bet.
+Example: a result saying "You win." paying 1
+         → {"news": "You win.", "odds": 1}
+---------------------------------------------------------------------------------
+def a result saying NEWS paying ODDS
+    result is a new table
+    result["news"] is NEWS
+    result["odds"] is ODDS
+    result
+
+def the news of RESULT
+    RESULT["news"]
+
+def the odds of RESULT
+    RESULT["odds"]
+
+Says the news of RESULT, in the color of what it pays.
+------------------------------------------------------
+def announce RESULT
+    say (the news of RESULT) colored by (the odds of RESULT)
+
+How a round ended for HAND against the hand DEALER, by the first rule that fits. Blackjack pays 3 to 2.
+Example: the news of the result of ["K♠", "9♥"] against ["K♣", "8♦"]
+         → "You win."
+-------------------------------------------------------------------------------------------------------
+def the result of HAND against DEALER
+    mine is the total of HAND
+    theirs is the total of DEALER
+    finish with a result saying "Both have blackjack: your bet comes back." paying 0 when both (HAND is a blackjack) and (DEALER is a blackjack)
+    finish with a result saying "Blackjack! It pays 3 to 2." paying 1.5 when HAND is a blackjack
+    finish with a result saying "The dealer has blackjack." paying -1 when DEALER is a blackjack
+    finish with a result saying "You went over 21." paying -1 when HAND is bust
+    finish with a result saying "The dealer went over 21: you win." paying 1 when DEALER is bust
+    finish with a result saying "You win." paying 1 when mine > theirs
+    finish with a result saying "The dealer wins." paying -1 when mine < theirs
+    a result saying "A push: your bet comes back." paying 0
+
+What the player leaves with, CHIPS, in the color of what they won or lost since they came with START.
+-----------------------------------------------------------------------------------------------------
+def say goodbye with CHIPS after coming with START
+    if CHIPS > 0
+        say ("You leave with " CHIPS " chips.") colored by (CHIPS - START)
+    otherwise
+        say "You have no chips left." colored by -1

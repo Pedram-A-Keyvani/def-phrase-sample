@@ -1,0 +1,77 @@
+What the website answers: which addresses there are, and what each gives.
+=========================================================================
+
+use lib/languages/def
+use lib/forms
+use lib/comparison
+use lib/logic
+use lib/joined
+use lib/text
+use lib/lists
+use lib/tables
+use lib/formats
+use lib/math
+use server
+use components/home
+use components/hello
+use components/bmi
+
+Answers one request, by the first rule that fits it: an address under /api/ gets its data, any
+other the page, which shows the view for the address. PATHS are the addresses of its views.
+----------------------------------------------------------------------------------------------
+def answer ADDRESS with PAGE of PATHS
+    path is the first item of (ADDRESS split by "?")
+    finish with give the data at path for ADDRESS when path starts with "/api/"
+    finish with respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when not (PATHS contains (the view path of path))
+    respond "200 OK" with PAGE typed "text/html; charset=utf-8"
+
+Answers with the data of an address PATH under /api/, as JSON.
+--------------------------------------------------------------
+def give the data at PATH for ADDRESS
+    finish with respond "404 Not Found" with (nothing at PATH) typed "application/json" when not (we have PATH)
+    data is the data at PATH for ADDRESS
+    finish with respond "400 Bad Request" with (data as json) typed "application/json" when data has "error"
+    respond "200 OK" with (data as json) typed "application/json"
+
+What each address under /api/ gives.
+------------------------------------
+def the data at PATH for ADDRESS
+    finish with the visit data when PATH = "/api/visit"
+    finish with the greeting data for ADDRESS when PATH = "/api/hello"
+    finish with the bmi data for ADDRESS when PATH = "/api/bmi"
+    a new table
+
+def we have PATH
+    ["/api/visit", "/api/hello", "/api/bmi"] contains PATH
+
+What an address under /api/ with no data says, as JSON.
+-------------------------------------------------------
+def nothing at PATH
+    said is a new table
+    put "There is nothing at " PATH "." in said at "error"
+    said as json
+
+The addresses the views of PAGE are for, from their `<view path="...">`, without `*`.
+Example: the paths of "<view path=\"/\"></view><view path=\"*\"></view>"
+         → ["/"]
+-------------------------------------------------------------------------------------
+def the paths of PAGE
+    paths is []
+    marker is "<view path=" a quotation mark
+    pieces is PAGE split by marker
+    for each piece in pieces
+        end is the place of a quotation mark in piece
+        path is the part of piece from 1 to (end - 1)
+        both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*") ?
+            add path to paths
+    paths
+
+The path as the page reads it: without the slashes at its end, and `/` for none.
+Example: the view path of "/hello/"
+         → "/hello"
+--------------------------------------------------------------------------------
+def the view path of PATH
+    path is PATH
+    repeat while both (path ends with "/") and ((length of path) > 1)
+        path is part of path from 1 to ((length of path) - 1)
+    path

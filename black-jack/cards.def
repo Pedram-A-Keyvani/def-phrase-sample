@@ -36,6 +36,18 @@ def a card drawn from DECK
     remove item place of DECK
     card
 
+Two cards drawn from DECK: a hand to start with.
+Example: count of two cards from a new deck
+         → 2
+------------------------------------------------
+def two cards from DECK
+    [a card drawn from DECK, a card drawn from DECK]
+
+Too few cards for another round: under 15.
+------------------------------------------
+def DECK is running low
+    count of DECK < 15
+
 The rank of CARD: the card without its suit.
 Example: the rank of "10♥"
          → "10"
@@ -78,15 +90,22 @@ Over 21.
 def HAND is bust
     (the total of HAND) > 21
 
-HAND as it is shown: its cards face up, and what they count for.
-Example: ["A♠", "K♥"] shown
+The cards of HAND, as they are shown: face up, and what they count for.
+Example: the cards of ["A♠", "K♥"]
          → "A♠ K♥ (21)", each card drawn as a card
-----------------------------------------------------------------
-def HAND shown
+-----------------------------------------------------------------------
+def the cards of HAND
     faces is []
     for each card in HAND
         add (the face of card) to faces
     (faces joined with " ") " (" (the total of HAND) ")"
+
+What the dealer lets you see of HAND at first: one card face up, the other face down.
+Example: what ["A♠", "K♥"] lets you see
+         → "A♠ ??", each card drawn as a card
+-------------------------------------------------------------------------------------
+def what HAND lets you see
+    (the face of (first of HAND)) " " a card face down
 
 CARD face up, as a white card: hearts and diamonds in red, spades and clubs in black. With the
 environment variable NO_COLOR set, the card as it is.
