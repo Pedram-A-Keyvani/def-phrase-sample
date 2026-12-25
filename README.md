@@ -118,7 +118,8 @@ What the numbers do not show:
   reads the words as a journal says them: `the sum of`, `the first item of`, `a random number
   between`, `a line break`, `put together` and `is empty`, and keeps the steps of its own words
   (`[own]`) out of programs and `find`. `text` now runs 23% more than v0.35.0 and `words` 2% more
-  (the same C less one wrapper, laid out differently by the C compiler, in the same time).
+  (the same C less one wrapper, laid out differently by the C compiler, in the same time). v0.45.0
+  needs def-phrase v0.45.0, and builds the same program for every benchmark.
 
 ## The website
 

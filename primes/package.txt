@@ -1,2 +1,2 @@
 start primes.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.44.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.45.0 as lib
