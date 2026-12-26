@@ -1,18 +1,6 @@
 The BMI view: a form for a weight and a height, and the data at /api/bmi that answers it.
 =========================================================================================
 
-use languages/html
-use languages/css
-use lib/languages/def
-use lib/text
-use lib/forms
-use lib/comparison
-use lib/logic
-use lib/math
-use lib/kinds
-use lib/tables
-use server
-
 The BMI calculator: def-phrase works it out, from a height in m or cm.
 ----------------------------------------------------------------------
 html bmi view
@@ -78,3 +66,16 @@ def the verdict for BMI
     finish with "underweight" when BMI < 18.5
     finish with "overweight" when BMI >= 25
     "healthy"
+
+resources
+    languages/html
+    languages/css
+    lib/languages/def
+    lib/text
+    lib/forms
+    lib/comparison
+    lib/logic
+    lib/math
+    lib/kinds
+    lib/tables
+    server

@@ -1,12 +1,6 @@
 The links at the top of every view.
 ===================================
 
-use languages/html
-use languages/css
-use lib/languages/def
-use lib/text
-use lib/forms
-
 The links at the top of every view. The page puts them in its <nav def="site nav">.
 -----------------------------------------------------------------------------------
 html site nav
@@ -37,3 +31,10 @@ css site nav style
 
 def the nav part
     site nav with "{style}" replaced by site nav style
+
+resources
+    languages/html
+    languages/css
+    lib/languages/def
+    lib/text
+    lib/forms

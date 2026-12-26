@@ -1,20 +1,6 @@
 The website's one page: its HTML, its style and its script, with every view in it.
 ==================================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/joined
-use lib/lists
-use lib/text
-use languages/html
-use languages/css
-use languages/javascript
-use components/nav
-use components/home
-use components/hello
-use components/bmi
-use components/missing
-
 This website's one page: its name and links at the top, every view (shown inside <main>, where their templates are), the site's style, and the script that switches views. Each element with def="..." gets that def's HTML.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 html site page
@@ -253,3 +239,18 @@ def the whole page
     page is page with "{nav}" replaced by the nav part
     page is page with "{script}" replaced by web script
     page with "{views}" replaced by views
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/joined
+    lib/lists
+    lib/text
+    languages/html
+    languages/css
+    languages/javascript
+    components/nav
+    components/home
+    components/hello
+    components/bmi
+    components/missing

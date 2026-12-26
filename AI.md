@@ -23,24 +23,25 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    commands, and a line the compiler cannot read says when a plan could write it.
 2. Read the language and its phrases once: `def-phrase index --models > PHRASES.md`. It gives the
    kernel's page (KERNEL.md), says how a program and a new word are written and how a line is grouped, then lists every phrase of every
-   library, a line each, under the `use` line that brings it, with what it does, an example and the
+   library, a line each, under the resource that brings it, with what it does, an example and the
    kinds it takes (`def-phrase index` alone gives the phrases).
 3. For one thing: `def-phrase find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
-   the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the `use` line it
+   the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the resource it
    needs; then it ranks the phrases that say something like it, with what each does, an example and the
    kinds it takes. It matches a phrase's words, the comment that says what it does, and a few words
    that mean the same (`biggest` finds `largest of`, `how many` finds `count of`): read what it writes
    before you take it. `def-phrase find --json "..."` gives the same as JSON, and
-   `def-phrase problems --json PROGRAM` gives the error with its line, column and the `use` it needs.
+   `def-phrase problems --json PROGRAM` gives the error with its line, column and the resource it needs.
 4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it: the
    program holds no `def`, only what it does in order, and its words are in files beside it.
 
 ## While writing
 
-- **A file starts with its `use` lines.** The compiler has no words of its own: `def` is in
+- **A file ends with its `resources`.** Under that line, indented, is the name of each library it
+  uses, one a line. The compiler has no words of its own: `def` is in
   `lib/languages/def`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `sum of` in `lib/lists`.
-  A file reads only what it `use`s itself, not what the files it uses use. So every program
-  starts with `use lib/languages/def`: def-phrase reads its lines.
+  A file reads only with its own resources, not with those of the files it uses. So every
+  program has `lib/languages/def` there: def-phrase reads its lines.
 - **Write the phrase as it is listed.** `sum of NUMBERS` is `sum of nums`, not `the sum of nums` or
   `summ of nums`. A word that is nearly right is not a word.
 - **Put a comment over every word you define.** A comment is plain lines with `---` under them,
@@ -72,13 +73,13 @@ Run it (or `def-phrase read FILE`). The error names the line and one of these:
 
 | The error says | Do |
 |---|---|
-| `cannot read this line without `use lib/lists`` | add that `use` line |
-| `cannot read this line without `use NAME from FILE`` | a name another file shares: add that line |
-| `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the line as the phrases would write it (tried to read there first, or with the `use` it needs): take it if it means what you meant, or look for another with `def-phrase find` |
+| `cannot read this line without the resource `lib/lists`` | add `lib/lists` under `resources` |
+| `cannot read this line without the resource `NAME from FILE`` | a name another file shares: add `NAME from FILE` under `resources` |
+| `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the line as the phrases would write it (tried to read there first, or with the resource it needs): take it if it means what you meant, or look for another with `def-phrase find` |
 | the same, with no suggestion | a name may be unset, or the phrase is not written the way any word is: `def-phrase find` the idea in other words |
 | `does not take a whole number`, with `read as: ...` | the line was grouped another way than you meant: add parentheses where `read as` is wrong |
 | `this line reads two ways: ..., and ...` | it shows both readings: write parentheses (or a comma) for the one you meant |
-| `two words read this equally well: FILE:LINE and FILE:LINE` | two libraries define the same phrase: leave one `use` out, or give the file its own word |
+| `two words read this equally well: FILE:LINE and FILE:LINE` | two libraries define the same phrase: leave one resource out, or give the file its own word |
 
 `def-phrase words FILE` lists what the file can write now, and `def-phrase read FILE` how each line was grouped.
 `def-phrase check FILE` says what could be cleaner in the words the file defines.

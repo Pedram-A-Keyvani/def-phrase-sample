@@ -2,12 +2,6 @@ The Fibonacci number of the size you give, worked out the slow way: a word that 
 twice.
 ============================================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/comparison
-use lib/math
-
 def fibonacci N
     lower is N - 1
     lowest is N - 2
@@ -15,3 +9,10 @@ def fibonacci N
 
 give size
 say fibonacci size
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/comparison
+    lib/math

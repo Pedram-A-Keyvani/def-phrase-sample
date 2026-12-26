@@ -1,12 +1,13 @@
 A `+` of its own, that puts two values side by side.
 ====================================================
 
-use lib/languages/def
-use lib/joined
-
 LEFT and RIGHT as one text.
 Example: 1 + 2
          → "12"
 ---------------------------
 def LEFT + RIGHT
     LEFT "" RIGHT
+
+resources
+    lib/languages/def
+    lib/joined

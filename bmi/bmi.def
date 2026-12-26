@@ -1,11 +1,6 @@
 The body mass index: a weight in kg over a height in m (or cm) squared, and what it says.
 =========================================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/comparison
-use lib/math
-
 A height in meters. A number over 3 can only be centimeters, so it is divided by 100.
 Example: 175 as meters
          → 1.75
@@ -28,3 +23,9 @@ def verdict for BMI
     finish with "underweight" when BMI < 18.5
     finish with "overweight" when BMI >= 25
     "healthy"
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/comparison
+    lib/math

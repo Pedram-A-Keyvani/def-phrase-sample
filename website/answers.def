@@ -1,21 +1,6 @@
 What the website answers: which addresses there are, and what each gives.
 =========================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/comparison
-use lib/logic
-use lib/joined
-use lib/text
-use lib/lists
-use lib/tables
-use lib/formats
-use lib/math
-use server
-use components/home
-use components/hello
-use components/bmi
-
 Answers one request, by the first rule that fits it: an address under /api/ gets its data, any
 other the page, which shows the view for the address. PATHS are the addresses of its views.
 ----------------------------------------------------------------------------------------------
@@ -75,3 +60,19 @@ def the view path of PATH
     repeat while both (path ends with "/") and ((length of path) > 1)
         path is part of path from 1 to ((length of path) - 1)
     path
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/comparison
+    lib/logic
+    lib/joined
+    lib/text
+    lib/lists
+    lib/tables
+    lib/formats
+    lib/math
+    server
+    components/home
+    components/hello
+    components/bmi

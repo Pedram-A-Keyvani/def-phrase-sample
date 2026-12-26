@@ -1,13 +1,6 @@
 Prime numbers: whether a number is one, and how many there are up to a limit.
 =============================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/math
-use lib/comparison
-use lib/kinds
-use lib/logic
-
 True if DIVISOR goes into N a whole number of times.
 Example: 3 divides 12
          → True
@@ -36,3 +29,11 @@ def primes up to LIMIT
     for each n in numbers from 2 to LIMIT
         count is count + 1 when n is prime
     count
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/math
+    lib/comparison
+    lib/kinds
+    lib/logic

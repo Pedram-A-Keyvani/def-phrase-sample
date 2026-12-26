@@ -1,9 +1,11 @@
 `css NAME` is written as `html NAME` is: the lines below it are the style sheet.
 ================================================================================
-use html
-use lib/languages/def
-use lib/kernel
-use lib/forms
-use lib/tables
 
 kernel["languages"]["css"] is "html"
+
+resources
+    html
+    lib/languages/def
+    lib/kernel
+    lib/forms
+    lib/tables

@@ -1,18 +1,5 @@
 The words a game of blackjack is told in: a bet, the player's turn, and how a round ends.
 =========================================================================================
-use lib/languages/def
-use lib/flags
-use lib/forms
-use lib/console
-use lib/comparison
-use lib/logic
-use lib/math
-use lib/text
-use lib/lists
-use lib/tables
-use lib/kinds
-use lib/joined
-use cards
 
 Asks for a bet until it is a whole number from 0 to CHIPS. With no chips left the bet is 0.
 -------------------------------------------------------------------------------------------
@@ -122,3 +109,18 @@ def say goodbye with CHIPS after coming with START
         say ("You leave with " CHIPS " chips.") colored by (CHIPS - START)
     otherwise
         say "You have no chips left." colored by -1
+
+resources
+    lib/languages/def
+    lib/flags
+    lib/forms
+    lib/console
+    lib/comparison
+    lib/logic
+    lib/math
+    lib/text
+    lib/lists
+    lib/tables
+    lib/kinds
+    lib/joined
+    cards

@@ -1,11 +1,5 @@
 Splitting and replacing in a long text: give it words joined by ", ".
 =====================================================================
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/math
-use lib/text
-use lib/lists
 
 def churn TEXT
     parts is TEXT split by ","
@@ -15,3 +9,11 @@ def churn TEXT
 
 give data
 churn data
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/math
+    lib/text
+    lib/lists

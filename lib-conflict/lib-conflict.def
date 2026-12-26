@@ -1,15 +1,6 @@
 Two words written alike: the `+` of plus.def and lib/math's, and how a line chooses one.
 ========================================================================================
 
-use lib/console
-use lib/languages/def
-use lib/joined
-use lib/math
-use lib/forms
-use lib/statements/prefer
-use lib/statements/from
-use plus
-
 prefer plus
 say "From plus: 1 + 2 = " + 3
 
@@ -18,3 +9,13 @@ from lib/math:
     say "From lib/math: 1 + 2 = " x
 
 say "Combined: 1 + 2 = " + (1 + 2 from lib/math)
+
+resources
+    lib/console
+    lib/languages/def
+    lib/joined
+    lib/math
+    lib/forms
+    lib/statements/prefer
+    lib/statements/from
+    plus

@@ -14,22 +14,17 @@ def-phrase run my-app
 
 ```
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.48.1 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.49.0 as lib
 ```
 
 ## A program
 
-A program is a file of lines. `use` brings in a library: a file of words, in a package the app lists.
+A program is a file of lines. It ends with `resources`: under that line are the names of the
+libraries it uses, each a file of words, in a package the app lists.
 
 ```
 The Fibonacci number of a size you give.
 ========================================
-
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/comparison
-use lib/math
 
 The NUMBER-th Fibonacci number: each is the sum of the two before it.
 Example: fibonacci 10
@@ -42,6 +37,13 @@ def fibonacci NUMBER
 
 ask for size
 say fibonacci size
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/comparison
+    lib/math
 ```
 
 `lib/languages/def` is def-phrase itself: it reads these lines, and has `def`. `lib/forms` has `is`
@@ -83,10 +85,10 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
 
 ## A program that reads like a journal
 
-Keep the file a program starts in free of `def`: only its `use` lines, and what it does, in order.
-The words it is told in go in files of their own beside it. Someone who has never seen the language
-can then read the program as they would a README, and opens a word's file only to learn how it is
-done. `black-jack.def` is told this way, in the words of `game.def` and `cards.def`.
+Keep the file a program starts in free of `def`: only what it does, in order, and its
+`resources`. The words it is told in go in files of their own beside it. Someone who has never seen
+the language can then read the program as they would a README, and opens a word's file only to learn
+how it is done. `black-jack.def` is told this way, in the words of `game.def` and `cards.def`.
 
 A phrase that starts with a word of its own reads best there: in `say "You: " the cards of hand`
 there is one way to group the line, where `say "You: " hand shown` has two and needs brackets.
@@ -102,7 +104,7 @@ only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main
 | `given`, `gives` | [Writing a word](#writing-a-word) |
 | `cshared` | [Writing a word](#writing-a-word) |
 | `[inside NAMES]` | [Which word reads a line](#which-word-reads-a-line) |
-| `shared`, `use NAME from FILE` | [Shared names](#shared-names) |
+| `shared`, `NAME from FILE` | [Shared names](#shared-names) |
 | `is always` | [Names that never change](#names-that-never-change) |
 | `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
 | `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
@@ -148,21 +150,23 @@ A name belongs to the body that sets it. For data that words share while the app
 once with `shared` (from `lib/statements`):
 
 ```
-use lib/languages/def
-use lib/statements
-
 shared total is 0
 
 def count ONE
     total is total + ONE
+
+resources
+    lib/languages/def
+    lib/statements
 ```
 
 `total` is the same variable in all of this file's words and lines. Another file gets it only by
-asking, and `use` of the file alone does not:
+asking under its `resources`, and the file's name alone there does not:
 
 ```
-use total from counter
-use total as visits from counter
+resources
+    total from counter
+    total as visits from counter
 ```
 
 The first makes `total` here counter's; the second gives it a name of your own. That takes the one name, not the file's words, and is not passed on. Without it, a `total` set in a
@@ -180,7 +184,7 @@ chips is buy-in
 
 A line that sets `buy-in` again, anywhere, is an error, so a value the program counts on is written
 once and stays what it says. The file's words read it, and another file takes it as it takes a shared
-name, with `use buy-in from FILE`. A list or a table is not one, as what is in it can change.
+name, with `buy-in from FILE` under `resources`. A list or a table is not one, as what is in it can change.
 
 ## Which word reads a line
 
@@ -207,14 +211,15 @@ a comma, or a name for a part. If words from two files read a line equally well,
 that shows what each does and how to choose. `lib/statements` gives three ways, from the nearest:
 
 ```
-use lib/languages/def
-use lib/statements
-
 say (2 + 5 from lib/math)
 from lib/vectors:
     say a + b
 prefer lib/math, lib/vectors
 say c + d
+
+resources
+    lib/languages/def
+    lib/statements
 ```
 
 The words in the brackets take lib/math's, the lines under `from lib/vectors:` take lib/vectors',
@@ -234,7 +239,7 @@ language: `machine[for SIGN in [>=, >, <=, <]] A SIGN B` makes the four orders f
 An abbreviation is in capitals too, so say that it is part of the phrase:
 `def[literal HTML] VALUE as HTML`. An argument that the body never uses is reported as an error.
 
-`[NAME has its name]` (`use lib/flags`) makes NAME the name of a variable: the word gets the name as
+`[NAME has its name]` (resource `lib/flags`) makes NAME the name of a variable: the word gets the name as
 a text, and the variable gets what the word gives. `give NAME` and `NAME is VALUE` are written that
 way, and the place need not be the first: `def[NAME has its name] keep VALUE as NAME`.
 

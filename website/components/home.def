@@ -1,16 +1,6 @@
 The home view: the visits counted, and the time, from /api/visit.
 =================================================================
 
-use languages/html
-use languages/css
-use lib/languages/def
-use lib/text
-use lib/statements
-use lib/forms
-use lib/math
-use lib/tables
-use lib/time
-
 The front page: counts the visit and shows the time.
 ----------------------------------------------------
 html home view
@@ -49,3 +39,14 @@ def the visit data
     put time in data at "time"
     put today in data at "today"
     data
+
+resources
+    languages/html
+    languages/css
+    lib/languages/def
+    lib/text
+    lib/statements
+    lib/forms
+    lib/math
+    lib/tables
+    lib/time

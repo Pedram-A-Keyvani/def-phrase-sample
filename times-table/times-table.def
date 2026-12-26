@@ -1,9 +1,10 @@
 Asks for a number, and says its times table.
 ============================================
 
-use lib/languages/def
-use lib/console
-use table
-
 give number
 times table of number
+
+resources
+    lib/languages/def
+    lib/console
+    table

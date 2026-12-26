@@ -10,19 +10,20 @@ A website, as a program: run it with `def-phrase run website`, then open http://
   languages/          `html`, `css` and `javascript` blocks
 ===================================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/logic
-use lib/console
-use lib/joined
-use lib/math
-use server
-use page
-use answers
-
 page is the whole page
 views is the paths of page
 port is (the environment "PORT" or else "8000") as a number
 say "open http://localhost:" port " (Ctrl+C stops it)"
 repeat while true
     answer (the next request on port port) with page of views
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/logic
+    lib/console
+    lib/joined
+    lib/math
+    server
+    page
+    answers

@@ -1,12 +1,6 @@
 A list of the numbers up to the size you give, and its count, sum and largest.
 ==============================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/math
-use lib/lists
-
 def build list to LAST
     items is []
     for each n in numbers from 1 to LAST
@@ -17,3 +11,10 @@ def build list to LAST
 
 give size
 build list to size
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/math
+    lib/lists

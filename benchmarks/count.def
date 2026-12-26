@@ -1,14 +1,6 @@
 Counting words in a table: give it words joined by spaces.
 ==========================================================
 
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/tables
-use lib/math
-use lib/text
-use lib/lists
-
 def seen WORD in COUNTS
     old is COUNTS at WORD
     new is old + 1 if COUNTS has WORD otherwise 1
@@ -24,3 +16,12 @@ def tally TEXT
 
 give data
 tally data
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/tables
+    lib/math
+    lib/text
+    lib/lists

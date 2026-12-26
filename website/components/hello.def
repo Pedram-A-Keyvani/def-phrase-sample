@@ -1,17 +1,6 @@
 The hello view: a form for a name, and the greeting at /api/hello.
 ==================================================================
 
-use languages/html
-use languages/css
-use languages/javascript
-use lib/languages/def
-use lib/text
-use lib/forms
-use lib/joined
-use lib/lists
-use lib/tables
-use server
-
 Asks for a name and shows def-phrase's greeting.
 ------------------------------------------------
 html hello view
@@ -71,3 +60,15 @@ def the greeting data for ADDRESS
     data is a new table
     put "Hello, " name "!" in data at "greeting"
     data
+
+resources
+    languages/html
+    languages/css
+    languages/javascript
+    lib/languages/def
+    lib/text
+    lib/forms
+    lib/joined
+    lib/lists
+    lib/tables
+    server

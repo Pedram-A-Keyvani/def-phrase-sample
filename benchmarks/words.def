@@ -1,13 +1,6 @@
 The words of a long text, and how long they are: give it words joined by spaces.
 ================================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/math
-use lib/text
-use lib/lists
-
 def measure TEXT
     letters is 0
     found is words of TEXT
@@ -18,3 +11,11 @@ def measure TEXT
 
 give data
 measure data
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/math
+    lib/text
+    lib/lists

@@ -1,19 +1,5 @@
 Cards: a deck of 52, hands, and what they count for in blackjack.
 =================================================================
-use lib/languages/def
-use lib/forms
-use lib/comparison
-use lib/logic
-use lib/math
-use lib/text
-use lib/lists
-use lib/random
-use lib/joined
-use lib/console
-use lib/kinds
-use lib/tables
-use lib/kernel as self
-use lib/flags
 
 A deck of 52 cards: the thirteen ranks of each of the four suits, like "A♠" or "10♥".
 Example: count of a new deck
@@ -179,3 +165,19 @@ Whether colors are turned off, as the environment variable NO_COLOR asks.
 -------------------------------------------------------------------------
 def colors are off
     not ((the environment "NO_COLOR") is nothing)
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/comparison
+    lib/logic
+    lib/math
+    lib/text
+    lib/lists
+    lib/random
+    lib/joined
+    lib/console
+    lib/kinds
+    lib/tables
+    lib/kernel as self
+    lib/flags

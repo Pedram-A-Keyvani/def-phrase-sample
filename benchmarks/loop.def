@@ -1,12 +1,6 @@
 A loop up to the size you give, that adds and takes away as it goes.
 ====================================================================
 
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/comparison
-use lib/math
-
 def walk to LAST
     total is 0
     for each n in numbers from 1 to LAST
@@ -15,3 +9,10 @@ def walk to LAST
 
 give size
 say walk to size
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/comparison
+    lib/math

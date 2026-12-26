@@ -8,16 +8,6 @@ Cards are drawn in color: set NO_COLOR (`NO_COLOR=1 def-phrase run black-jack`) 
   game.def            the words it is told in: a bet, a turn, a result
   cards.def           the deck, the hands, and how they look
 ======================================================================
-use lib/languages/def
-use lib/statements
-use lib/forms
-use lib/console
-use lib/comparison
-use lib/logic
-use lib/math
-use lib/joined
-use cards
-use game
 
 buy-in is always 100
 dealer-limit is always 17
@@ -51,3 +41,15 @@ repeat while bet > 0
     bet is a bet out of chips
 
 say goodbye with chips after coming with buy-in
+
+resources
+    lib/languages/def
+    lib/statements
+    lib/forms
+    lib/console
+    lib/comparison
+    lib/logic
+    lib/math
+    lib/joined
+    cards
+    game

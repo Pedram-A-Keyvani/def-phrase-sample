@@ -1,12 +1,6 @@
 The view for an address the website does not know.
 ==================================================
 
-use languages/html
-use languages/css
-use lib/languages/def
-use lib/text
-use lib/forms
-
 Shown for an address the app doesn't know (path="*" means any other address).
 -----------------------------------------------------------------------------
 html missing view
@@ -32,3 +26,10 @@ The view with its style and script written into it.
 def the missing part
     part is missing view with "{style}" replaced by missing style
     part
+
+resources
+    languages/html
+    languages/css
+    lib/languages/def
+    lib/text
+    lib/forms

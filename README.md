@@ -12,7 +12,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of `game.def` and `cards.def`; cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
 | `bmi/` | a program in two files, and questions inside a word |
 | `times-table/` | a loop, and text joined with math |
-| `primes/` | work in parallel (`use lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
+| `primes/` | work in parallel (resource `lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
 | `website/` | a web server and a single page app (its server does not run on Windows yet), with its own words in `answers.def`, `server.def` and `languages/` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |
 
@@ -96,7 +96,7 @@ What the numbers do not show:
   instructions as v0.14.0 or fewer: `letter` 40% fewer, `json` 5%, `words` 5%, `replace` 3%,
   `text` 1%. v0.17.0 to v0.35.0 change only `def-phrase find`, `plan`, `describe`, `help`, `index`, the messages, the comments,
   comparisons in words (`is more than`), new words (`square root of`, `to the power of`) and
-  formulas in a file of their own (`use lib/formulas`), the flags `[NAME has its name]` and
+  formulas in a file of their own (resource `lib/formulas`), the flags `[NAME has its name]` and
   `[ITEM is its name]` in place of `naming` and `[ITEM as written]`,
   and build the same program for every benchmark as v0.16.0: from v0.27.0 its C also holds the
   new words, unused. v0.36.0 moves C the library shared into words of its own. v0.37.0 adds
@@ -108,7 +108,7 @@ What the numbers do not show:
   version of `count of` for every list; `words` runs 0.45% more instructions, in the same time,
   and the rest as with v0.37.0. v0.39.0 writes `random number between` and the compiler's records
   in def-phrase, and builds the same program for every benchmark as v0.38.0. v0.40.0 says
-  `[indented BODY]` for `[block BODY]`, which is all the compiler now reads, adds `use lib/parallel`, and
+  `[indented BODY]` for `[block BODY]`, which is all the compiler now reads, adds `lib/parallel`, and
   builds the same program for every benchmark again. v0.41.0 adds `VALUE as a text`, which gives a
   text as it is, with nothing copied, where `"" VALUE` copied it, and builds the same program again. v0.42.0 adds each library's standard find index: `find` and `plan` rank their phrases from `find.index`, written by `def-phrase index --write`. v0.43.0 writes in def-phrase the words that were C, over a text that grows where it is and
   the flag `[ITEM is changed]`, for a def that sets the name it is given. Against v0.35.0, on
@@ -123,7 +123,8 @@ What the numbers do not show:
   adds `NAME is always VALUE`, needs def-phrase v0.46.0, and builds the same program again. v0.47.0 needs
   def-phrase v0.47.0, and builds the same program again. v0.47.1 runs on a Mac, and builds the same
   program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.1
-  runs on Windows, and every benchmark takes as long as with v0.47.1.
+  runs on Windows, and every benchmark takes as long as with v0.47.1. v0.49.0 has what a file
+  uses under `resources`, at its end, needs def-phrase v0.49.0, and builds the same program again.
 
 ## The website
 

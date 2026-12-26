@@ -9,12 +9,6 @@ The [guide](GUIDE.md) says more, and [READING.md](https://github.com/Pedram-A-Ke
 A hand of cards, and what it is worth.
 ======================================
 
-use lib/languages/def
-use lib/forms
-use lib/console
-use lib/lists
-use lib/comparison
-
 The total of the cards in HAND.
 Example: the total of [10, 9]
          → 19
@@ -31,10 +25,17 @@ def what HAND is worth
 
 hand is [10, 9, 5]
 say what hand is worth
+
+resources
+    lib/languages/def
+    lib/forms
+    lib/console
+    lib/lists
+    lib/comparison
 ```
 
-It says `bust`. `lib/languages/def` is def-phrase itself, and comes first; `lib/forms` has `is`,
-`when`, `for each`, `repeat` and `if ... otherwise`, `lib/console` has `say` and `give`, `lib/lists`
+It says `bust`. What the file uses is under `resources`, at its end: `lib/languages/def` is
+def-phrase itself, `lib/forms` has `is`, `when`, `for each`, `repeat` and `if ... otherwise`, `lib/console` has `say` and `give`, `lib/lists`
 `sum of`, and `lib/comparison` `>` and `=`.
 
 A comment is plain lines with `---` under them, or `===` under what the file is. Three marks are
@@ -98,7 +99,7 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
 - **`HAND` and `hand` are two names.** In a body, the capitals are what the word was given.
 - **Two files with a word written alike** stop a line that either reads: choose with
   `(2 + 5 from lib/math)`, `from lib/math:` over lines, or `prefer lib/math` before them
-  (`use lib/statements`).
+  (resource `lib/statements`).
 
 ## Tools
 

@@ -2,16 +2,6 @@ Counts the prime numbers up to eight limits, each part of the limits in a proces
 and finds the first limit with more than 10000 primes up to it.
 =============================================================================================
 
-use lib/languages/def
-use lib/console
-use lib/forms
-use lib/parallel
-use lib/joined
-use lib/lists
-use lib/math
-use lib/comparison
-use prime
-
 limits is [20000, 40000, 60000, 80000, 100000, 120000, 140000, 160000]
 counts is limits
 for each count in counts in parallel
@@ -20,3 +10,14 @@ for each n in numbers from 1 to count of limits
     say (limits # n) ": " (counts # n) " primes"
 find limit in limits in parallel where (primes up to limit) > 10000
 say "The first limit with more than 10000 primes up to it is " limit "."
+
+resources
+    lib/languages/def
+    lib/console
+    lib/forms
+    lib/parallel
+    lib/joined
+    lib/lists
+    lib/math
+    lib/comparison
+    prime
