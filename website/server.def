@@ -2,14 +2,60 @@ A web server for this computer only (127.0.0.1), answering one request at a time
 The C below only talks to the network; reading a request and writing an answer is def-phrase.
 =============================================================================================
 
+The network is the same on every system, but Windows has other names for some of it: they are given
+here, so that the words below are written once.
+---------------------------------------------------------------------------------------------------
 cshared
+    #include <errno.h>
+    #ifdef _WIN32
+    #include <winsock2.h>
+    #define ALONE SO_EXCLUSIVEADDRUSE /* there, SO_REUSEADDR lets two programs have one port */
+    #define SENT_ALL SD_SEND
+    #else
     #include <netinet/in.h>
     #include <signal.h>
     #include <sys/socket.h>
     #include <sys/time.h>
     #include <unistd.h>
-    #include <errno.h>
-    static int dl_listener = -1, dl_visitor = -1;
+    typedef int SOCKET;
+    #define INVALID_SOCKET (-1)
+    #define closesocket close
+    #define ALONE SO_REUSEADDR /* a port just left can be had again at once */
+    #define SENT_ALL SHUT_WR
+    #endif
+    static SOCKET dl_listener = INVALID_SOCKET, dl_visitor = INVALID_SOCKET;
+    /* before the network is used */
+    static void dl_network_ready(void) {
+    #ifdef _WIN32
+        WSADATA about;
+        WSAStartup(MAKEWORD(2, 2), &about);
+    #else
+        signal(SIGPIPE, SIG_IGN); /* a visitor who leaves does not end the program */
+    #endif
+    }
+    /* why the network could not do what it was asked last */
+    static const char *dl_network_said(void) {
+    #ifdef _WIN32
+        static char number[40];
+        int said = WSAGetLastError();
+        bool taken = said == WSAEADDRINUSE, kept = said == WSAEACCES;
+        snprintf(number, sizeof number, "Windows says error %d", said);
+        const char *other = number;
+    #else
+        bool taken = errno == EADDRINUSE, kept = errno == EACCES;
+        const char *other = strerror(errno);
+    #endif
+        return taken ? "another program is using it" : kept ? "the system keeps it for itself" : other;
+    }
+    /* SOCKET waits at most so many MILLISECONDS, to receive (SO_RCVTIMEO) or to send (SO_SNDTIMEO) */
+    static void dl_wait_at_most(SOCKET socket, int what, int milliseconds) {
+    #ifdef _WIN32
+        DWORD wait = (DWORD)milliseconds;
+    #else
+        struct timeval wait = {milliseconds / 1000, milliseconds % 1000 * 1000};
+    #endif
+        setsockopt(socket, SOL_SOCKET, what, (const char *)&wait, sizeof wait);
+    }
 
 what def-phrase cannot do for itself: the network, and the bytes of a text
 --------------------------------------------------------------------------
@@ -19,26 +65,28 @@ Example: listen on port 8000
 ----------------------------------------------------------------------
 machine listen on port PORT
     given int
-        if (dl_listener >= 0) return;
-        signal(SIGPIPE, SIG_IGN);
+        if (dl_listener != INVALID_SOCKET) return;
+        dl_network_ready();
         struct sockaddr_in here = {.sin_family = AF_INET, .sin_port = htons((uint16_t)PORT), .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
         int again = 1;
         dl_listener = socket(AF_INET, SOCK_STREAM, 0);
-        if (PORT < 1 || PORT > 65535 || dl_listener < 0 || setsockopt(dl_listener, SOL_SOCKET, SO_REUSEADDR, &again, sizeof again)
-            || bind(dl_listener, (struct sockaddr *)&here, sizeof here) || listen(dl_listener, 16))
-            dl_error(where, "cannot listen on port %lld: %s", (long long)PORT, strerror(errno));
+        if (PORT < 1 || PORT > 65535 || dl_listener == INVALID_SOCKET || setsockopt(dl_listener, SOL_SOCKET, ALONE, (const char *)&again, sizeof again)
+            || bind(dl_listener, (struct sockaddr *)&here, sizeof here) || listen(dl_listener, 16)) {
+            const char *why = PORT < 1 || PORT > 65535 ? "a port is a number from 1 to 65535" : dl_network_said();
+            if (dl_listener != INVALID_SOCKET) closesocket(dl_listener), dl_listener = INVALID_SOCKET;
+            dl_error(where, "cannot listen on port %lld: %s", (long long)PORT, why);
+        }
 
 Waits for the next visitor, and gives what it sent, up to the empty line that ends a request:
 at most 8 KB, or what came in 2 seconds, so a silent visitor does not hold up the others.
 ---------------------------------------------------------------------------------------------
 machine what the next visitor asks
     given nothing, gives text
-        if (dl_listener < 0) dl_error(where, "listen on a port first");
-        if (dl_visitor >= 0) close(dl_visitor);
-        do dl_visitor = accept(dl_listener, NULL, NULL); while (dl_visitor < 0);
-        struct timeval wait = {2, 0};
-        setsockopt(dl_visitor, SOL_SOCKET, SO_RCVTIMEO, &wait, sizeof wait);
-        setsockopt(dl_visitor, SOL_SOCKET, SO_SNDTIMEO, &wait, sizeof wait);
+        if (dl_listener == INVALID_SOCKET) dl_error(where, "listen on a port first");
+        if (dl_visitor != INVALID_SOCKET) closesocket(dl_visitor);
+        do dl_visitor = accept(dl_listener, NULL, NULL); while (dl_visitor == INVALID_SOCKET);
+        dl_wait_at_most(dl_visitor, SO_RCVTIMEO, 2000);
+        dl_wait_at_most(dl_visitor, SO_SNDTIMEO, 2000);
         char asked[8192];
         size_t length = 0;
         ssize_t got;
@@ -53,7 +101,7 @@ Sends TEXT to the visitor, as it is.
 ------------------------------------
 machine write TEXT to the visitor
     given text
-        for (size_t at = 0; dl_visitor >= 0 && at < TEXT->length;) {
+        for (size_t at = 0; dl_visitor != INVALID_SOCKET && at < TEXT->length;) {
             ssize_t sent = send(dl_visitor, TEXT->at + at, TEXT->length - at, 0);
             if (sent <= 0) break; /* the visitor left */
             at += (size_t)sent;
@@ -64,13 +112,12 @@ is read away first, for at most a fifth of a second: closing with it unread woul
 --------------------------------------------------------------------------------------------------
 machine close the visitor
     given nothing
-        if (dl_visitor < 0) return;
-        shutdown(dl_visitor, SHUT_WR);
-        struct timeval wait = {0, 200000};
-        setsockopt(dl_visitor, SOL_SOCKET, SO_RCVTIMEO, &wait, sizeof wait);
+        if (dl_visitor == INVALID_SOCKET) return;
+        shutdown(dl_visitor, SENT_ALL);
+        dl_wait_at_most(dl_visitor, SO_RCVTIMEO, 200);
         char unread[4096];
         for (int n = 0; n < 16 && recv(dl_visitor, unread, sizeof unread, 0) > 0; n++) {}
-        close(dl_visitor), dl_visitor = -1;
+        closesocket(dl_visitor), dl_visitor = INVALID_SOCKET;
 
 How many bytes TEXT has: a letter past ASCII has more than one.
 ---------------------------------------------------------------

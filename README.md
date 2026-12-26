@@ -13,7 +13,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | `bmi/` | a program in two files, questions inside a word, and what to say when `it did not work?` |
 | `times-table/` | a loop, and text joined with math |
 | `primes/` | work in parallel (resource `lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
-| `website/` | a web server and a single page app (its server does not run on Windows yet), with its own words in `answers.def`, `server.def` and `languages/` |
+| `website/` | a web server and a single page app, with its own words in `answers.def`, `server.def` and `languages/` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |
 
 ## Running a sample
