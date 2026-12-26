@@ -125,7 +125,8 @@ What the numbers do not show:
   program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.1
   runs on Windows, and every benchmark takes as long as with v0.47.1. v0.49.0 has what a file
   uses under `resources`, at its end, needs def-phrase v0.49.0, and builds the same program again. v0.50.0 tells trouble as a story does,
-  with `it did not work?` and `give up because` in place of `fail with`, and needs def-phrase v0.50.0.
+  with `it did not work?` and `give up because` in place of `fail with`, and needs def-phrase v0.50.0; v0.50.1
+  lets `find` and `plan` write them.
 
 ## The website
 
