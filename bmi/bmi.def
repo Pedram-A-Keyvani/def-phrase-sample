@@ -20,9 +20,9 @@ Example: verdict for 22.9
          → "healthy"
 ---------------------------------------------------
 def verdict for BMI
-    finish with "underweight" when BMI < 18.5
-    finish with "overweight" when BMI >= 25
-    "healthy"
+    "underweight" when BMI < 18.5.
+    "overweight" when BMI >= 25.
+    otherwise "healthy".
 
 Says the BMI for a weight and a height, and its verdict.
 --------------------------------------------------------

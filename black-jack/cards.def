@@ -47,24 +47,26 @@ Example: the value of "K♣"
 -------------------------------------------------------------------------------------
 def the value of CARD
     rank is the rank of CARD
-    finish with 11 when rank = "A"
-    finish with 10 when ["J", "Q", "K"] contains rank
-    rank as a number
+    11 when rank = "A".
+    10 when ["J", "Q", "K"] contains rank.
+    otherwise rank as a number.
 
 What HAND counts for. An ace counts 1 instead of 11 for as long as the hand is over 21.
 Example: the total of ["A♠", "9♥", "5♦"]
          → 15
 ---------------------------------------------------------------------------------------
 def the total of HAND
-    total is 0
-    aces is 0
-    for each card in HAND
-        total is total + (the value of card)
-        aces is aces + 1 if (the rank of card) = "A" otherwise aces
+    total is the sum of the value of each card in HAND
+    aces is the count of (each card in HAND that is an ace)
     repeat while both total > 21 and aces > 0
-        total is total - 10
-        aces is aces - 1
+        total goes down by 10
+        aces goes down by 1
     total
+
+An ace, of any suit.
+--------------------
+def CARD is an ace
+    (the rank of CARD) = "A"
 
 21 with the first two cards.
 ----------------------------
@@ -88,9 +90,7 @@ Example: the cards of ["A♠", "K♥"]
          → "A♠ K♥ (21)", each card drawn as a card
 -----------------------------------------------------------------------
 def the cards of HAND
-    faces is []
-    for each card in HAND
-        add (the face of card) to faces
+    faces is the face of each card in HAND
     (faces joined with " ") " (" (the total of HAND) ")"
 
 What the dealer lets you see of HAND at first: one card face up, the other face down.
@@ -106,15 +106,15 @@ Example: the face of "Q♥"
          → " Q♥ " in red on white
 ----------------------------------------------------------------------------------------------
 def the face of CARD
-    finish with CARD when colors are off
-    finish with (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦")
-    (" " CARD " ") in black on white
+    CARD when colors are off.
+    (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦").
+    otherwise (" " CARD " ") in black on white.
 
 A card face down: its blue back.
 --------------------------------
 def a card face down
-    finish with "??" when colors are off
-    " ?? " in white on blue
+    "??" when colors are off.
+    otherwise " ?? " in white on blue.
 
 Each of COLORS on each of BACKGROUNDS: the codes of both.
 ---------------------------------------------------------

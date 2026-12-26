@@ -15,9 +15,9 @@ dealer-limit is always 17
 chips is buy-in
 deck is a new deck
 say "Blackjack. You have " chips " chips."
-bet is a bet out of chips
 
-repeat while bet > 0
+bet is a bet out of chips
+until it equals 0
     deck is a new deck when deck is running low
     hand is two cards from deck
     dealer is two cards from deck
@@ -31,14 +31,13 @@ repeat while bet > 0
         play hand from deck for bet out of chips
         hand is still in the game?
             say "Dealer: " the cards of dealer
-            repeat while the total of dealer < dealer-limit
+            repeat until the total of dealer >= dealer-limit
                 dealer draws from deck saying "Dealer draws"
 
     result is the result of hand against dealer
     announce result
-    chips is chips + (bet * the odds of result, rounded)
+    chips goes up by (bet * the odds of result, rounded)
     say "You have " chips " chips."
-    bet is a bet out of chips
 
 say goodbye with chips after coming with buy-in
 

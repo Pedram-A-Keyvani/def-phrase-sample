@@ -1,5 +1,7 @@
 # def-phrase-sample
 
+**Code like a story**: what that asks of a program is in the [manifesto](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/MANIFESTO.md), and these are programs told so.
+
 Sample programs in def-phrase, for the compiler in
 [def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase) and the words in
 [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
@@ -9,7 +11,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | Sample | Shows |
 |---|---|
 | `hello-world/` | the smallest program: `say "Hello world!"` |
-| `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of `game.def` and `cards.def`; cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
+| `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of `game.def` and `cards.def`; rules (`VALUE when QUESTION.`), a result with its parts (`a result has news and odds`), and asking `until it fits` |
 | `bmi/` | a program in two files, questions inside a word, and what to say when `it did not work?` |
 | `times-table/` | a loop, and text joined with math |
 | `primes/` | work in parallel (resource `lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
@@ -126,7 +128,9 @@ What the numbers do not show:
   runs on Windows, and every benchmark takes as long as with v0.47.1. v0.49.0 has what a file
   uses under `resources`, at its end, needs def-phrase v0.49.0, and builds the same program again. v0.50.0 tells trouble as a story does,
   with `it did not work?` and `give up because` in place of `fail with`, and needs def-phrase v0.50.0; v0.50.1
-  lets `find` and `plan` write them.
+  lets `find` and `plan` write them. v0.51.0 tells choices as rules (`VALUE when QUESTION.`), a line done again as
+  `until it ...`, a list of one for each as `each ... in`, and a thing by its parts (`a result has news and odds`), and needs
+  def-phrase v0.51.0.
 
 ## The website
 
@@ -143,7 +147,7 @@ answers one request at a time. Its words are libraries of the app itself:
 - `server.def`: waiting for a request, reading `?name=...`, and answering. Only the network is
   C (listen, wait for a visitor, write, close); reading the request, `%`-decoding and the
   answer's header are def-phrase. What is done with a request is written as cases, one line each
-  (`finish with VALUE when QUESTION`): only `GET` is answered (other methods get 405), an address without
+  (`VALUE when QUESTION.`): only `GET` is answered (other methods get 405), an address without
   `/` gets 400, a request longer than 8 KB gets 431, and `answers.def` answers 404 for an
   address with no page or API.
 

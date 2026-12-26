@@ -149,9 +149,8 @@ Example: the next request on port 8000
 ---------------------------------------------------------------------------------------------
 def the next request on port PORT
     listen on port PORT
-    address is an empty text
-    repeat while address is empty
-        address is the address in what the next visitor asks
+    address is the address in what the next visitor asks
+    until it starts with "/"
     address
 
 The address a request ASKED asks for, like "/hello", by these rules in this order: the first that
@@ -160,13 +159,13 @@ Example: the address in "GET /hello HTTP/1.1" (with its empty line)
          → "/hello"
 -------------------------------------------------------------------------------------------------
 def the address in ASKED
-    finish with turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off
-    finish with hung up when ASKED never ended
+    turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off.
+    hung up when ASKED never ended.
     method is the method of ASKED
     address is the address of ASKED
-    finish with turned away with "405 Method Not Allowed" saying "Only GET is answered." when not (method = "GET")
-    finish with turned away with "400 Bad Request" saying "An address starts with /." when not (address starts with "/")
-    address
+    turned away with "405 Method Not Allowed" saying "Only GET is answered." when not (method = "GET").
+    turned away with "400 Bad Request" saying "An address starts with /." when not (address starts with "/").
+    otherwise address.
 
 A request ends with an empty line.
 ----------------------------------
@@ -196,6 +195,10 @@ def turned away with STATUS saying MESSAGE
     respond STATUS with MESSAGE typed "text/plain; charset=utf-8"
     ""
 
+What an answer says when it has nothing else to say: what is wrong.
+-------------------------------------------------------------------
+a refusal has error
+
 Closes the visitor with no answer, and gives no address.
 --------------------------------------------------------
 def hung up
@@ -211,13 +214,9 @@ def NAME asked in ADDRESS
     mark is position of "?" in ADDRESS
     query is (part of ADDRESS from (mark + 1) to (length of ADDRESS)) if mark > 0 otherwise ""
     named is NAME "="
-    value is ""
-    found is false
     for each pair in query split by "&"
-        both (not found) and (pair starts with named) ?
-            value is decoded (part of pair from ((length of named) + 1) to (length of pair))
-            found is true
-    the number or text in value
+        the number or text in decoded (part of pair from ((length of named) + 1) to (length of pair)) when pair starts with named.
+    ""
 
 A value as an address writes it, as it is: `+` is a space and `%` with two hex digits is a byte.
 Example: decoded "J%C3%A9r%C3%B4me+B"
@@ -233,7 +232,7 @@ def decoded TEXT
         low is (hex value of (letter (place + 2) of TEXT)) if place + 2 <= last otherwise -1
         escaped is both c = "%" and (both high >= 0 and low >= 0)
         add ((the byte (high * 16 + low)) if escaped otherwise (" " if c = "+" otherwise c)) to done
-        place is place + (3 if escaped otherwise 1)
+        place goes up by (3 if escaped otherwise 1)
     done put together
 
 The value of a hex digit, or -1 for a letter that is not one.
@@ -259,6 +258,7 @@ resources
     lib/languages/def
     lib/languages/machine
     lib/statements
+    lib/things
     lib/flags
     lib/forms
     lib/comparison

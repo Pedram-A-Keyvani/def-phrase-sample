@@ -44,8 +44,7 @@ The view with its style and script written into it.
 ---------------------------------------------------
 def the hello part
     part is hello view with "{style}" replaced by hello style
-    part is part with "{script}" replaced by count the characters left
-    part
+    part with "{script}" replaced by count the characters left
 
 its data
 --------
@@ -55,11 +54,12 @@ Example: the greeting data for "/api/hello?name=Sam"
 ----------------------------------------------------
 def the greeting data for ADDRESS
     name is ("name" asked in ADDRESS) as a text
-    is name empty?
-        name is "stranger"
-    data is a new table
-    put "Hello, " name "!" in data at "greeting"
-    data
+    name is "stranger" when name is empty
+    a welcome with greeting ("Hello, " name "!")
+
+What the hello view is given to show.
+-------------------------------------
+a welcome has greeting
 
 resources
     languages/html
@@ -70,5 +70,6 @@ resources
     lib/forms
     lib/joined
     lib/lists
-    lib/tables
+    lib/things
+    lib/comparison
     server

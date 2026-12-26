@@ -13,11 +13,11 @@ Example: 13 is prime
          → True
 ----------------------------------------------------------------------------------
 def N is prime
-    finish with false when N < 2
+    false when N < 2.
     divisor is 2
     repeat while divisor * divisor <= N
-        finish with false when divisor divides N
-        divisor is divisor + 1
+        false when divisor divides N.
+        divisor goes up by 1
     true
 
 How many prime numbers there are from 2 up to LIMIT.
@@ -25,10 +25,7 @@ Example: primes up to 10
          → 4
 ----------------------------------------------------
 def primes up to LIMIT
-    count is 0
-    for each n in numbers from 2 to LIMIT
-        count is count + 1 when n is prime
-    count
+    the count of (each n in numbers from 2 to LIMIT that is prime)
 
 resources
     lib/languages/def
@@ -37,3 +34,4 @@ resources
     lib/comparison
     lib/kinds
     lib/logic
+    lib/lists

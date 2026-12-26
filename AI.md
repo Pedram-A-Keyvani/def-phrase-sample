@@ -63,9 +63,13 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 - **Parenthesize what you are not sure of.** A phrase that starts with a word takes all that follows
   (`say "x: " x` is `say ("x: " x)`), so a line often reads other than it looks.
 - **A list or a table is copied when a name is set to it**, as in `other is basket`: changing one does not change the other.
-- **`finish with` ends the word.** `finish with "bust" when the total of HAND > 21` is a line of its own in a word, and when it holds the word ends and gives "bust".
+- **A rule ends with a full stop.** `"bust" when the total of HAND > 21.` is a line of its own in a word, and when it holds the word ends and gives "bust"; the last rule is `otherwise the total of HAND.` Without the full stop the next line is read too.
   To run several lines only when something holds, write a question, `total > 21?`, with the lines indented under it, or `if` with `otherwise`.
 - **A loop's lines are indented under it**: `for each card in hand`, `repeat 3 times`, `repeat while total < 17`.
+- **Doing a line again is said with `it`**: `ask for number`, then `until it equals 0` under it, with the lines that run in between indented under that. Never write the asking line twice.
+- **A thing has parts**: `a horse has name and odds` (resource `lib/things`), then `a horse with name "Bo" and odds 3` and `the odds of bo`. Do not build a table by hand for it.
+- **One thing said of many is `each`**: `the sum of the odds of each horse in horses`, not a loop that fills a list.
+- **A number changes with** `count goes up by 1`.
 
 ## When a line does not read
 

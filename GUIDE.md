@@ -1,7 +1,7 @@
 # Writing an app with def-phrase-lib
 
 **Code like a story.** Tell what happens, one thing a line, in plain words; the next line tells what
-happens then. [Here](#a-program-that-reads-like-a-journal) is how.
+happens then. [Here](#a-program-that-reads-like-a-journal) is how, and the [manifesto](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/MANIFESTO.md) says why.
 
 An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
 and the words come from those packages, mostly [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
@@ -63,14 +63,16 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
 - **A name** exists in the body that sets it. A word cannot set what it was given.
 - **Lists and tables** are copied when a name or another list or table keeps them.
 - **A question** is a line ending in `?`; the lines indented under it run if it is true.
-- **`finish with`, `when` and `?`.** `finish with VALUE` ends the word it is in, which gives VALUE.
-  `STEP when QUESTION` runs one step only when QUESTION holds. To run several lines only when
-  something holds, ask a question, or use `if` and `otherwise`:
+- **A rule** is a fact and when it is so: `VALUE when QUESTION.` The full stop is the end of the matter: when the
+  question holds, the word gives VALUE and ends there. `otherwise VALUE.` is the last of them. With no full stop, the
+  next line is read as well, and the value said last is the one given. A rule may be a step too:
+  `say "nobody came" when PEOPLE = 0.` To run several lines only when something holds, ask a question, or use
+  `if` and `otherwise`:
 
   ```
   def grade SCORE
-      finish with "pass" when SCORE >= 50
-      "fail"
+      "pass" when SCORE >= 50.
+      otherwise "fail".
 
   score >= 50?
       say "well done"
@@ -84,7 +86,27 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
   `grade` gives "pass" and ends when the score is 50 or more. The lines under the question run if
   it is true; those under `if` run if it is true, else those under `otherwise`.
 - **A loop** runs the lines indented under it: `for each ITEM in ITEMS`, `repeat COUNT times`,
-  `repeat while QUESTION`.
+  `repeat while QUESTION`, `repeat until QUESTION`.
+- **`until it ...`** does the line before it again, until what that line names is so. The lines under it run in
+  between, so nothing is said twice:
+
+  ```
+  ask for number
+  until it equals 0
+      add number to numbers
+  ```
+- **A thing and its parts** (resource `lib/things`) are introduced in one line, and then spoken of:
+
+  ```
+  a horse has name and odds
+
+  bo is a horse with name "Bo" and odds 3
+  the odds of bo goes up by 1
+  say the name of bo " pays " the odds of bo
+  ```
+- **`each`** says one thing of many: `the odds of each horse in horses` is a list, and
+  `each horse in horses that has "name"` keeps those it is true of. To do something for each, write
+  `for each horse in horses`, with the lines under it.
 
 ## A program that reads like a journal
 

@@ -29,8 +29,7 @@ css bmi style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the bmi part
-    part is bmi view with "{style}" replaced by bmi style
-    part
+    bmi view with "{style}" replaced by bmi style
 
 its data
 --------
@@ -41,12 +40,14 @@ Example: the bmi data for "/api/bmi?weight=70&height=175"
 def the bmi data for ADDRESS
     weight is "weight" asked in ADDRESS
     height is "height" asked in ADDRESS
-    data is a new table
-    put "Write a weight and a height as numbers over 0." in data at "error"
-    both weight is a number and height is a number ?
-        both weight between 1 and 1000 and height between 0.3 and 300 ?
-            data is the result for weight and height
-    data
+    wrong is a refusal with error "Write a weight and a height as numbers over 0."
+    wrong when not (both weight is a number and height is a number).
+    wrong when not (both weight between 1 and 1000 and height between 0.3 and 300).
+    otherwise the result for weight and height.
+
+What the BMI view is given to show.
+-----------------------------------
+an answer has bmi and verdict
 
 A height in meters. A number over 3 can only be centimeters, so it is divided by 100.
 Example: 175 as meters
@@ -57,15 +58,12 @@ def HEIGHT as meters
 
 def the result for WEIGHT and HEIGHT
     bmi is WEIGHT / HEIGHT as meters squared, rounded to 1 place
-    data is a new table
-    put bmi in data at "bmi"
-    put the verdict for bmi in data at "verdict"
-    data
+    an answer with bmi bmi and verdict (the verdict for bmi)
 
 def the verdict for BMI
-    finish with "underweight" when BMI < 18.5
-    finish with "overweight" when BMI >= 25
-    "healthy"
+    "underweight" when BMI < 18.5.
+    "overweight" when BMI >= 25.
+    otherwise "healthy".
 
 resources
     languages/html
@@ -77,5 +75,5 @@ resources
     lib/logic
     lib/math
     lib/kinds
-    lib/tables
+    lib/things
     server
