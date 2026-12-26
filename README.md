@@ -18,7 +18,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 
 ## Running a sample
 
-Install the compiler (it needs Linux, `git`, `make` and `gcc`), and get the samples:
+Install the compiler (it needs Linux or a Mac, `git`, `make` and a C compiler; [how to install it](https://github.com/Pedram-A-Keyvani/def-phrase#install)), and get the samples:
 
 ```console
 git clone https://github.com/Pedram-A-Keyvani/def-phrase.git
@@ -121,7 +121,8 @@ What the numbers do not show:
   (the same C less one wrapper, laid out differently by the C compiler, in the same time). v0.45.0
   needs def-phrase v0.45.0, and builds the same program for every benchmark. v0.46.0
   adds `NAME is always VALUE`, needs def-phrase v0.46.0, and builds the same program again. v0.47.0 needs
-  def-phrase v0.47.0, and builds the same program again.
+  def-phrase v0.47.0, and builds the same program again. v0.47.1 runs on a Mac, and builds the same
+  program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3.
 
 ## The website
 
