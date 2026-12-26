@@ -1,1 +1,1 @@
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.46.2 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.47.0 as lib
