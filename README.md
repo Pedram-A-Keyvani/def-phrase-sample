@@ -13,12 +13,12 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | `bmi/` | a program in two files, and questions inside a word |
 | `times-table/` | a loop, and text joined with math |
 | `primes/` | work in parallel (`use lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
-| `website/` | a web server and a single page app, with its own words in `answers.def`, `server.def` and `languages/` |
+| `website/` | a web server and a single page app (its server does not run on Windows yet), with its own words in `answers.def`, `server.def` and `languages/` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |
 
 ## Running a sample
 
-Install the compiler (it needs Linux or a Mac, `git`, `make` and a C compiler; [how to install it](https://github.com/Pedram-A-Keyvani/def-phrase#install)), and get the samples:
+Install the compiler (it needs Linux, a Mac or Windows, `git`, `make` and a C compiler; [how to install it](https://github.com/Pedram-A-Keyvani/def-phrase#install)), and get the samples:
 
 ```console
 git clone https://github.com/Pedram-A-Keyvani/def-phrase.git
@@ -122,7 +122,9 @@ What the numbers do not show:
   needs def-phrase v0.45.0, and builds the same program for every benchmark. v0.46.0
   adds `NAME is always VALUE`, needs def-phrase v0.46.0, and builds the same program again. v0.47.0 needs
   def-phrase v0.47.0, and builds the same program again. v0.47.1 runs on a Mac, and builds the same
-  program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3.
+  program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.0
+  runs on Windows. `words`, `count` and `letter`, which read one line of millions of words, take about 5% longer
+  with it, and the rest as long.
 
 ## The website
 
