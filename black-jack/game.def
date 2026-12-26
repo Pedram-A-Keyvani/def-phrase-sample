@@ -16,7 +16,7 @@ Example: 20 fits 100
          → True
 ---------------------------------------------------------------------
 def BET fits CHIPS
-    false when not (BET is a whole number).
+    false when BET is not a whole number.
     otherwise BET is between 0 and CHIPS.
 
 Draws a card from DECK into HAND, and says so after NOTE: "You draw 7♦: 7♦ 9♠ (16)".

@@ -7,7 +7,7 @@ other the page, which shows the view for the address. PATHS are the addresses of
 def answer ADDRESS with PAGE of PATHS
     path is the first item of (ADDRESS split by "?")
     give the data at path for ADDRESS when path starts with "/api/".
-    respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when not (PATHS contains (the view path of path)).
+    respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when PATHS does not contain (the view path of path).
     otherwise respond "200 OK" with PAGE typed "text/html; charset=utf-8".
 
 Answers with the data of an address PATH under /api/, as JSON.

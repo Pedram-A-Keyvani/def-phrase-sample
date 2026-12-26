@@ -164,14 +164,14 @@ def the address in ASKED
     method is the method of ASKED
     address is the address of ASKED
     turned away with "405 Method Not Allowed" saying "Only GET is answered." when not (method = "GET").
-    turned away with "400 Bad Request" saying "An address starts with /." when not (address starts with "/").
+    turned away with "400 Bad Request" saying "An address starts with /." when address does not start with "/".
     otherwise address.
 
 A request ends with an empty line.
 ----------------------------------
 def ASKED never ended
     line is [the letter with code 13, a line break] put together
-    not (ASKED contains (line "" line))
+    ASKED does not contain (line "" line)
 
 What did not end in the 8 KB kept of it is too long.
 ----------------------------------------------------
