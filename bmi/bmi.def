@@ -24,8 +24,17 @@ def verdict for BMI
     finish with "overweight" when BMI >= 25
     "healthy"
 
+Says the BMI for a weight and a height, and its verdict.
+--------------------------------------------------------
+def tell the bmi of WEIGHT and HEIGHT
+    bmi is bmi of WEIGHT and HEIGHT
+    say "Your BMI is " bmi
+    say "That is " verdict for bmi
+
 resources
     lib/languages/def
     lib/forms
+    lib/console
+    lib/joined
     lib/comparison
     lib/math

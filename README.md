@@ -10,7 +10,7 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 |---|---|
 | `hello-world/` | the smallest program: `say "Hello world!"` |
 | `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of `game.def` and `cards.def`; cases that end a word (`finish with VALUE when QUESTION`), asking for moves |
-| `bmi/` | a program in two files, and questions inside a word |
+| `bmi/` | a program in two files, questions inside a word, and what to say when `it did not work?` |
 | `times-table/` | a loop, and text joined with math |
 | `primes/` | work in parallel (resource `lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
 | `website/` | a web server and a single page app (its server does not run on Windows yet), with its own words in `answers.def`, `server.def` and `languages/` |
@@ -124,7 +124,8 @@ What the numbers do not show:
   def-phrase v0.47.0, and builds the same program again. v0.47.1 runs on a Mac, and builds the same
   program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.1
   runs on Windows, and every benchmark takes as long as with v0.47.1. v0.49.0 has what a file
-  uses under `resources`, at its end, needs def-phrase v0.49.0, and builds the same program again.
+  uses under `resources`, at its end, needs def-phrase v0.49.0, and builds the same program again. v0.50.0 tells trouble as a story does,
+  with `it did not work?` and `give up because` in place of `fail with`, and needs def-phrase v0.50.0.
 
 ## The website
 

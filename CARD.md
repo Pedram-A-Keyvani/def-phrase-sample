@@ -1,6 +1,7 @@
 # def-phrase on one page
 
-A program reads like a journal of how a job is done: each line says one thing, in words.
+**Code like a story.** A program reads like a journal of how a job is done: each line says one thing, in
+words, and the next says what happens then.
 The [guide](GUIDE.md) says more, and [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) how it is read.
 
 ## A file
@@ -56,7 +57,8 @@ holds; to run several lines, ask a question (`total > 21?`) with them indented u
 | `for each ITEM in ITEMS` | the lines indented under it, for each item |
 | `repeat COUNT times`, `repeat while QUESTION` | the lines indented under it, again and again |
 | `say VALUE`, `ask for NAME` (or `give NAME`) | write a line; read one into NAME |
-| `fail with MESSAGE` | stop, with the message |
+| `it did not work?` | the lines indented under it run when the line before it could not be done; `the reason` says why |
+| `give up because MESSAGE` | stop, and say the message, unless a line asks `it did not work?` |
 
 A word's places are in CAPITALS (`the total of HAND`); in its body, `HAND` is what it was given
 and `hand` is a name of the body's own. A word cannot set what it was given.

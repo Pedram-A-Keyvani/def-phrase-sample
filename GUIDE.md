@@ -1,5 +1,8 @@
 # Writing an app with def-phrase-lib
 
+**Code like a story.** Tell what happens, one thing a line, in plain words; the next line tells what
+happens then. [Here](#a-program-that-reads-like-a-journal) is how.
+
 An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
 and the words come from those packages, mostly [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
 This is how an app is written. [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) in def-phrase-lib says how its lines are read,
@@ -14,7 +17,7 @@ def-phrase run my-app
 
 ```
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.49.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.50.0 as lib
 ```
 
 ## A program
@@ -92,6 +95,24 @@ how it is done. `black-jack.def` is told this way, in the words of `game.def` an
 
 A phrase that starts with a word of its own reads best there: in `say "You: " the cards of hand`
 there is one way to group the line, where `say "You: " hand shown` has two and needs brackets.
+
+Trouble is a part of the story too. It is not planned for inside a line; the next line tells it, as in
+`body-mass.def`:
+
+```
+tell the bmi of weight and height
+it did not work?
+    say "I cannot tell your BMI: " the reason
+```
+
+- **`it did not work?`** (resource `lib/errors`) asks about the line before it, with all the lines under that
+  line: after a loop, the loop. The lines under the question run when it could not be done, and
+  `the reason` says why.
+- **`give up because MESSAGE`** is how a word says that it cannot go on:
+  `give up because "nobody came" when PEOPLE = 0`.
+- When no line asks, the program stops there and says why. What was done before the trouble stays
+  done, and a name the line was to set may not be set: set it under the question.
+- A name that was never set is a mistake in the program, and no question hides it.
 
 ## Keywords
 

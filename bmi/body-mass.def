@@ -4,13 +4,13 @@ Asks for a weight and a height, and says the body mass index and what it says.
 say "Your weight in kg and your height in m or cm:"
 give weight
 give height
-bmi is bmi of weight and height
-say "Your BMI is " bmi
-say "That is " verdict for bmi
+tell the bmi of weight and height
+it did not work?
+    say "I cannot tell your BMI: " the reason
 
 resources
     lib/languages/def
-    lib/forms
     lib/console
     lib/joined
+    lib/errors
     bmi
