@@ -122,9 +122,8 @@ What the numbers do not show:
   needs def-phrase v0.45.0, and builds the same program for every benchmark. v0.46.0
   adds `NAME is always VALUE`, needs def-phrase v0.46.0, and builds the same program again. v0.47.0 needs
   def-phrase v0.47.0, and builds the same program again. v0.47.1 runs on a Mac, and builds the same
-  program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.0
-  runs on Windows. `words`, `count` and `letter`, which read one line of millions of words, take about 5% longer
-  with it, and the rest as long.
+  program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.1
+  runs on Windows, and every benchmark takes as long as with v0.47.1.
 
 ## The website
 
