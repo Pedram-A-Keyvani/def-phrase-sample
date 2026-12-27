@@ -310,18 +310,20 @@ say "a door" painted green
 
 It says `a door in green`, though no `green` was set.
 
-**`[goes inside pounds]`** — `2 pounds 3 pence` could be `(2 pounds) 3 pence` or `2 pounds (3 pence)`. The flag says that
-`pence` goes inside `pounds`, so it is the second:
+**`[REST is 0 when left out]`** — a line may leave the place out, and this is its value then:
 
 ```
-def AMOUNT pounds REST
+def[REST is 0 when left out] AMOUNT pounds REST
     AMOUNT × 100 + REST
 
-def[goes inside pounds] AMOUNT pence
+def AMOUNT pence
     AMOUNT
 
-say 2 pounds 3 pence
+say 2 pounds
+say 2 pounds (3 pence)
 ```
+
+It says `200`, then `203`. The brackets are needed: `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler asks which.
 
 **`[for each NAME in [...]]`** — makes one word for each:
 
