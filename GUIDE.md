@@ -17,7 +17,7 @@ def-phrase run my-app
 
 ```
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.53.0 as lib
+needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.53.1 as lib
 ```
 
 ## A program
