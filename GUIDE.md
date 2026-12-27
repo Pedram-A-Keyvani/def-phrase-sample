@@ -1,125 +1,183 @@
-# Writing an app with def-phrase-lib
+# The guide
 
-**Code like a story.** Tell what happens, one thing a line, in plain words; the next line tells what
-happens then. [Here](#a-program-that-reads-like-a-journal) is how, and the [manifesto](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/MANIFESTO.md) says why.
+Learn def-phrase in ten short steps. Each example can be run. While you write, keep [the card](CARD.md) open: it has
+everything on one page.
 
-An app is a folder with a `package.txt`. It says which file the program starts in and what it takes from outside,
-and the words come from there, mostly from [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
-This is how an app is written. [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) in def-phrase-lib says how its lines are read,
-and [README.md](README.md) here says how to run the samples, all of which are written this way.
+1. [Start](#1-start)
+2. [Read a program](#2-read-a-program)
+3. [Choose](#3-choose)
+4. [Do it again](#4-do-it-again)
+5. [Write a word](#5-write-a-word)
+6. [Things and lists](#6-things-and-lists)
+7. [When it does not work](#7-when-it-does-not-work)
+8. [Tell a story in chapters](#8-tell-a-story-in-chapters)
+9. [Names for the whole file](#9-names-for-the-whole-file)
+10. [When a line is not clear](#10-when-a-line-is-not-clear)
+
+Then: [words in C, and flags](#more-words-in-c-and-flags).
+
+## 1. Start
+
+[Install def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase#install), then:
 
 ```console
-def-phrase new my-app       # my-app/package.txt, my-app.def and a package.sum
+def-phrase new my-app
 def-phrase run my-app
 ```
 
-`my-app/package.txt`:
+`my-app/my-app.def` is the program. Write each example below in its place, and run it again.
 
-```
-start my-app.def
+An example may use a chapter of the library that your app does not have yet. The error gives the line that adds it:
 
-lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    language  v0.1.0
-    console   v0.1.0
+```console
+def-phrase add my-app lib/lists
 ```
 
-`lib` is what the app calls the library, and each line under it is a chapter the app takes, with its version.
-`def-phrase add my-app lib/random` writes the line for one more.
-
-## A program
-
-A program is a file of lines. It ends with `resources`: under that line are the names of the
-chapters it uses, each a folder of words: the app's own, or those its `package.txt` lists.
+## 2. Read a program
 
 ```
-The Fibonacci number of a size you give.
-========================================
+Greets you, and says how long your name is.
+===========================================
 
-The Fibonacci number at place N: the two before it, added together.
-Example: fibonacci 10
-         → 55
--------------------------------------------------------------------
-def fibonacci N
-    N if N < 2 otherwise fibonacci (N - 1) + fibonacci (N - 2)
-
-ask for size
-say fibonacci size
+ask for name
+size is the length of name
+say "Hello " name
+say "Your name has " size " letters."
 
 resources
     lib/language
     lib/forms
     lib/console
-    lib/comparison
-    lib/math
+    lib/joined
+    lib/text
 ```
 
-`lib/language` is def-phrase itself: it reads these lines, and has `def`. `lib/forms` has `is`
-and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`, and `lib/math`
-`+` and `-`.
+- **Each line does one thing**, from the top down.
+- **`name` and `size` are names.** They are in lower case, and `is` sets them.
+- **The lines with `===` or `---` under them are a comment.** `===` is for what the file is, `---` for all else. An empty
+  line comes before a comment, and nothing is written after a line.
+- **`resources` ends the file.** It lists the chapters of words the file uses: `say` is in `lib/console`, `is` in `lib/forms`.
+  `lib/language` is always there. When you miss one, the error names it.
 
-- **A comment** is plain lines with `---` under them, or `===` under what the file is, at its top.
-  Three marks are enough. Its lines are the ones just over the marks, back to an empty line, so a
-  comment in a body has an empty line over it. There is no
-  comment at the end of a line. The comment over a word says what it gives, with an `Example:`.
-  `def-phrase describe LINE FILE` drafts one from the def at LINE, a line for each of its lines.
-- **A word** is a phrase with a body. Words in capitals, like `N`, stand for what it is given.
-- **A body's value** is that of its last line that has one.
-- **A name** exists in the body that sets it. A word cannot set what it was given.
-- **Lists and tables** are copied when a name or another list or table keeps them.
-- **A question** is a line ending in `?`; the lines indented under it run if it is true.
-- **A rule** is a fact and when it is so: `VALUE when QUESTION.` The full stop is the end of the matter: when the
-  question holds, the word gives VALUE and ends there. `otherwise VALUE.` is the last of them. With no full stop, the
-  next line is read as well, and the value said last is the one given. A rule may be a step too:
-  `say "nobody came" when PEOPLE = 0.` To run several lines only when something holds, ask a question, or use
-  `if` and `otherwise`:
+The next examples leave the resources out.
 
-  ```
-  def grade SCORE
-      "pass" when SCORE >= 50.
-      otherwise "fail".
+To find a phrase, say what you want in your own words:
 
-  score >= 50?
-      say "well done"
+```console
+def-phrase find "the biggest number in a list"
+```
 
-  if score >= 50
-      say "well done"
-  otherwise
-      say "try again"
-  ```
+## 3. Choose
 
-  `grade` gives "pass" and ends when the score is 50 or more. The lines under the question run if
-  it is true; those under `if` run if it is true, else those under `otherwise`.
-- **A loop** runs the lines indented under it: `for each ITEM in ITEMS`, `repeat COUNT times`,
-  `repeat while QUESTION`, `repeat until QUESTION`.
-- **`until it ...`** does the line before it again, until what that line names is so. The lines under it run in
-  between, so nothing is said twice:
+To run lines only when something is so, ask a question. The lines under it are its answer:
 
-  ```
-  ask for number
-  until it equals 0
-      add number to numbers
-  ```
-- **A thing and its parts** (resource `lib/things`) are introduced in one line, and then spoken of:
+```
+score is 72
 
-  ```
-  a horse has name and odds
+score ≥ 50?
+    say "well done"
 
-  bo is a horse with name "Bo" and odds 3
-  the odds of bo go up by 1
-  say the name of bo " pays " the odds of bo
-  ```
-- **`each`** says one thing of many: `the odds of each horse in horses` is a list, and
-  `each horse in horses that has "name"` keeps those it is true of. To do something for each, write
-  `for each horse in horses`, with the lines under it.
+if score ≥ 90
+    say "excellent"
+otherwise
+    say "keep going"
 
-## A program that reads like a journal
+say "pass" if score ≥ 50 otherwise "fail"
+```
 
-Keep the file a program starts in, its story, free of `def`: only what it does, in order, and its
-`resources`. The words it is told in go in chapters. Someone who has never seen
-the language can then read the program as they would a README, and opens a chapter only to learn
-how it is done. `black-jack.def` is told this way, in the words of the chapters `game` and `cards`.
+## 4. Do it again
 
-## Chapters
+```
+for each guest in ["Ada", "Bo"]
+    say "Welcome, " guest
+
+repeat 3 times
+    say "knock"
+
+ask for answer
+until it equals "yes"
+    say "Please say yes."
+```
+
+`until it ...` does the line before it again, until what that line names is so.
+
+## 5. Write a word
+
+A word is a phrase with a body. What it is given is in CAPITALS:
+
+```
+The area of a rectangle.
+Example: the area of 3 by 4
+         → 12
+---------------------------
+def the area of WIDTH by HEIGHT
+    WIDTH × HEIGHT
+
+"pass" or "fail" for a score.
+-----------------------------
+def the grade for SCORE
+    "pass" when SCORE ≥ 50.
+    otherwise "fail".
+
+say the area of 3 by 4
+say the grade for 72
+```
+
+- **Its value** is that of its last line.
+- **`VALUE when QUESTION.`** is a rule. With the full stop, the word ends there when the question holds. `otherwise` is the last rule.
+- **Names set in a word** are its own. A word cannot set what it was given.
+- **The comment** says what the word gives, with an `Example:`. `def-phrase describe LINE FILE` drafts one.
+- **Mathematics** is written as in mathematics (`lib/formulas`): `√(a² + b²)`, `7 ÷ 2`, `n!`, `∑ items`.
+
+## 6. Things and lists
+
+A thing has parts (`lib/things`):
+
+```
+a horse has name and odds
+
+bo is a horse with name "Bo" and odds 3
+the odds of bo go up by 1
+say the name of bo " pays " the odds of bo
+```
+
+`each` says one thing of many:
+
+```
+a horse has name and odds
+
+horses is [a horse with name "Bo" and odds 3, a horse with name "Max" and odds 9]
+say the odds of each horse in horses
+say the count of horses
+```
+
+To do something for each, use `for each horse in horses`. A list is copied when a name is set to it: changing one does not change
+the other.
+
+## 7. When it does not work
+
+The next line tells it (`lib/errors`):
+
+```
+The slices each of PEOPLE gets.
+-------------------------------
+def the share for PEOPLE
+    give up because "nobody came" when PEOPLE = 0
+    8 ÷ PEOPLE
+
+say the share for 0
+it did not work?
+    say "No pizza: " the reason
+```
+
+- **`it did not work?`** asks about the line before it, with all the lines under that line.
+- **`give up because MESSAGE`** is how a word says that it cannot go on.
+- With no question, the program stops there and says why. What was done before stays done.
+
+## 8. Tell a story in chapters
+
+Keep the file a program starts in free of `def`: only what happens, in order. Its words go in chapters, a folder for each subject.
+Someone who has never seen the language can then read the program, and opens a chapter only to learn how something is done.
 
 ```
 black-jack/
@@ -131,185 +189,92 @@ black-jack/
         game.def              the words of the game
 ```
 
-A chapter is a folder, about one thing, with all it needs: its files name what they use under `resources`, and nothing
-is counted on that is not there. So it can be read, checked (`def-phrase check black-jack/cards/cards.def`) and used
-alone, and chapters can be read in any order. The story names the ones it tells with (`cards`, `game`), and a chapter
-names another the same way.
+The story names its chapters under `resources`: `cards`, `game`. A chapter names what it uses the same way, so it can also be used
+alone, or in another app. [PACKAGES.md](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/PACKAGES.md) says how, and what `package.txt` holds.
 
-The one `package.txt` is for the whole app, and chapters depend on it, not it on them: they are not listed there. A chapter another
-app can use as well is taken from its repository (`def-phrase add my-app github.com/someone/black-jack/cards`), or, when both apps
-are in one, by its folder: `bmi from ../bmi` in `website/package.txt` lets the website name the chapter `bmi/body-mass`.
-def-phrase's [README](https://github.com/Pedram-A-Keyvani/def-phrase#packages) says how one gets a version.
+See [black-jack.def](black-jack/black-jack.def) for a whole story.
 
-A phrase that starts with a word of its own reads best there: in `say "You: " the cards of hand`
-there is one way to group the line, where `say "You: " hand shown` has two and needs brackets.
+## 9. Names for the whole file
 
-Trouble is a part of the story too. It is not planned for inside a line; the next line tells it, as in
-`bmi.def`:
+A name set in a word is that word's own. Two lines make one for all the words of the file:
 
 ```
-tell the bmi of weight and height
-it did not work?
-    say "I cannot tell your BMI: " the reason
+buy-in is always 100
+shared total is 0
+
+def bet AMOUNT
+    total is total + AMOUNT
+
+bet buy-in
+bet 20
+say total
 ```
 
-- **`it did not work?`** (resource `lib/errors`) asks about the line before it, with all the lines under that
-  line: after a loop, the loop. The lines under the question run when it could not be done, and
-  `the reason` says why.
-- **`give up because MESSAGE`** is how a word says that it cannot go on:
-  `give up because "nobody came" when PEOPLE = 0`.
-- When no line asks, the program stops there and says why. What was done before the trouble stays
-  done, and a name the line was to set may not be set: set it under the question.
-- A name that was never set is a mistake in the program, and no question hides it.
+- **`is always`** names a value that never changes: a number, a text or a truth.
+- **`shared`** names one that does.
 
-## Keywords
+Another file takes such a name under its `resources`, with `total from counter`, or `total as visits from counter` to call it `visits`.
 
-The words that a library gives a program to write words with. They come from `def-phrase-lib`; the compiler reads
-only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md#the-six-words).
+## 10. When a line is not clear
 
-| Keyword | Where |
-|---|---|
-| `def`, `machine` | [Writing a word](#writing-a-word) |
-| `given`, `gives` | [Writing a word](#writing-a-word) |
-| `cshared` | [Writing a word](#writing-a-word) |
-| `[inside NAMES]` | [Which word reads a line](#which-word-reads-a-line) |
-| `shared`, `NAME from FILE` | [Shared names](#shared-names) |
-| `is always` | [Names that never change](#names-that-never-change) |
-| `prefer`, `from NAME:`, `(... from NAME)` | [Which word reads a line](#which-word-reads-a-line) |
-| `[for NAME in ...]`, `[literal NAME]` | [Arguments and flags](#arguments-and-flags) |
-| `[NAME has its name]`, `[ITEM is its name]` | [Arguments and flags](#arguments-and-flags) |
-| `answers` | [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md#questions-answered-while-compiling) |
-| `is`, `if ... otherwise`, `for each`, `repeat` | [A program](#a-program), and `forms` in [the library](#the-library) |
+The compiler never guesses. A line that can be read two ways is an error that shows both. Say which one you mean:
 
-## Writing a word
+- **with brackets:** `twice (3 + 1)`
+- **with a comma:** `total / 3, rounded to 1 place`
+- **with a name** for a part, on a line before
 
-In def-phrase:
+`def-phrase read FILE` shows how each line was read. The card has [the rules](CARD.md#how-a-line-is-grouped) and
+[the traps](CARD.md#traps).
+
+When two files both have a phrase that fits, choose the file, for a part, for some lines, or for all that follows:
 
 ```
-def the area of WIDTH by HEIGHT
-    WIDTH × HEIGHT
+say (2 + 5 from lib/math)
+
+from lib/math:
+    say 2 + 5
+
+prefer lib/math
+say 2 + 5
 ```
 
-What is mathematics is written as mathematics writes it (resource `lib/formulas`): `√(a² + b²)`, `7 ÷ 2`, `n!`,
-`x ≤ y`, `∑ items`. The sample `fibonacci` finds one number both ways, as it is told and by a formula.
+## More: words in C, and flags
 
-Or in C, one version for each kind of value it takes. The first that fits runs.
+A word can be written in C, for what def-phrase cannot do or for speed. It has a version for each kind of value, and the first that
+fits runs:
 
 ```
-machine A > B
+machine A exceeds B
     given int, int, gives bool
         return A > B;
     given value, value, gives bool
         return dl_compare(A, B, where) > 0;
 ```
 
-| After `given` and `gives` | In C |
+| Kind | In C |
 |---|---|
 | `int`, `bool`, `float` | `int64_t`, `bool`, `double` |
 | `text`, `list`, `table` | `dl_text`, `dl_list`, `dl_table` |
 | `value` | `dl_value`, of any kind |
-| `range` (after `gives`) | `dl_range(first, last)` |
 | `int or float or text` (after `gives`) | `dl_value`, of one of those kinds |
+| `range` (after `gives`) | `dl_range(first, last)` |
 | `nothing` | `given nothing`: the word takes nothing |
 
-A C body borrows what it is given, and what it returns is the caller's: use
-`dl_keep` to return something it was given. `where` says which line used the word,
-for `dl_error(where, ...)`. The lines under `cshared` hold C that words share.
+- The body borrows what it is given, and the caller owns what it returns: return something it was given with `dl_keep`.
+- `where` is the line that used the word, for `dl_error(where, ...)`.
+- The lines under `cshared` are C that words share.
 
-## Shared names
+A flag, in brackets after `def` or `machine`, says something more of the word:
 
-A name belongs to the body that sets it. For data that words share while the app runs, declare it
-once with `shared`:
+| Flag | Says |
+|---|---|
+| `[literal HTML]` | HTML is a part of the phrase, not a place |
+| `[for SIGN in [<, >]]` | one word for each item: `A SIGN B` makes `A < B` and `A > B` |
+| `[NAME has its name]` | NAME is a name the word sets, as in `ask for NAME` |
+| `[ITEM is its name]` | ITEM is taken as written: `x of point` gets the text "x" |
+| `[ITEM is changed]` | the word changes the name it is given |
+| `[inside thousand]` | the phrase goes inside that one, where a line could be read two ways |
+| `[own]` | only this chapter can use the word |
 
-```
-shared total is 0
-
-def count ONE
-    total is total + ONE
-
-resources
-    lib/language
-    lib/forms
-    lib/math
-```
-
-`total` is the same variable in all of this file's words and lines. Another file gets it only by
-asking under its `resources`, and the file's name alone there does not:
-
-```
-resources
-    total from counter
-    total as visits from counter
-```
-
-The first makes `total` here counter's; the second gives it a name of your own. That takes the one name, not the file's words, and is not passed on. Without it, a `total` set in a
-word is that word's own. What was given to a word hides a shared name. Data fixed when the program is written is better kept in the
-kernel, which is looked up while compiling.
-
-## Names that never change
-
-`NAME is always VALUE` names a number, a text or a truth once and for all:
-
-```
-buy-in is always 100
-chips is buy-in
-```
-
-A line that sets `buy-in` again, anywhere, is an error, so a value the program counts on is written
-once and stays what it says. The file's words read it, and another file takes it as it takes a shared
-name, with `buy-in from FILE` under `resources`. A list or a table is not one, as what is in it can change.
-
-## Which word reads a line
-
-A word says nothing about how it groups. The compiler reads a line every way its words could group it, and
-keeps the one way where each word gets what it takes. The [card](CARD.md#how-a-line-is-grouped) has the
-rules in a table, with the traps, and [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md#how-a-line-is-grouped) tells them in full. A line that
-still reads two ways is an error that shows both; say which with brackets, a comma, or a name for a part.
-`def-phrase read FILE` shows how each line was grouped.
-
-When words from two files read a line equally well, that is an error too, and it says how to choose. There are
-three ways, from the nearest:
-
-```
-say (2 + 5 from lib/math)
-from lib/vectors:
-    say a + b
-prefer lib/math, lib/vectors
-say c + d
-
-resources
-    lib/language
-```
-
-The words in the brackets take lib/math's, the lines under `from lib/vectors:` take lib/vectors',
-and the lines after `prefer` at its indent take lib/math's, else lib/vectors'.
-
-`from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`.
-
-Phrases written one under another, with no body between, share the next body, as `VALUE is empty` and
-`VALUE empty` do, for the places where a sentence needs either. It is not for a second way to say one thing.
-
-## Arguments and flags
-
-Arguments are words in capitals (`PERCENT percent of WHOLE`). Flags go in brackets after the
-language: `machine[for SIGN in [>=, >, <=, <]] A SIGN B` makes the four orders from one body.
-
-An abbreviation is in capitals too, so say that it is part of the phrase:
-`def[literal HTML] VALUE as HTML`. An argument that the body never uses is reported as an error.
-
-`[NAME has its name]` makes NAME the name of a variable: the word gets the name as
-a text, and the variable gets what the word gives. `give NAME` and `NAME is VALUE` are written that
-way, and the place need not be the first: `def[NAME has its name] keep VALUE as NAME`.
-
-`[ITEM is its name]` makes the value of ITEM the name written there, as a text: with
-`def[ITEM is its name] ITEM of TABLE` and the body `TABLE[ITEM]`, `x of point` is what `point` has at "x", and
-`x of point is 3` sets it.
-
-## The library
-
-[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib#readme) is the book of the language's own
-words: its README lists the chapters. `def-phrase find "WORDS"` finds a phrase by what it does.
-
-An error inside a library word is reported at the line of the program that used it.
-
-The samples show these words at work: the [README](README.md) says what each one shows.
+The rest are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/language/flags.def), each with a comment. For more, go on to
+[READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md), the exact rules, or [KERNEL.md](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md), to add to the language itself.

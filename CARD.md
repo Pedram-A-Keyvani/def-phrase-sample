@@ -1,8 +1,6 @@
-# def-phrase on one page
+# The card
 
-**Code like a story.** A program reads like a journal of how a job is done: each line says one thing, in
-words, and the next says what happens then.
-The [guide](GUIDE.md) says more, and [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) how it is read.
+def-phrase on one page. [The guide](GUIDE.md) teaches it step by step.
 
 ## A file
 
@@ -35,40 +33,56 @@ resources
     lib/comparison
 ```
 
-It says `bust`. What the file uses is under `resources`, at its end: `lib/language` is
-def-phrase itself, `lib/forms` has `is`, `when`, `for each`, `repeat` and `if ... otherwise`, `lib/console` has `say` and `give`, `lib/lists`
-`the sum of`, and `lib/comparison` `>` and `=`.
+It says `bust`.
 
-A comment is plain lines with `---` under them, or `===` under what the file is. Three marks are
-enough. There is no comment at the end of a line. The comment over a word
-says what it gives, and an `Example:` in it shows it at work (def-phrase's
-`make check` runs those of def-phrase-lib). A rule ends with a full stop,
-and when it holds the word ends there; with no rules, a word's value is that of its last line. To run several
-lines when something holds, ask a question (`total > 21?`) with them indented under it.
+- **A comment** has `---` under it, or `===` under what the file is, and an empty line over it.
+- **Places are in CAPITALS**, names in lower case: `HAND` is what the word was given, `hand` is a name.
+- **A word gives** the value of its last line, or of the rule that ends it.
+- **`resources`** ends the file, and lists the chapters it uses.
 
-| Line | Says |
+## Lines
+
+"Under it" means the lines indented under that line.
+
+| Names and values | |
 |---|---|
-| `NAME is VALUE` | sets a name: lower case, and it belongs to the body that sets it |
-| `VALUE when QUESTION.` | a rule: when it holds, the word gives VALUE and ends there; a step is said the same way, `say "none" when N = 0.` |
-| `otherwise VALUE.` | the last of some rules |
-| `STEP when QUESTION` | with no full stop, the next line is read all the same |
-| `finish with VALUE`, `finish` | ends the word there, as under a question; `finish` gives nothing more |
-| `VALUE if QUESTION otherwise OTHER` | one of two values; only the one chosen is worked out |
-| `QUESTION ?` (or `is QUESTION ?`) | the lines indented under it run when it holds |
-| `if QUESTION`, lines, `otherwise`, lines | the lines under `if` when it holds, else those under `otherwise` |
-| `for each ITEM in ITEMS` | the lines indented under it, for each item |
-| `repeat COUNT times`, `repeat while QUESTION`, `repeat until QUESTION` | the lines indented under it, again and again |
-| `until it QUESTION` | does the line before it again, until what that line names is so; lines indented under it run in between |
-| `a THING has PART and PART` | what a thing has: `a size has width and height` gives `a size with width 3 and height 2`, and `the width of SIZE` (resource `lib/things`) |
-| `SAID of each ITEM in ITEMS` | a list of what is said of each: `the width of each size in sizes`; `each size in sizes that is large` keeps some |
-| `NAME goes up by AMOUNT` | a number changes; `goes down by` too (resource `lib/math`) |
-| `√(a² + b²)`, `n!`, `2 × 3`, `7 ÷ 2`, `x ≤ y`, `∑ items` | a formula, as mathematics writes it (resource `lib/formulas`) |
-| `say VALUE`, `ask for NAME` (or `give NAME`) | write a line; read one into NAME |
-| `it did not work?` | the lines indented under it run when the line before it could not be done; `the reason` says why |
-| `give up because MESSAGE` | stop, and say the message, unless a line asks `it did not work?` |
+| `NAME is VALUE` | sets a name |
+| `NAME is always VALUE` | sets it once and for all |
+| `NAME goes up by AMOUNT`, `goes down by` | changes a number |
+| `√(a² + b²)`, `n!`, `2 × 3`, `7 ÷ 2`, `x ≤ y`, `∑ items` | mathematics (`lib/formulas`) |
+| `say VALUE`, `ask for NAME` | writes a line, reads one |
 
-A word's places are in CAPITALS (`the total of HAND`); in its body, `HAND` is what it was given
-and `hand` is a name of the body's own. A word cannot set what it was given.
+| Choices | |
+|---|---|
+| `QUESTION?` | does what is under it when it holds |
+| `if QUESTION` ... `otherwise` | does what is under the one or the other |
+| `VALUE if QUESTION otherwise OTHER` | one of two values |
+
+| Rules, in a word | |
+|---|---|
+| `VALUE when QUESTION.` | when it holds, gives VALUE and ends the word |
+| `STEP when QUESTION` | no full stop: the next line is read too |
+| `otherwise VALUE.` | the last rule |
+| `finish with VALUE`, `finish` | ends the word there |
+
+| Again | |
+|---|---|
+| `for each ITEM in ITEMS` | does what is under it for each item |
+| `repeat COUNT times`, `repeat while QUESTION`, `repeat until QUESTION` | does what is under it again and again |
+| `until it QUESTION` | does the line before it again, until that is so; what is under it is done in between |
+
+| Things and lists | |
+|---|---|
+| `a size has width and height` | a thing and its parts (`lib/things`) |
+| `a size with width 3 and height 2` | makes one |
+| `the width of SIZE` | a part of it, to read or to set |
+| `the width of each size in sizes` | a list: what is said of each |
+| `each size in sizes that is large` | those it is true of |
+
+| Trouble | |
+|---|---|
+| `it did not work?` | does what is under it when the line before could not be done; `the reason` says why |
+| `give up because MESSAGE` | stops, and says so |
 
 ## How a line is grouped
 
@@ -94,31 +108,13 @@ shop.def, line 6: `the count of ITEMS` does not take a whole number
 
 ## Traps
 
-- **A phrase holds tight.** `twice 3 + 1` is `(twice 3) + 1`, which is 7. Write `twice (3 + 1)`
-  for 8.
-- **Two names side by side** need text between them: `first "" second` joins them; `first second`
-  is not a line.
-- **Places in a row** (`def paid AMOUNT BET`) are hard to read: `paid 1 + 1 2` is `paid (1 + 1) 2`.
-  Put a word between them: `def paid AMOUNT on BET`.
-- **A name and an `is` phrase.** With a name `bust` set, `hand is bust` sets `hand`, and
-  `say hand is bust` is an error. Name things apart from the words of phrases.
-- **`is between` includes its ends:** `10 is between 1 and 10` holds, as `a random number between 1
-  and 6` can give 1 or 6.
-- **The full stop counts.** `"A" when n < 10` lets the next line speak too, and the last value said is what the word
-  gives; `"A" when n < 10.` is the last word on it. Every rule above an `otherwise` has one. Rules are for words,
-  not for the lines a program starts with.
-- **`each` reaches as far out as a phrase takes one thing.** Where it could stop in two places the line is refused:
-  put brackets around what is said of each, `the count of (each card in HAND that is an ace)`.
-- **`HAND` and `hand` are two names.** In a body, the capitals are what the word was given.
-- **Two files with a word written alike** stop a line that either reads: choose with
-  `(2 + 5 from lib/math)`, `from lib/math:` over lines, or `prefer lib/math` before them.
+- **A phrase holds tight.** `twice 3 + 1` is `(twice 3) + 1`. Write `twice (3 + 1)`.
+- **Two names side by side** need text between them: `first "" second`, not `first second`.
+- **Two places in a row** are hard to read. Not `def paid AMOUNT BET` but `def paid AMOUNT on BET`.
+- **A name that is also a word of a phrase:** with a name `bust`, `hand is bust` sets `hand`. Pick another name.
+- **The full stop counts.** Without it, `"A" when n < 10` lets the next line speak too, and the last value wins.
+- **`each` may stop in two places.** Put brackets around what is said of each: `the count of (each card in HAND that is an ace)`.
+- **`is between` includes both ends.**
+- **Two files with the same phrase** stop the line: [choose one](GUIDE.md#10-when-a-line-is-not-clear).
 
-## Tools
-
-| Command | Does |
-|---|---|
-| `def-phrase run APP` | build and run |
-| `def-phrase read FILE` | each line, grouped |
-| `def-phrase words FILE` | every word the file can use, and where it is |
-| `def-phrase add APP lib/random` | take one more chapter of the library, or its newest version |
-| `def-phrase install APP` | fetch what its `package.txt` lists |
+[READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) has the rules in full, and the compiler's README [every command](https://github.com/Pedram-A-Keyvani/def-phrase#commands).
