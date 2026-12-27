@@ -130,7 +130,8 @@ What the numbers do not show:
   with `it did not work?` and `give up because` in place of `fail with`, and needs def-phrase v0.50.0; v0.50.1
   lets `find` and `plan` write them. v0.51.0 tells choices as rules (`VALUE when QUESTION.`), a line done again as
   `until it ...`, a list of one for each as `each ... in`, and a thing by its parts (`a result has news and odds`), and needs
-  def-phrase v0.51.0.
+  def-phrase v0.51.0. v0.52.0 denies a question in its own words (`HAND is not bust`, `PATHS does not contain PAGE`), and
+  needs def-phrase v0.52.0.
 
 ## The website
 
