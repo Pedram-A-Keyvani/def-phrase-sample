@@ -142,14 +142,14 @@ TEXT in bold in the color COLOR, one of the names above.
 Example: "You win." in green
          → "You win." in bold green
 --------------------------------------------------------
-def[COLOR is its name] TEXT in COLOR
+def[COLOR is taken as written] TEXT in COLOR
     TEXT with the codes (the color code of COLOR)
 
 TEXT in bold in the color COLOR, on BACKGROUND.
 Example: " Q♥ " in red on white
          → " Q♥ " in bold red on white
 -----------------------------------------------
-def[COLOR BACKGROUND is its name] TEXT in COLOR on BACKGROUND
+def[COLOR is taken as written, BACKGROUND is taken as written] TEXT in COLOR on BACKGROUND
     TEXT with the codes ((the color code of COLOR) ";" (the background code of BACKGROUND))
 
 TEXT in bold, with the codes CODES of the terminal, like "31;107".

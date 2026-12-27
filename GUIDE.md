@@ -262,19 +262,78 @@ machine A exceeds B
 
 - The body borrows what it is given, and the caller owns what it returns: return something it was given with `dl_keep`.
 - `where` is the line that used the word, for `dl_error(where, ...)`.
-- The lines under `cshared` are C that words share.
+- The lines under `shared c` are C that words share.
 
-A flag, in brackets after `def` or `machine`, says something more of the word:
+### Flags
 
-| Flag | Says |
-|---|---|
-| `[literal HTML]` | HTML is a part of the phrase, not a place |
-| `[for SIGN in [<, >]]` | one word for each item: `A SIGN B` makes `A < B` and `A > B` |
-| `[NAME has its name]` | NAME is a name the word sets, as in `ask for NAME` |
-| `[ITEM is its name]` | ITEM is taken as written: `x of point` gets the text "x" |
-| `[ITEM is changed]` | the word changes the name it is given |
-| `[inside thousand]` | the phrase goes inside that one, where a line could be read two ways |
-| `[own]` | only this chapter can use the word |
+A flag, in brackets after `def` or `machine`, is a short sentence about the word or one of its places. Several have commas
+between them.
 
-The rest are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/language/flags.def), each with a comment. For more, go on to
+**`[HTML is a word]`** — a word in capitals is a place, unless you say that it is a word of the phrase:
+
+```
+def[HTML is a word] VALUE as HTML
+    "<p>" VALUE "</p>"
+
+say "hello" as HTML
+```
+
+**`[NAME is set]`** — the word sets the name it is given, to what the word gives:
+
+```
+def[NAME is set] keep twice VALUE as NAME
+    2 × VALUE
+
+keep twice 5 as size
+say size
+```
+
+**`[ITEM is changed]`** — the word changes a name that has a value:
+
+```
+def[ITEM is changed] double ITEM
+    ITEM is 2 × ITEM
+
+size is 5
+double size
+say size
+```
+
+**`[ITEM is taken as written]`** — the place takes the word that is written there, as a text, and not the value of that name:
+
+```
+def[COLOR is taken as written] TEXT painted COLOR
+    TEXT " in " COLOR
+
+say "a door" painted green
+```
+
+It says `a door in green`, though no `green` was set.
+
+**`[goes inside pounds]`** — `2 pounds 3 pence` could be `(2 pounds) 3 pence` or `2 pounds (3 pence)`. The flag says that
+`pence` goes inside `pounds`, so it is the second:
+
+```
+def AMOUNT pounds REST
+    AMOUNT × 100 + REST
+
+def[goes inside pounds] AMOUNT pence
+    AMOUNT
+
+say 2 pounds 3 pence
+```
+
+**`[for each NAME in [...]]`** — makes one word for each:
+
+```
+def[for each UNIT SIZE in [km 1000, cm 0.01]] AMOUNT UNIT in meters
+    AMOUNT × SIZE
+
+say 5 km in meters
+say 20 cm in meters
+```
+
+**`[only in this chapter]`** — a step of the chapter's other words, which no one else can say or find.
+
+The rest, mostly for words in C, are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/language/flags.def), each with a comment. For more, go on to
 [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md), the exact rules, or [KERNEL.md](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md), to add to the language itself.

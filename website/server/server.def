@@ -5,7 +5,7 @@ The C below only talks to the network; reading a request and writing an answer i
 The network is the same on every system, but Windows has other names for some of it: they are given
 here, so that the words below are written once.
 ---------------------------------------------------------------------------------------------------
-cshared
+shared c
     #include <errno.h>
     #ifdef _WIN32
     #include <winsock2.h>
