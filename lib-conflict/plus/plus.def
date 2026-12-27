@@ -9,5 +9,5 @@ def LEFT + RIGHT
     LEFT "" RIGHT
 
 resources
-    lib/languages/def
+    lib/language
     lib/joined

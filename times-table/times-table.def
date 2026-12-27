@@ -7,7 +7,7 @@ it did not work?
     say "There is no times table for that: " the reason
 
 resources
-    lib/languages/def
+    lib/language
     lib/console
     lib/errors
     lib/joined

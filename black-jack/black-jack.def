@@ -42,8 +42,7 @@ until it equals 0
 say goodbye with chips after coming with buy-in
 
 resources
-    lib/languages/def
-    lib/statements
+    lib/language
     lib/forms
     lib/console
     lib/comparison

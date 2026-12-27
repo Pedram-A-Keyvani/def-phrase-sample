@@ -12,7 +12,7 @@ find limit in limits in parallel where (primes up to limit) > 10000
 say "The first limit with more than 10000 primes up to it is " limit "."
 
 resources
-    lib/languages/def
+    lib/language
     lib/console
     lib/forms
     lib/parallel

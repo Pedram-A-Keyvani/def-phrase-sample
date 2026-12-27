@@ -5,7 +5,7 @@ kernel["languages"]["javascript"] is "html"
 
 resources
     html
-    lib/languages/def
+    lib/language
     lib/kernel
     lib/forms
     lib/tables

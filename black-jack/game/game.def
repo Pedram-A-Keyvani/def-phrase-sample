@@ -102,8 +102,7 @@ def say goodbye with CHIPS after coming with START
         say "You have no chips left." colored by -1
 
 resources
-    lib/languages/def
-    lib/flags
+    lib/language
     lib/things
     lib/forms
     lib/console

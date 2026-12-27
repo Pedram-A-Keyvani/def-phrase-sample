@@ -49,26 +49,14 @@ What the BMI view is given to show.
 -----------------------------------
 an answer has bmi and verdict
 
-A height in meters. A number over 3 can only be centimeters, so it is divided by 100.
-Example: 175 as meters
-         → 1.75
--------------------------------------------------------------------------------------
-def HEIGHT as meters
-    HEIGHT / 100 if HEIGHT > 3 otherwise HEIGHT
-
 def the result for WEIGHT and HEIGHT
-    bmi is WEIGHT / HEIGHT as meters squared, rounded to 1 place
-    an answer with bmi bmi and verdict (the verdict for bmi)
-
-def the verdict for BMI
-    "underweight" when BMI < 18.5.
-    "overweight" when BMI >= 25.
-    otherwise "healthy".
+    bmi is bmi of WEIGHT and HEIGHT
+    an answer with bmi bmi and verdict (verdict for bmi)
 
 resources
     languages/html
     languages/css
-    lib/languages/def
+    lib/language
     lib/text
     lib/forms
     lib/comparison
@@ -77,3 +65,4 @@ resources
     lib/kinds
     lib/things
     server
+    bmi/body-mass

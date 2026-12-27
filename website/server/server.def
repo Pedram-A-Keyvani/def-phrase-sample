@@ -255,11 +255,8 @@ def respond STATUS with BODY typed TYPE
     close the visitor
 
 resources
-    lib/languages/def
-    lib/languages/machine
-    lib/statements
+    lib/language
     lib/things
-    lib/flags
     lib/forms
     lib/comparison
     lib/logic

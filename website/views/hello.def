@@ -65,7 +65,7 @@ resources
     languages/html
     languages/css
     languages/javascript
-    lib/languages/def
+    lib/language
     lib/text
     lib/forms
     lib/joined

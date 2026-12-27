@@ -3,8 +3,8 @@
 **Code like a story.** Tell what happens, one thing a line, in plain words; the next line tells what
 happens then. [Here](#a-program-that-reads-like-a-journal) is how, and the [manifesto](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/MANIFESTO.md) says why.
 
-An app is a folder with a `package.txt`. It says which file the program starts in and which packages it uses,
-and the words come from those packages, mostly [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
+An app is a folder with a `package.txt`. It says which file the program starts in and what it takes from outside,
+and the words come from there, mostly from [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib).
 This is how an app is written. [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) in def-phrase-lib says how its lines are read,
 and [README.md](README.md) here says how to run the samples, all of which are written this way.
 
@@ -17,13 +17,19 @@ def-phrase run my-app
 
 ```
 start my-app.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.53.1 as lib
+
+lib from github.com/Pedram-A-Keyvani/def-phrase-lib
+    language  v0.1.0
+    console   v0.1.0
 ```
+
+`lib` is what the app calls the library, and each line under it is a chapter the app takes, with its version.
+`def-phrase add my-app lib/random` writes the line for one more.
 
 ## A program
 
 A program is a file of lines. It ends with `resources`: under that line are the names of the
-libraries it uses, each a file of words, in a package the app lists.
+chapters it uses, each a folder of words: the app's own, or those its `package.txt` lists.
 
 ```
 The Fibonacci number of a size you give.
@@ -42,14 +48,14 @@ ask for size
 say fibonacci size
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/console
     lib/comparison
     lib/math
 ```
 
-`lib/languages/def` is def-phrase itself: it reads these lines, and has `def`. `lib/forms` has `is`
+`lib/language` is def-phrase itself: it reads these lines, and has `def`. `lib/forms` has `is`
 and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`, and `lib/math`
 `+` and `-`.
 
@@ -110,16 +116,38 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
 
 ## A program that reads like a journal
 
-Keep the file a program starts in free of `def`: only what it does, in order, and its
-`resources`. The words it is told in go in files of their own beside it. Someone who has never seen
-the language can then read the program as they would a README, and opens a word's file only to learn
-how it is done. `black-jack.def` is told this way, in the words of `game.def` and `cards.def`.
+Keep the file a program starts in, its story, free of `def`: only what it does, in order, and its
+`resources`. The words it is told in go in chapters. Someone who has never seen
+the language can then read the program as they would a README, and opens a chapter only to learn
+how it is done. `black-jack.def` is told this way, in the words of the chapters `game` and `cards`.
+
+## Chapters
+
+```
+black-jack/
+    package.txt
+    black-jack.def            the story
+    cards/
+        cards.def             the words about cards
+    game/
+        game.def              the words of the game
+```
+
+A chapter is a folder, about one thing, with all it needs: its files name what they use under `resources`, and nothing
+is counted on that is not there. So it can be read, checked (`def-phrase check black-jack/cards/cards.def`) and used
+alone, and chapters can be read in any order. The story names the ones it tells with (`cards`, `game`), and a chapter
+names another the same way.
+
+The one `package.txt` is for the whole app, and chapters depend on it, not it on them: they are not listed there. A chapter another
+app can use as well is taken from its repository (`def-phrase add my-app github.com/someone/black-jack/cards`), or, when both apps
+are in one, by its folder: `bmi from ../bmi` in `website/package.txt` lets the website name the chapter `bmi/body-mass`.
+def-phrase's [README](https://github.com/Pedram-A-Keyvani/def-phrase#packages) says how one gets a version.
 
 A phrase that starts with a word of its own reads best there: in `say "You: " the cards of hand`
 there is one way to group the line, where `say "You: " hand shown` has two and needs brackets.
 
 Trouble is a part of the story too. It is not planned for inside a line; the next line tells it, as in
-`body-mass.def`:
+`bmi.def`:
 
 ```
 tell the bmi of weight and height
@@ -190,7 +218,7 @@ for `dl_error(where, ...)`. The lines under `cshared` hold C that words share.
 ## Shared names
 
 A name belongs to the body that sets it. For data that words share while the app runs, declare it
-once with `shared` (from `lib/statements`):
+once with `shared`:
 
 ```
 shared total is 0
@@ -199,8 +227,7 @@ def count ONE
     total is total + ONE
 
 resources
-    lib/languages/def
-    lib/statements
+    lib/language
 ```
 
 `total` is the same variable in all of this file's words and lines. Another file gets it only by
@@ -218,7 +245,7 @@ kernel, which is looked up while compiling.
 
 ## Names that never change
 
-`NAME is always VALUE` (from `lib/statements`) names a number, a text or a truth once and for all:
+`NAME is always VALUE` names a number, a text or a truth once and for all:
 
 ```
 buy-in is always 100
@@ -251,7 +278,7 @@ group it, and keeps the one way where each word gets what it takes, in the shape
 
 A line that still reads two ways is an error that shows both readings; say which with brackets,
 a comma, or a name for a part. If words from two files read a line equally well, that is an error
-that shows what each does and how to choose. `lib/statements` gives three ways, from the nearest:
+that shows what each does and how to choose. The language has three ways, from the nearest:
 
 ```
 say (2 + 5 from lib/math)
@@ -261,8 +288,7 @@ prefer lib/math, lib/vectors
 say c + d
 
 resources
-    lib/languages/def
-    lib/statements
+    lib/language
 ```
 
 The words in the brackets take lib/math's, the lines under `from lib/vectors:` take lib/vectors',
@@ -282,7 +308,7 @@ language: `machine[for SIGN in [>=, >, <=, <]] A SIGN B` makes the four orders f
 An abbreviation is in capitals too, so say that it is part of the phrase:
 `def[literal HTML] VALUE as HTML`. An argument that the body never uses is reported as an error.
 
-`[NAME has its name]` (resource `lib/flags`) makes NAME the name of a variable: the word gets the name as
+`[NAME has its name]` makes NAME the name of a variable: the word gets the name as
 a text, and the variable gets what the word gives. `give NAME` and `NAME is VALUE` are written that
 way, and the place need not be the first: `def[NAME has its name] keep VALUE as NAME`.
 
@@ -292,8 +318,8 @@ way, and the place need not be the first: `def[NAME has its name] keep VALUE as 
 
 ## The library
 
-[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib) is the package of the language's own
-words, one file for each subject: its README lists them. The rule: **a word is written in def-phrase unless it cannot be**.
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib) is the book of the language's own
+words, a chapter for each subject: its README lists them. The rule: **a word is written in def-phrase unless it cannot be**.
 C is for what def-phrase is built on (arithmetic, text and list access, the clock, chance)
 and for the few words whose speed matters (`sum of`, `largest of`, comparisons). Words
 that only combine other words, like `average of`, `first of`, `last of`, `random item of`,

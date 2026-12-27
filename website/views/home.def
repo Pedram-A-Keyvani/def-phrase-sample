@@ -43,9 +43,8 @@ def the visit data
 resources
     languages/html
     languages/css
-    lib/languages/def
+    lib/language
     lib/text
-    lib/statements
     lib/forms
     lib/math
     lib/tables

@@ -28,7 +28,7 @@ def primes up to LIMIT
     the count of (each n in numbers from 2 to LIMIT that is prime)
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/math
     lib/comparison

@@ -33,15 +33,16 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    before you take it. `def-phrase find --json "..."` gives the same as JSON, and
    `def-phrase problems --json PROGRAM` gives the error with its line, column and the resource it needs.
 4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it: the
-   program holds no `def`, only what it does in order, and its words are in files beside it.
+   program holds no `def`, only what it does in order, and its words are in chapters, a folder for each subject (`cards/cards.def`).
 
 ## While writing
 
 - **A file ends with its `resources`.** Under that line, indented, is the name of each library it
   uses, one a line. The compiler has no words of its own: `def` is in
-  `lib/languages/def`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `sum of` in `lib/lists`.
+  `lib/language`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `sum of` in `lib/lists`.
   A file reads only with its own resources, not with those of the files it uses. So every
-  program has `lib/languages/def` there: def-phrase reads its lines.
+  program has `lib/language` there: def-phrase reads its lines. When the compiler says a chapter is not listed in
+  `package.txt`, run the `def-phrase add` line it gives.
 - **Write the phrase as it is listed.** `sum of NUMBERS` is `sum of nums`, not `the sum of nums` or
   `summ of nums`. A word that is nearly right is not a word.
 - **Put a comment over every word you define.** A comment is plain lines with `---` under them,

@@ -28,14 +28,14 @@ hand is [10, 9, 5]
 say what hand is worth
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/console
     lib/lists
     lib/comparison
 ```
 
-It says `bust`. What the file uses is under `resources`, at its end: `lib/languages/def` is
+It says `bust`. What the file uses is under `resources`, at its end: `lib/language` is
 def-phrase itself, `lib/forms` has `is`, `when`, `for each`, `repeat` and `if ... otherwise`, `lib/console` has `say` and `give`, `lib/lists`
 `sum of`, and `lib/comparison` `>` and `=`.
 
@@ -110,8 +110,7 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
   put brackets around what is said of each, `the count of (each card in HAND that is an ace)`.
 - **`HAND` and `hand` are two names.** In a body, the capitals are what the word was given.
 - **Two files with a word written alike** stop a line that either reads: choose with
-  `(2 + 5 from lib/math)`, `from lib/math:` over lines, or `prefer lib/math` before them
-  (resource `lib/statements`).
+  `(2 + 5 from lib/math)`, `from lib/math:` over lines, or `prefer lib/math` before them.
 
 ## Tools
 
@@ -120,4 +119,5 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
 | `def-phrase run APP` | build and run |
 | `def-phrase read FILE` | each line, grouped |
 | `def-phrase words FILE` | every word the file can use, and where it is |
-| `def-phrase install APP` | fetch the packages its `package.txt` needs |
+| `def-phrase add APP lib/random` | take one more chapter of the library, or its newest version |
+| `def-phrase install APP` | fetch what its `package.txt` lists |

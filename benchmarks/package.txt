@@ -1,1 +1,10 @@
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.53.1 as lib
+lib from github.com/Pedram-A-Keyvani/def-phrase-lib
+    language    v0.1.0
+    comparison  v0.1.0
+    console     v0.1.0
+    formats     v0.1.0
+    forms       v0.1.0
+    lists       v0.1.0
+    math        v0.1.0
+    tables      v0.1.0
+    text        v0.1.0

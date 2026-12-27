@@ -11,11 +11,11 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | Sample | Shows |
 |---|---|
 | `hello-world/` | the smallest program: `say "Hello world!"` |
-| `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of `game.def` and `cards.def`; rules (`VALUE when QUESTION.`), a result with its parts (`a result has news and odds`), and asking `until it fits` |
-| `bmi/` | a program in two files, questions inside a word, and what to say when `it did not work?` |
+| `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of its chapters `game` and `cards`; rules (`VALUE when QUESTION.`), a result with its parts (`a result has news and odds`), and asking `until it fits` |
+| `bmi/` | a story and its chapter `body-mass`, which the website uses too, questions inside a word, and what to say when `it did not work?` |
 | `times-table/` | a loop, and text joined with math |
 | `primes/` | work in parallel (resource `lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
-| `website/` | a web server and a single page app, with its own words in `answers.def`, `server.def` and `languages/` |
+| `website/` | a web server and a single page app, with its own words in the chapters `answers`, `page`, `views`, `server` and `languages`, and one of `bmi` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |
 
 ## Running a sample
@@ -26,9 +26,8 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 git clone https://github.com/Pedram-A-Keyvani/def-phrase-sample.git
 ```
 
-Every sample is an app with a `package.txt` that lists
-[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib), the words of the language, as its
-only package. Fetch it once for each sample. A command takes the sample's folder, or none to use
+Every sample is an app: a story, `NAME/NAME.def`, its chapters, a folder each, and a `package.txt` that lists the chapters it takes of
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib), the words of the language. Fetch them once for each sample. A command takes the sample's folder, or none to use
 the folder you are in, whose `package.txt` says which file the program starts in (`start`):
 
 ```console
@@ -140,18 +139,20 @@ def-phrase run website              # inside website: def-phrase run
 ```
 
 Then open http://localhost:8000; Ctrl+C stops it. It listens only to your own computer and
-answers one request at a time. Its words are libraries of the app itself:
+answers one request at a time. Its words are chapters of the app itself:
 
 - `languages/`: `html`, `css` and `javascript`, which make a word of the text indented under it.
   Blank lines, and comments, are left out of it.
-- `server.def`: waiting for a request, reading `?name=...`, and answering. Only the network is
+- `server/`: waiting for a request, reading `?name=...`, and answering. Only the network is
   C (listen, wait for a visitor, write, close); reading the request, `%`-decoding and the
   answer's header are def-phrase. What is done with a request is written as cases, one line each
   (`VALUE when QUESTION.`): only `GET` is answered (other methods get 405), an address without
-  `/` gets 400, a request longer than 8 KB gets 431, and `answers.def` answers 404 for an
+  `/` gets 400, a request longer than 8 KB gets 431, and `answers/` answers 404 for an
   address with no page or API.
 
-They are the app's own files: a package of web words would be added with `def-phrase add`.
+- `views/`: a file for each view, with its HTML, style, script and data; `page/` puts them in one page.
+
+The BMI is worked out by the chapter `body-mass` of the sample `bmi`: `bmi from ../bmi` in `website/package.txt`.
 
 ## License
 

@@ -61,7 +61,7 @@ def the view path of PATH
     path
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/comparison
     lib/logic
@@ -72,6 +72,6 @@ resources
     lib/formats
     lib/math
     server
-    components/home
-    components/hello
-    components/bmi
+    views/home
+    views/hello
+    views/bmi

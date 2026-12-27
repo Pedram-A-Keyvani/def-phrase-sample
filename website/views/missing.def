@@ -30,6 +30,6 @@ def the missing part
 resources
     languages/html
     languages/css
-    lib/languages/def
+    lib/language
     lib/text
     lib/forms

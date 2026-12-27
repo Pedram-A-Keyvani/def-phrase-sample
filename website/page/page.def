@@ -241,7 +241,7 @@ def the whole page
     page with "{views}" replaced by views
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/joined
     lib/lists
@@ -249,8 +249,8 @@ resources
     languages/html
     languages/css
     languages/javascript
-    components/nav
-    components/home
-    components/hello
-    components/bmi
-    components/missing
+    views/nav
+    views/home
+    views/hello
+    views/bmi
+    views/missing

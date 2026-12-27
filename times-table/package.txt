@@ -1,2 +1,9 @@
 start times-table.def
-needs github.com/Pedram-A-Keyvani/def-phrase-lib v0.53.1 as lib
+
+lib from github.com/Pedram-A-Keyvani/def-phrase-lib
+    language  v0.1.0
+    console   v0.1.0
+    errors    v0.1.0
+    forms     v0.1.0
+    joined    v0.1.0
+    math      v0.1.0

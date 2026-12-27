@@ -2,12 +2,13 @@ A website, as a program: run it with `def-phrase run website`, then open http://
 (another port: `PORT=9000 def-phrase run website`)
 ==============================================================================================
 
-  website.def         the program: it answers one request after another
-  answers.def         the addresses it answers, and what each gives
-  page.def            the one page: its HTML, style and script, and the views in it
-  components/         one file per view: its HTML, style, script and data
-  server.def          the web server words
+  website.def         the story: it answers one request after another
+  answers/            the addresses it answers, and what each gives
+  page/               the one page: its HTML, style and script, and the views in it
+  views/              one file per view: its HTML, style, script and data
+  server/             the web server words
   languages/          `html`, `css` and `javascript` blocks
+  ../bmi/body-mass/   the body mass index, which the sample `bmi` works out too
 ===================================================================================
 
 page is the whole page
@@ -18,7 +19,7 @@ repeat while true
     answer (the next request on port port) with page of views
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/logic
     lib/console

@@ -1,4 +1,4 @@
-Two words written alike: the `+` of plus.def and lib/math's, and how a line chooses one.
+Two words written alike: the `+` of plus and lib/math's, and how a line chooses one.
 ========================================================================================
 
 prefer plus
@@ -12,10 +12,8 @@ say "Combined: 1 + 2 = " + (1 + 2 from lib/math)
 
 resources
     lib/console
-    lib/languages/def
+    lib/language
     lib/joined
     lib/math
     lib/forms
-    lib/statements/prefer
-    lib/statements/from
     plus

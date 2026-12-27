@@ -10,7 +10,7 @@ def times table of N
         say n " x " N " = " n * N
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/console
     lib/joined

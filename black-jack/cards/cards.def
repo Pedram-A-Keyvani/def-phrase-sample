@@ -167,7 +167,7 @@ def colors are off
     (the environment "NO_COLOR") is not nothing
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/comparison
     lib/logic
@@ -180,4 +180,3 @@ resources
     lib/kinds
     lib/tables
     lib/kernel as self
-    lib/flags

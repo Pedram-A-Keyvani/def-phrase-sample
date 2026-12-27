@@ -15,7 +15,7 @@ give data
 encode data
 
 resources
-    lib/languages/def
+    lib/language
     lib/forms
     lib/console
     lib/formats
