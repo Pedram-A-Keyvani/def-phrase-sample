@@ -1,11 +1,15 @@
-The Fibonacci number of the size you give, worked out the slow way: a word that calls itself
-twice.
-============================================================================================
+Says the Fibonacci number of the size you give, worked out the slow way, to measure how fast a word calls itself.
+=================================================================================================================
 
+The Fibonacci number at place N: the two before it, added together. The places have names of their own as this
+runs faster than `fibonacci (N - 1) + fibonacci (N - 2)`.
+Example: fibonacci 10
+         → 55
+--------------------------------------------------------------------------------------------------------------
 def fibonacci N
-    lower is N - 1
-    lowest is N - 2
-    N if N < 2 otherwise fibonacci lower + fibonacci lowest
+    one-before is N - 1
+    two-before is N - 2
+    N if N < 2 otherwise fibonacci one-before + fibonacci two-before
 
 give size
 say fibonacci size
