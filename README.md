@@ -20,15 +20,13 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 
 ## Running a sample
 
-Install the compiler (it needs Linux, a Mac or Windows, `git`, `make` and a C compiler; [how to install it](https://github.com/Pedram-A-Keyvani/def-phrase#install)), and get the samples:
+[Install def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase#install), one line on a Mac, Linux or Windows, and get the samples:
 
 ```console
-git clone https://github.com/Pedram-A-Keyvani/def-phrase.git
 git clone https://github.com/Pedram-A-Keyvani/def-phrase-sample.git
-make -C def-phrase install
 ```
 
-`~/.local/bin` must be on your PATH. Every sample is an app with a `package.txt` that lists
+Every sample is an app with a `package.txt` that lists
 [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib), the words of the language, as its
 only package. Fetch it once for each sample. A command takes the sample's folder, or none to use
 the folder you are in, whose `package.txt` says which file the program starts in (`start`):
