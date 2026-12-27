@@ -62,6 +62,7 @@ lines when something holds, ask a question (`total > 21?`) with them indented un
 | `a THING has PART and PART` | what a thing has: `a size has width and height` gives `a size with width 3 and height 2`, and `the width of SIZE` (resource `lib/things`) |
 | `SAID of each ITEM in ITEMS` | a list of what is said of each: `the width of each size in sizes`; `each size in sizes that is large` keeps some |
 | `NAME goes up by AMOUNT` | a number changes; `goes down by` too (resource `lib/math`) |
+| `√(a² + b²)`, `n!`, `2 × 3`, `7 ÷ 2`, `x ≤ y`, `∑ items` | a formula, as mathematics writes it (resource `lib/formulas`) |
 | `say VALUE`, `ask for NAME` (or `give NAME`) | write a line; read one into NAME |
 | `it did not work?` | the lines indented under it run when the line before it could not be done; `the reason` says why |
 | `give up because MESSAGE` | stop, and say the message, unless a line asks `it did not work?` |

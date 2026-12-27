@@ -6,7 +6,7 @@ Example: 3 divides 12
          → True
 ----------------------------------------------------
 def DIVISOR divides N
-    (N / DIVISOR) is a whole number
+    (N ÷ DIVISOR) is a whole number
 
 True if N is a prime number: a whole number above 1 that only 1 and itself divide.
 Example: 13 is prime
@@ -15,7 +15,7 @@ Example: 13 is prime
 def N is prime
     false when N < 2.
     divisor is 2
-    repeat while divisor * divisor <= N
+    repeat while divisor² ≤ N
         false when divisor divides N.
         divisor goes up by 1
     true
@@ -31,6 +31,7 @@ resources
     lib/language
     lib/forms
     lib/math
+    lib/formulas
     lib/comparison
     lib/kinds
     lib/logic

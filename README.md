@@ -13,7 +13,8 @@ How an app is written, with the words of the library, is in the [guide](GUIDE.md
 | `hello-world/` | the smallest program: `say "Hello world!"` |
 | `black-jack/` | blackjack against the dealer, for chips: the program tells the game from the first bet to the last, in the words of its chapters `game` and `cards`; rules (`VALUE when QUESTION.`), a result with its parts (`a result has news and odds`), and asking `until it fits` |
 | `bmi/` | a story and its chapter `body-mass`, which the website uses too, questions inside a word, and what to say when `it did not work?` |
-| `times-table/` | a loop, and text joined with math |
+| `times-table/` | a loop, and text joined with a formula |
+| `fibonacci/` | one number found two ways: as it is told, by a word that calls itself, and by a formula, `((φⁿ - ψⁿ) ÷ √5) rounded` |
 | `primes/` | work in parallel (resource `lib/parallel`): primes counted up to eight limits, each part in a process of its own, and `find … in parallel where`; on four cores it takes 91 ms, against 229 ms one after another |
 | `website/` | a web server and a single page app, with its own words in the chapters `answers`, `page`, `views`, `server` and `languages`, and one of `bmi` |
 | `benchmarks/` | the programs that measure speed: numbers, recursion, lists, text and JSON |

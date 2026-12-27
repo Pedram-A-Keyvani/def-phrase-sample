@@ -50,8 +50,8 @@ What the BMI view is given to show.
 an answer has bmi and verdict
 
 def the result for WEIGHT and HEIGHT
-    bmi is bmi of WEIGHT and HEIGHT
-    an answer with bmi bmi and verdict (verdict for bmi)
+    bmi is the bmi of WEIGHT and HEIGHT
+    an answer with bmi bmi and verdict (the verdict for bmi)
 
 resources
     languages/html

@@ -5,6 +5,7 @@ lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     comparison  v0.1.0
     console     v0.1.0
     formats     v0.1.0
+    formulas    v0.1.0
     forms       v0.1.0
     joined      v0.1.0
     kernel      v0.1.0
