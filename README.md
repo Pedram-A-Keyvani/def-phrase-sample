@@ -152,3 +152,7 @@ answers one request at a time. Its words are libraries of the app itself:
   address with no page or API.
 
 They are the app's own files: a package of web words would be added with `def-phrase add`.
+
+## License
+
+[MIT](LICENSE)
