@@ -17,7 +17,7 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    with the closest phrases. A value it works out that no step after uses is said (`say "The BMI is: "
    bmi`). Describe the new word in its body, in words, and plan that: a plan under a def's line is its body:
    `def-phrase plan "def the bmi of HEIGHT and WEIGHT
-       the weight divided by the height squared"` writes `WEIGHT / HEIGHT squared`. Comments are for what a word does, over its
+       the weight divided by the height squared"` writes it as phrases. Comments are for what a word does, over its
    header. Check the draft with `def-phrase problems` before you build on it; `def-phrase plan --json
    "..."` gives each step, its lines and the phrases closest to it. `def-phrase help` lists the other
    commands, and a line the compiler cannot read says when a plan could write it.
@@ -39,38 +39,23 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
 
 - **A file ends with its `resources`.** Under that line, indented, is the name of each library it
   uses, one a line. The compiler has no words of its own: `def` is in
-  `lib/language`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `sum of` in `lib/lists`.
+  `lib/language`, `say` in `lib/console`, `is` and `for each` in `lib/forms`, `the sum of` in `lib/lists`.
   A file reads only with its own resources, not with those of the files it uses. So every
   program has `lib/language` there: def-phrase reads its lines. When the compiler says a chapter is not listed in
   `package.txt`, run the `def-phrase add` line it gives.
 - **Write the phrase as it is listed.** `the sum of NUMBERS` is `the sum of nums`, not `sum nums` or
   `summ of nums`. A word that is nearly right is not a word.
-- **Put a comment over every word you define.** A comment is plain lines with `---` under them,
-  or `===` under what the file is, at its top; three marks are enough. It says what the word gives,
-  with an `Example:` and the result on the next line, under it; `make check` runs the examples of
-  the library. `def-phrase describe LINE FILE` drafts it from the def at LINE: a line for each of
-  its lines, a sign said in words (`N * 2` is `N times 2`); for a word that gives one of a few
-  values, them and an example (`"underweight", "healthy" or "overweight" for a BMI.`). Say why the
-  word is there yourself. There is no `//`, and no comment at the end of a line:
-
-  ```
-  The total of the cards in HAND.
-  Example: the total of [10, 9]
-           → 19
-  ---
-  def the total of HAND
-      the sum of HAND
-  ```
+- **Put a comment over every word you define**, as the card shows, with an `Example:` and its result.
+  `def-phrase describe LINE FILE` drafts it from the def at LINE: a line for each of its lines, a sign said
+  in words (`N × 2` is `N times 2`); for a word that gives one of a few values, them and an example. Say why
+  the word is there yourself. There is no `//`, and no comment at the end of a line.
 - **Parenthesize what you are not sure of.** A phrase that starts with a word takes all that follows
   (`say "x: " x` is `say ("x: " x)`), so a line often reads other than it looks.
-- **A list or a table is copied when a name is set to it**, as in `other is basket`: changing one does not change the other.
-- **A rule ends with a full stop.** `"bust" when the total of HAND > 21.` is a line of its own in a word, and when it holds the word ends and gives "bust"; the last rule is `otherwise the total of HAND.` Without the full stop the next line is read too.
-  To run several lines only when something holds, write a question, `total > 21?`, with the lines indented under it, or `if` with `otherwise`.
-- **A loop's lines are indented under it**: `for each card in hand`, `repeat 3 times`, `repeat while total < 17`.
-- **Doing a line again is said with `it`**: `ask for number`, then `until it equals 0` under it, with the lines that run in between indented under that. Never write the asking line twice.
-- **A thing has parts**: `a horse has name and odds` (resource `lib/things`), then `a horse with name "Bo" and odds 3` and `the odds of bo`. Do not build a table by hand for it.
-- **One thing said of many is `each`**: `the sum of the odds of each horse in horses`, not a loop that fills a list.
-- **A number changes with** `count goes up by 1`.
+- **Say it as the card does, not as another language would.** A choice is rules, each ending with a full stop
+  (`"bust" when the total of HAND > 21.`); a line done again is `until it ...` under it, never the line twice; a
+  thing with parts is `a horse has name and odds`, never a table built by hand; what is said of many is `each`,
+  never a loop that fills a list; a formula is written as mathematics writes it.
+- **A list or a table is copied when a name is set to it**: changing one does not change the other.
 
 ## When a line does not read
 

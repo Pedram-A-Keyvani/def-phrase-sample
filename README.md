@@ -69,19 +69,19 @@ python3 benchmarks/compare/run.py            # --small checks the outputs in a s
 ```
 
 A time is the fastest of 5 runs; the memory is the most a run held. On 4 cores of a 2.1 GHz Xeon,
-with gcc 13.3 (`-O3`), rustc 1.97 (`-C opt-level=3`), Go 1.24, Node 22 and Python 3.13, against C:
+with gcc 13.3 (`-O3`), rustc 1.100 (`-C opt-level=3`), Go 1.27, Node 22 and Python 3.13, against C:
 
 | Benchmark | Input | def-phrase | C | Rust | Go | JavaScript | Python |
 |---|---|---|---|---|---|---|---|
-| `fib` | 38 | 0.143 s (2.2×), 2 MB | 0.066 s, 2 MB | 0.110 s (1.7×), 2 MB | 0.226 s (3.4×), 2 MB | 0.400 s (6.0×), 40 MB | 4.112 s (62×), 11 MB |
-| `loop` | 300 million | 0.179 s (0.8×), 2 MB | 0.211 s, 2 MB | 0.412 s (2.0×), 2 MB | 0.204 s (1.0×), 2 MB | 0.349 s (1.7×), 39 MB | 27.911 s (133×), 11 MB |
-| `list` | 20 million | 0.105 s (1.4×), 155 MB | 0.074 s, 154 MB | 0.104 s (1.4×), 155 MB | 0.591 s (7.9×), 712 MB | 0.569 s (7.6×), 521 MB | 1.430 s (19×), 776 MB |
-| `words` | 5 million words | 0.088 s (1.1×), 68 MB | 0.081 s, 101 MB | 0.090 s (1.1×), 102 MB | 0.150 s (1.9×), 126 MB | 0.872 s (11×), 479 MB | 0.582 s (7.2×), 314 MB |
-| `count` | 5 million words | 0.098 s (1.1×), 48 MB | 0.089 s, 101 MB | 0.105 s (1.2×), 25 MB | 0.184 s (2.1×), 126 MB | 1.068 s (12×), 477 MB | 0.699 s (7.8×), 314 MB |
-| `letter` | 5 million words | 0.123 s (1.1×), 48 MB | 0.113 s, 101 MB | 0.075 s (0.7×), 25 MB | 0.182 s (1.6×), 126 MB | 0.958 s (8.5×), 479 MB | 0.847 s (7.5×), 314 MB |
-| `text` | 5 million words | 0.136 s (0.9×), 104 MB | 0.154 s, 139 MB | 0.165 s (1.1×), 139 MB | 0.240 s (1.6×), 169 MB | 2.321 s (15×), 889 MB | 0.583 s (3.8×), 611 MB |
-| `replace` | 5 million words | 0.080 s (1.0×), 63 MB | 0.078 s, 63 MB | 0.076 s (1.0×), 63 MB | 0.115 s (1.5×), 93 MB | 0.965 s (12×), 550 MB | 0.123 s (1.6×), 78 MB |
-| `json` | 1 million words | 0.154 s (1.5×), 112 MB | 0.105 s, 63 MB | 0.202 s (1.9×), 229 MB | 0.544 s (5.2×), 485 MB | 1.479 s (14×), 467 MB | 0.446 s (4.2×), 314 MB |
+| `fib` | 38 | 0.137 s (2.0×), 2 MB | 0.068 s, 2 MB | 0.112 s (1.7×), 2 MB | 0.217 s (3.2×), 2 MB | 0.405 s (6.0×), 40 MB | 4.225 s (63×), 11 MB |
+| `loop` | 300 million | 0.182 s (0.8×), 2 MB | 0.214 s, 2 MB | 0.303 s (1.4×), 2 MB | 0.188 s (0.9×), 2 MB | 0.369 s (1.7×), 40 MB | 28.980 s (135×), 11 MB |
+| `list` | 20 million | 0.100 s (1.1×), 155 MB | 0.095 s, 154 MB | 0.121 s (1.3×), 155 MB | 0.817 s (8.6×), 668 MB | 0.682 s (7.2×), 523 MB | 1.570 s (17×), 777 MB |
+| `words` | 5 million words | 0.108 s (1.0×), 67 MB | 0.104 s, 101 MB | 0.113 s (1.1×), 102 MB | 0.220 s (2.1×), 127 MB | 1.048 s (10×), 482 MB | 0.678 s (6.5×), 315 MB |
+| `count` | 5 million words | 0.110 s (1.0×), 48 MB | 0.114 s, 101 MB | 0.120 s (1.1×), 25 MB | 0.255 s (2.2×), 126 MB | 1.221 s (11×), 484 MB | 0.799 s (7.0×), 315 MB |
+| `letter` | 5 million words | 0.137 s (1.0×), 48 MB | 0.135 s, 101 MB | 0.089 s (0.7×), 25 MB | 0.209 s (1.5×), 127 MB | 1.108 s (8.2×), 481 MB | 0.956 s (7.1×), 315 MB |
+| `text` | 5 million words | 0.174 s (0.9×), 104 MB | 0.192 s, 139 MB | 0.215 s (1.1×), 139 MB | 0.301 s (1.6×), 169 MB | 2.602 s (14×), 891 MB | 0.740 s (3.9×), 611 MB |
+| `replace` | 5 million words | 0.099 s (1.1×), 62 MB | 0.094 s, 62 MB | 0.092 s (1.0×), 63 MB | 0.175 s (1.9×), 93 MB | 1.144 s (12×), 551 MB | 0.137 s (1.5×), 72 MB |
+| `json` | 1 million words | 0.188 s (1.6×), 111 MB | 0.119 s, 63 MB | 0.243 s (2.0×), 229 MB | 0.719 s (6.0×), 513 MB | 1.617 s (14×), 470 MB | 0.527 s (4.4×), 314 MB |
 
 What the numbers do not show:
 
@@ -90,47 +90,10 @@ What the numbers do not show:
 - C has no table, so `count.c` has its own; Python's `json` is written in C; JavaScript, Go, Rust
   and C write the JSON by hand, because their own JSON writers escape other letters.
 - The times include starting the program: about 30 ms for Node and 15 ms for Python.
-- Every row is from library v0.43.0, in one run. On this machine a time moves by up to a third
-  from one run to another, for C as for the others: C's `list` took 0.074 s in this run and
-  0.101 s in another. Before v0.43.0: v0.16.0 runs every one in as many
-  instructions as v0.14.0 or fewer: `letter` 40% fewer, `json` 5%, `words` 5%, `replace` 3%,
-  `text` 1%. v0.17.0 to v0.35.0 change only `def-phrase find`, `plan`, `describe`, `help`, `index`, the messages, the comments,
-  comparisons in words (`is more than`), new words (`square root of`, `to the power of`) and
-  formulas in a file of their own (resource `lib/formulas`), the flags `[NAME has its name]` and
-  `[ITEM is its name]` in place of `naming` and `[ITEM as written]`,
-  and build the same program for every benchmark as v0.16.0: from v0.27.0 its C also holds the
-  new words, unused. v0.36.0 moves C the library shared into words of its own. v0.37.0 adds
-  `an empty list`, `an empty text` and `a new table`, and versions of `for each`, `count of`,
-  `#`, `sum of` and `largest of` for a list of whole numbers. With the compiler as it is now, on
-  small inputs, `count` runs 17% fewer instructions, `letter` 28% fewer, `json` 4% fewer, `list`
-  3% more, and the rest as many: `list` has one padding instruction in a loop one instruction
-  shorter, and takes about 10% less time. v0.38.0 adds `the number TEXT holds` and keeps one
-  version of `count of` for every list; `words` runs 0.45% more instructions, in the same time,
-  and the rest as with v0.37.0. v0.39.0 writes `random number between` and the compiler's records
-  in def-phrase, and builds the same program for every benchmark as v0.38.0. v0.40.0 says
-  `[indented BODY]` for `[block BODY]`, which is all the compiler now reads, adds `lib/parallel`, and
-  builds the same program for every benchmark again. v0.41.0 adds `VALUE as a text`, which gives a
-  text as it is, with nothing copied, where `"" VALUE` copied it, and builds the same program again. v0.42.0 adds each library's standard find index: `find` and `plan` rank their phrases from `find.index`, written by `def-phrase index --write`. v0.43.0 writes in def-phrase the words that were C, over a text that grows where it is and
-  the flag `[ITEM is changed]`, for a def that sets the name it is given. Against v0.35.0, on
-  small inputs, `count` runs 17% fewer instructions, `letter` 21% fewer, `json` 88% more,
-  `text` 25% more, `replace` 20% more, `list` 3% more (a padding instruction in its loop, in the
-  same time), `fib` 1% more and the rest as many. The compiler now wants spaces around a sign between two numbers: `3 * 4`, not `3*4`. v0.44.0
-  reads the words as a journal says them: `the sum of`, `the first item of`, `a random number
-  between`, `a line break`, `put together` and `is empty`, and keeps the steps of its own words
-  (`[own]`) out of programs and `find`. `text` now runs 23% more than v0.35.0 and `words` 2% more
-  (the same C less one wrapper, laid out differently by the C compiler, in the same time). v0.45.0
-  needs def-phrase v0.45.0, and builds the same program for every benchmark. v0.46.0
-  adds `NAME is always VALUE`, needs def-phrase v0.46.0, and builds the same program again. v0.47.0 needs
-  def-phrase v0.47.0, and builds the same program again. v0.47.1 runs on a Mac, and builds the same
-  program again, over a runtime that takes memory for the parts of texts 2 MB at a time, not 3. v0.48.1
-  runs on Windows, and every benchmark takes as long as with v0.47.1. v0.49.0 has what a file
-  uses under `resources`, at its end, needs def-phrase v0.49.0, and builds the same program again. v0.50.0 tells trouble as a story does,
-  with `it did not work?` and `give up because` in place of `fail with`, and needs def-phrase v0.50.0; v0.50.1
-  lets `find` and `plan` write them. v0.51.0 tells choices as rules (`VALUE when QUESTION.`), a line done again as
-  `until it ...`, a list of one for each as `each ... in`, and a thing by its parts (`a result has news and odds`), and needs
-  def-phrase v0.51.0. v0.52.0 denies a question in its own words (`HAND is not bust`, `PATHS does not contain PAGE`), and
-  needs def-phrase v0.52.0. v0.53.0 writes formulas as mathematics does (`xⁿ`, `∛x`, `|x|`, `⌊x⌋`, `∑ items`), needs
-  def-phrase v0.53.0, and every benchmark takes as long as with v0.52.0. v0.53.1 adds the MIT license, and changes no words.
+- On this machine a time moves by up to a third from one run to another, for C as for the others.
+
+What each version of the library did to these programs is in its
+[changelog](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/CHANGELOG.md).
 
 ## The website
 

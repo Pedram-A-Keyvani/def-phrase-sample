@@ -35,14 +35,12 @@ chapters it uses, each a folder of words: the app's own, or those its `package.t
 The Fibonacci number of a size you give.
 ========================================
 
-The NUMBER-th Fibonacci number: each is the sum of the two before it.
+The Fibonacci number at place N: the two before it, added together.
 Example: fibonacci 10
          → 55
----------------------------------------------------------------------
-def fibonacci NUMBER
-    lower is NUMBER - 1
-    lowest is NUMBER - 2
-    NUMBER if NUMBER < 2 otherwise fibonacci lower + fibonacci lowest
+-------------------------------------------------------------------
+def fibonacci N
+    N if N < 2 otherwise fibonacci (N - 1) + fibonacci (N - 2)
 
 ask for size
 say fibonacci size
@@ -64,7 +62,7 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
   comment in a body has an empty line over it. There is no
   comment at the end of a line. The comment over a word says what it gives, with an `Example:`.
   `def-phrase describe LINE FILE` drafts one from the def at LINE, a line for each of its lines.
-- **A word** is a phrase with a body. Words in capitals, like `NUMBER`, stand for what it is given.
+- **A word** is a phrase with a body. Words in capitals, like `N`, stand for what it is given.
 - **A body's value** is that of its last line that has one.
 - **A name** exists in the body that sets it. A word cannot set what it was given.
 - **Lists and tables** are copied when a name or another list or table keeps them.
@@ -107,7 +105,7 @@ and `if ... otherwise`, `lib/console` `ask for` and `say`, `lib/comparison` `<`,
   a horse has name and odds
 
   bo is a horse with name "Bo" and odds 3
-  the odds of bo goes up by 1
+  the odds of bo go up by 1
   say the name of bo " pays " the odds of bo
   ```
 - **`each`** says one thing of many: `the odds of each horse in horses` is a list, and
@@ -188,9 +186,12 @@ only [a few of its own](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main
 In def-phrase:
 
 ```
-def NUMBER squared
-    NUMBER * NUMBER
+def the area of WIDTH by HEIGHT
+    WIDTH × HEIGHT
 ```
+
+What is mathematics is written as mathematics writes it (resource `lib/formulas`): `√(a² + b²)`, `7 ÷ 2`, `n!`,
+`x ≤ y`, `∑ items`. The sample `fibonacci` finds one number both ways, as it is told and by a formula.
 
 Or in C, one version for each kind of value it takes. The first that fits runs.
 
@@ -228,6 +229,8 @@ def count ONE
 
 resources
     lib/language
+    lib/forms
+    lib/math
 ```
 
 `total` is the same variable in all of this file's words and lines. Another file gets it only by
@@ -258,27 +261,14 @@ name, with `buy-in from FILE` under `resources`. A list or a table is not one, a
 
 ## Which word reads a line
 
-A word says nothing about how it groups. The compiler reads a line every way its words could
-group it, and keeps the one way where each word gets what it takes, in the shape its words have:
+A word says nothing about how it groups. The compiler reads a line every way its words could group it, and
+keeps the one way where each word gets what it takes. The [card](CARD.md#how-a-line-is-grouped) has the
+rules in a table, with the traps, and [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md#how-a-line-is-grouped) tells them in full. A line that
+still reads two ways is an error that shows both; say which with brackets, a comma, or a name for a part.
+`def-phrase read FILE` shows how each line was grouped.
 
-1. A truth goes where a question is asked (`both`, `if`, `when`) or to a step like `say`, unless it
-   is one word or in brackets. `+ - * /` take numbers.
-2. `if ... otherwise` takes whole sides, and `both`, `either` and `not` whole questions.
-3. Signs and comparisons join whole phrases, `* /` before `+ -`, from the left: `2 + 3 * 4` is
-   `2 + (3 * 4)`, and `the length of name + 1 > 2` is `((the length of name) + 1) > 2`. A phrase
-   `A is ... B` compares whole phrases too: `weight / height is more than 25` is
-   `(weight / height) is more than 25`.
-4. A phrase that starts with a word takes all that follows it (`half of n squared` is
-   `half of (n squared)`); one with places at both ends reads from the left (`a minus b plus c` is
-   `(a minus b) plus c`).
-5. A comma closes all that came before it, as far as it can: `weight / height squared, rounded
-   to 1 place` rounds the whole division. Parentheses group a line any other way.
-6. Where the kinds cannot tell, a word says what it goes inside: number-words has
-   `COUNT hundred [inside thousand million billion]`.
-
-A line that still reads two ways is an error that shows both readings; say which with brackets,
-a comma, or a name for a part. If words from two files read a line equally well, that is an error
-that shows what each does and how to choose. The language has three ways, from the nearest:
+When words from two files read a line equally well, that is an error too, and it says how to choose. There are
+three ways, from the nearest:
 
 ```
 say (2 + 5 from lib/math)
@@ -294,11 +284,10 @@ resources
 The words in the brackets take lib/math's, the lines under `from lib/vectors:` take lib/vectors',
 and the lines after `prefer` at its indent take lib/math's, else lib/vectors'.
 
-`from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`. `def-phrase read FILE` shows how each line was grouped, and an error about a word given
-the wrong kind of value shows the grouping of its line. The [card](CARD.md) has all of it on one
-page, with the traps.
+`from lib/vectors` without the colon says the same. A file names itself to take its own word: `(2 + 5 from hello-world)`.
 
-Phrases written one under another, with no body between, share the next body.
+Phrases written one under another, with no body between, share the next body, as `VALUE is empty` and
+`VALUE empty` do, for the places where a sentence needs either. It is not for a second way to say one thing.
 
 ## Arguments and flags
 
@@ -318,15 +307,9 @@ way, and the place need not be the first: `def[NAME has its name] keep VALUE as 
 
 ## The library
 
-[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib) is the book of the language's own
-words, a chapter for each subject: its README lists them. The rule: **a word is written in def-phrase unless it cannot be**.
-C is for what def-phrase is built on (arithmetic, text and list access, the clock, chance)
-and for the few words whose speed matters (`the sum of`, `the largest of`, comparisons). Words
-that only combine other words, like `the average of`, `the first item of`, `a random item of`,
-`is between` and `is empty`, are def-phrase. One meaning has one phrase.
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib#readme) is the book of the language's own
+words: its README lists the chapters. `def-phrase find "WORDS"` finds a phrase by what it does.
 
 An error inside a library word is reported at the line of the program that used it.
 
-The samples in this repository show these words at work: `hello-world` and `bmi` are the smallest,
-`black-jack` and `times-table` use lists and loops, `benchmarks` are small programs read from the input,
-and `website` defines its own words (`html`, `css` and `javascript` blocks, a web server) inside the app.
+The samples show these words at work: the [README](README.md) says what each one shows.
