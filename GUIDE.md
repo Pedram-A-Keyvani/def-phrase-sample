@@ -310,20 +310,24 @@ say "a door" painted green
 
 It says `a door in green`, though no `green` was set.
 
-**`[REST is 0 when left out]`** — a line may leave the place out, and this is its value then:
+**`[REST is 0 when left out]`** — a line may leave the place out, and this is its value then.
+
+**`[REST is less than 100]`** — a limit, which tells the compiler how to read a line:
 
 ```
-def[REST is 0 when left out] AMOUNT pounds REST
+def[REST is less than 100, REST is 0 when left out] AMOUNT pounds REST
     AMOUNT × 100 + REST
 
-def AMOUNT pence
+def[AMOUNT is less than 100] AMOUNT pence
     AMOUNT
 
 say 2 pounds
-say 2 pounds (3 pence)
+say 2 pounds 3 pence
 ```
 
-It says `200`, then `203`. The brackets are needed: `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler asks which.
+It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
+But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. A number known only when the program runs, as
+in `2 pounds x pence`, is not checked, and the compiler asks.
 
 **`[for each NAME in [...]]`** — makes one word for each:
 
