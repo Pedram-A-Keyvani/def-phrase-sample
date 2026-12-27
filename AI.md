@@ -15,7 +15,7 @@ compiler tell you what is wrong.**
 | To write | Use |
 |---|---|
 | a whole program | `def-phrase plan "ask for the weight and the height. say the weight divided by the height squared"` |
-| one line | `def-phrase find "add 3 to the list and then say the sum of it"` |
+| one line | `def-phrase find "add 3 to the list and then say the sum of the list"` |
 | the body of a word | `def-phrase plan` with the `def` line, and the steps indented under it |
 | the comment over a word | `def-phrase describe LINE FILE` |
 
