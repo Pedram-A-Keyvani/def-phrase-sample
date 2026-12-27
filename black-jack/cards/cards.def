@@ -2,7 +2,7 @@ Cards: a deck of 52, hands, and what they count for in blackjack.
 =================================================================
 
 A deck of 52 cards: the thirteen ranks of each of the four suits, like "A♠" or "10♥".
-Example: count of a new deck
+Example: the count of a new deck
          → 52
 -------------------------------------------------------------------------------------
 def a new deck
@@ -18,12 +18,12 @@ Example: a card drawn from deck
 --------------------------------------------------------
 def a card drawn from DECK
     place is a random number between 1 and the count of DECK
-    card is DECK # place
+    card is item place of DECK
     remove item place of DECK
     card
 
 Two cards drawn from DECK: a hand to start with.
-Example: count of two cards from a new deck
+Example: the count of two cards from a new deck
          → 2
 ------------------------------------------------
 def two cards from DECK
@@ -32,14 +32,14 @@ def two cards from DECK
 Too few cards for another round: under 15.
 ------------------------------------------
 def DECK is running low
-    count of DECK < 15
+    the count of DECK < 15
 
 The rank of CARD: the card without its suit.
 Example: the rank of "10♥"
          → "10"
 --------------------------------------------
 def the rank of CARD
-    part of CARD from 1 to ((length of CARD) - 1)
+    the part of CARD from 1 to ((the length of CARD) - 1)
 
 What CARD counts for: an ace 11, a jack, queen or king 10, any other card its number.
 Example: the value of "K♣"
@@ -60,7 +60,7 @@ def the total of HAND
     aces is the count of (each card in HAND that is an ace)
     repeat while both total > 21 and aces > 0
         total goes down by 10
-        aces goes down by 1
+        aces go down by 1
     total
 
 An ace, of any suit.
@@ -71,7 +71,7 @@ def CARD is an ace
 21 with the first two cards.
 ----------------------------
 def HAND is a blackjack
-    both (count of HAND) = 2 and (the total of HAND) = 21
+    both (the count of HAND) = 2 and (the total of HAND) = 21
 
 Over 21.
 --------
@@ -98,7 +98,7 @@ Example: what ["A♠", "K♥"] lets you see
          → "A♠ ??", each card drawn as a card
 -------------------------------------------------------------------------------------
 def what HAND lets you see
-    (the face of (first of HAND)) " " a card face down
+    (the face of (the first item of HAND)) " " a card face down
 
 CARD face up, as a white card: hearts and diamonds in red, spades and clubs in black. With the
 environment variable NO_COLOR set, the card as it is.
@@ -116,49 +116,46 @@ def a card face down
     "??" when colors are off.
     otherwise " ?? " in white on blue.
 
-Each of COLORS on each of BACKGROUNDS: the codes of both.
----------------------------------------------------------
-def COLORS on BACKGROUNDS
-    both is a new table
-    for each color in the names of COLORS
-        both[color] is a new table
-        for each background in the names of BACKGROUNDS
-            both[color][background] is (COLORS[color]) "" (BACKGROUNDS[background])
-    both
+What the terminal calls COLOR, for text.
+Example: the color code of "red"
+         → "31"
+----------------------------------------
+def the color code of COLOR
+    "30" when COLOR = "black".
+    "31" when COLOR = "red".
+    "32" when COLOR = "green".
+    "33" when COLOR = "yellow".
+    "34" when COLOR = "blue".
+    "37" when COLOR = "white".
+    give up because "no color is called " COLOR
 
-The colors the terminal has a name for: what it calls each, for text and for what is behind it.
-They are looked up while compiling, so the app holds only the codes.
------------------------------------------------------------------------------------------------
-self["colors"] is a new table
-self["colors"]["black"] is "30"
-self["colors"]["red"] is "31"
-self["colors"]["green"] is "32"
-self["colors"]["yellow"] is "33"
-self["colors"]["blue"] is "34"
-self["colors"]["white"] is "37"
-self["backgrounds"] is a new table
-self["backgrounds"]["blue"] is ";44"
-self["backgrounds"]["white"] is ";107"
-self["colors on"] is (self["colors"]) on (self["backgrounds"])
+What the terminal calls COLOR, for what is behind the text.
+Example: the background code of "blue"
+         → "44"
+-----------------------------------------------------------
+def the background code of COLOR
+    "44" when COLOR = "blue".
+    "107" when COLOR = "white".
+    give up because "nothing is drawn on " COLOR
 
 TEXT in bold in the color COLOR, one of the names above.
 Example: "You win." in green
          → "You win." in bold green
 --------------------------------------------------------
 def[COLOR is its name] TEXT in COLOR
-    TEXT with the codes self["colors"][COLOR]
+    TEXT with the codes (the color code of COLOR)
 
 TEXT in bold in the color COLOR, on BACKGROUND.
 Example: " Q♥ " in red on white
          → " Q♥ " in bold red on white
 -----------------------------------------------
 def[COLOR BACKGROUND is its name] TEXT in COLOR on BACKGROUND
-    TEXT with the codes self["colors on"][COLOR][BACKGROUND]
+    TEXT with the codes ((the color code of COLOR) ";" (the background code of BACKGROUND))
 
-TEXT with the codes CODES of the terminal, which the colors above say for it.
------------------------------------------------------------------------------
+TEXT in bold, with the codes CODES of the terminal, like "31;107".
+------------------------------------------------------------------
 def TEXT with the codes CODES
-    escape is letter with code 27
+    escape is the letter with code 27
     escape "[1;" CODES "m" TEXT "" escape "[0m"
 
 Whether colors are turned off, as the environment variable NO_COLOR asks.
@@ -172,11 +169,11 @@ resources
     lib/comparison
     lib/logic
     lib/math
+    lib/numbers
     lib/text
     lib/lists
     lib/random
     lib/joined
     lib/console
     lib/kinds
-    lib/tables
-    lib/kernel as self
+    lib/errors

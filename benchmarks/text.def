@@ -4,8 +4,8 @@ Splitting and replacing in a long text: give it words joined by ", ".
 def churn TEXT
     parts is TEXT split by ","
     swapped is TEXT with "," replaced by "; "
-    say count of parts
-    say length of swapped
+    say the count of parts
+    say the length of swapped
 
 give data
 churn data

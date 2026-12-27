@@ -8,9 +8,9 @@ def seen WORD in COUNTS
 
 def tally TEXT
     counts is a new table
-    for each word in words of TEXT
+    for each word in the words of TEXT
         seen word in counts
-    say count of names of counts
+    say the count of the names of counts
     say counts at "w7"
     say counts at "w500"
 

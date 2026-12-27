@@ -3,9 +3,9 @@ Letters of many words, one by one: give it words joined by spaces.
 
 def scan TEXT
     found is 0
-    for each word in words of TEXT
-        found is found + code of (letter 2 of word)
-        found is found + length of (word trimmed)
+    for each word in the words of TEXT
+        found is found + the code of (letter 2 of word)
+        found is found + the length of (word trimmed)
     say found
 
 give data

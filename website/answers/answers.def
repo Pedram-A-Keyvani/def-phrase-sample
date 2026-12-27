@@ -56,8 +56,8 @@ Example: the view path of "/hello/"
 --------------------------------------------------------------------------------
 def the view path of PATH
     path is PATH
-    repeat while both (path ends with "/") and ((length of path) > 1)
-        path is part of path from 1 to ((length of path) - 1)
+    repeat while both (path ends with "/") and ((the length of path) > 1)
+        path is the part of path from 1 to ((the length of path) - 1)
     path
 
 resources

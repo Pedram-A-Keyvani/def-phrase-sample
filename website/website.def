@@ -25,6 +25,7 @@ resources
     lib/console
     lib/joined
     lib/math
+    lib/numbers
     server
     page
     answers

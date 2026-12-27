@@ -36,7 +36,7 @@ until it equals 0
 
     result is the result of hand against dealer
     announce result
-    chips goes up by (bet * the odds of result, rounded)
+    chips go up by (bet * the odds of result, rounded)
     say "You have " chips " chips."
 
 say goodbye with chips after coming with buy-in

@@ -26,10 +26,10 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
    library, a line each, under the resource that brings it, with what it does, an example and the
    kinds it takes (`def-phrase index` alone gives the phrases).
 3. For one thing: `def-phrase find "add 3 to the list and then say the sum of it"`. Under `write:` it gives
-   the lines as the phrases say them (`add 3 to list`, `say sum of list`), each with the resource it
+   the lines as the phrases say them (`add 3 to list`, `say the sum of list`), each with the resource it
    needs; then it ranks the phrases that say something like it, with what each does, an example and the
    kinds it takes. It matches a phrase's words, the comment that says what it does, and a few words
-   that mean the same (`biggest` finds `largest of`, `how many` finds `count of`): read what it writes
+   that mean the same (`biggest` finds `the largest of`, `how many` finds `the count of`): read what it writes
    before you take it. `def-phrase find --json "..."` gives the same as JSON, and
    `def-phrase problems --json PROGRAM` gives the error with its line, column and the resource it needs.
 4. Copy the shape of a sample ([black-jack](black-jack/black-jack.def) is the fullest) and change it: the
@@ -43,7 +43,7 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
   A file reads only with its own resources, not with those of the files it uses. So every
   program has `lib/language` there: def-phrase reads its lines. When the compiler says a chapter is not listed in
   `package.txt`, run the `def-phrase add` line it gives.
-- **Write the phrase as it is listed.** `sum of NUMBERS` is `sum of nums`, not `the sum of nums` or
+- **Write the phrase as it is listed.** `the sum of NUMBERS` is `the sum of nums`, not `sum nums` or
   `summ of nums`. A word that is nearly right is not a word.
 - **Put a comment over every word you define.** A comment is plain lines with `---` under them,
   or `===` under what the file is, at its top; three marks are enough. It says what the word gives,
@@ -59,7 +59,7 @@ tell you what is wrong. The [card](CARD.md) is the language on one page; this pa
            → 19
   ---
   def the total of HAND
-      sum of HAND
+      the sum of HAND
   ```
 - **Parenthesize what you are not sure of.** A phrase that starts with a word takes all that follows
   (`say "x: " x` is `say ("x: " x)`), so a line often reads other than it looks.

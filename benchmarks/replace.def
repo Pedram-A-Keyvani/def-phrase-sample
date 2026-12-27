@@ -3,7 +3,7 @@ Replacing in a long text: give it words joined by ", ".
 
 def churn TEXT
     swapped is TEXT with "," replaced by "; "
-    say length of swapped
+    say the length of swapped
 
 give data
 churn data

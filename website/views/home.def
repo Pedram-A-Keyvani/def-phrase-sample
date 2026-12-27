@@ -36,7 +36,7 @@ def the visit data
     visits is visits + 1
     data is a new table
     put visits in data at "visits"
-    put time in data at "time"
+    put (the time) in data at "time"
     put today in data at "today"
     data
 

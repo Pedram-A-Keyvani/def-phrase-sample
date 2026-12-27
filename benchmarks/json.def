@@ -4,12 +4,12 @@ Give it a text of words, some with quotes, backslashes, tabs or letters past ASC
 
 def encode TEXT
     rows is []
-    for each word in words of TEXT
+    for each word in the words of TEXT
         row is a new table
         put word in row at "word"
         add row to rows
-    say length of (rows as json)
-    say length of (json text of TEXT)
+    say the length of (rows as json)
+    say the length of (TEXT as json)
 
 give data
 encode data

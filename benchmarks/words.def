@@ -3,10 +3,10 @@ The words of a long text, and how long they are: give it words joined by spaces.
 
 def measure TEXT
     letters is 0
-    found is words of TEXT
+    found is the words of TEXT
     for each word in found
-        letters is letters + length of word
-    say count of found
+        letters is letters + the length of word
+    say the count of found
     say letters
 
 give data

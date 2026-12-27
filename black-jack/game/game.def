@@ -42,13 +42,13 @@ the first two cards, with the chips for twice the bet.
 ------------------------------------------------------------------------------------------------
 def the move chosen with HAND for BET out of CHIPS
     moves is a new table
-    moves["h"] is "hit"
-    moves["s"] is "stand"
-    both (count of HAND) = 2 and (BET * 2) <= CHIPS ?
-        moves["d"] is "double"
+    put "hit" in moves at "h"
+    put "stand" in moves at "s"
+    both (the count of HAND) = 2 and (BET * 2) <= CHIPS ?
+        put "double" in moves at "d"
     letter is the letter typed for "h: hit, s: stand" (", d: double" if moves has "d" otherwise "")
     until moves has it
-    moves[letter]
+    moves at letter
 
 Asks QUESTION, and gives what is typed for it in small letters: an "H" is an "h".
 ---------------------------------------------------------------------------------

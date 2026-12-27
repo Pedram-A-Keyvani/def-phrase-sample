@@ -265,7 +265,7 @@ group it, and keeps the one way where each word gets what it takes, in the shape
    is one word or in brackets. `+ - * /` take numbers.
 2. `if ... otherwise` takes whole sides, and `both`, `either` and `not` whole questions.
 3. Signs and comparisons join whole phrases, `* /` before `+ -`, from the left: `2 + 3 * 4` is
-   `2 + (3 * 4)`, and `length of name + 1 > 2` is `((length of name) + 1) > 2`. A phrase
+   `2 + (3 * 4)`, and `the length of name + 1 > 2` is `((the length of name) + 1) > 2`. A phrase
    `A is ... B` compares whole phrases too: `weight / height is more than 25` is
    `(weight / height) is more than 25`.
 4. A phrase that starts with a word takes all that follows it (`half of n squared` is
@@ -313,7 +313,7 @@ a text, and the variable gets what the word gives. `give NAME` and `NAME is VALU
 way, and the place need not be the first: `def[NAME has its name] keep VALUE as NAME`.
 
 `[ITEM is its name]` makes the value of ITEM the name written there, as a text: with
-`def[ITEM is its name] ITEM of TABLE` and the body `TABLE[ITEM]`, `x of point` is `point["x"]`, and
+`def[ITEM is its name] ITEM of TABLE` and the body `TABLE[ITEM]`, `x of point` is what `point` has at "x", and
 `x of point is 3` sets it.
 
 ## The library
@@ -321,9 +321,9 @@ way, and the place need not be the first: `def[NAME has its name] keep VALUE as 
 [def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib) is the book of the language's own
 words, a chapter for each subject: its README lists them. The rule: **a word is written in def-phrase unless it cannot be**.
 C is for what def-phrase is built on (arithmetic, text and list access, the clock, chance)
-and for the few words whose speed matters (`sum of`, `largest of`, comparisons). Words
-that only combine other words, like `average of`, `first of`, `last of`, `random item of`,
-`is between` and `is empty`, are def-phrase. One word has one body.
+and for the few words whose speed matters (`the sum of`, `the largest of`, comparisons). Words
+that only combine other words, like `the average of`, `the first item of`, `a random item of`,
+`is between` and `is empty`, are def-phrase. One meaning has one phrase.
 
 An error inside a library word is reported at the line of the program that used it.
 

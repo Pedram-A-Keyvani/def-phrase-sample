@@ -15,7 +15,7 @@ Example: the total of [10, 9]
          → 19
 -------------------------------
 def the total of HAND
-    sum of HAND
+    the sum of HAND
 
 "bust", "twenty-one", or the total of HAND.
 -------------------------------------------
@@ -37,7 +37,7 @@ resources
 
 It says `bust`. What the file uses is under `resources`, at its end: `lib/language` is
 def-phrase itself, `lib/forms` has `is`, `when`, `for each`, `repeat` and `if ... otherwise`, `lib/console` has `say` and `give`, `lib/lists`
-`sum of`, and `lib/comparison` `>` and `=`.
+`the sum of`, and `lib/comparison` `>` and `=`.
 
 A comment is plain lines with `---` under them, or `===` under what the file is. Three marks are
 enough. There is no comment at the end of a line. The comment over a word
@@ -77,7 +77,7 @@ Words say nothing about grouping: a line is read the one way where every word ge
 |---|---|
 | a truth goes where a question is asked, or to a step | `say n + 1 > 2` is `say ((n + 1) > 2)` |
 | `if ... otherwise` takes whole sides; `both`, `either`, `not` whole questions | `both a > 1 and b < 2` is `both (a > 1) and (b < 2)` |
-| signs join whole phrases: `* /` before `+ -`, from the left | `count of names + 1` is `(count of names) + 1`; `a + b * c` is `a + (b * c)` |
+| signs join whole phrases: `* /` before `+ -`, from the left | `the count of names + 1` is `(the count of names) + 1`; `a + b * c` is `a + (b * c)` |
 | a phrase that starts with a word takes all that follows | `say "x: " x` is `say ("x: " x)`; `half of n squared` is `half of (n squared)` |
 | one with places at both ends reads from the left | `a minus b plus c` is `(a minus b) plus c` |
 | a comma closes all before it, as far as it can | `w / h squared, rounded to 1 place` is `(w / (h squared)), rounded to 1 place` |
@@ -86,9 +86,9 @@ A line that still reads two ways is an error showing both. Parentheses group a l
 `def-phrase read FILE` shows how each line was grouped, and an error about a word given the wrong kind of value shows it too:
 
 ```
-shop.def, line 6: `count of ITEMS` does not take a whole number
-    say count of 2 + 1
-    read as: say ((count of 2) + 1)
+shop.def, line 6: `the count of ITEMS` does not take a whole number
+    say the count of 2 + 1
+    read as: say ((the count of 2) + 1)
 ```
 
 ## Traps
@@ -101,7 +101,7 @@ shop.def, line 6: `count of ITEMS` does not take a whole number
   Put a word between them: `def paid AMOUNT on BET`.
 - **A name and an `is` phrase.** With a name `bust` set, `hand is bust` sets `hand`, and
   `say hand is bust` is an error. Name things apart from the words of phrases.
-- **`is between` includes its ends:** `10 is between 1 and 10` holds, as `random number between 1
+- **`is between` includes its ends:** `10 is between 1 and 10` holds, as `a random number between 1
   and 6` can give 1 or 6.
 - **The full stop counts.** `"A" when n < 10` lets the next line speak too, and the last value said is what the word
   gives; `"A" when n < 10.` is the last word on it. Every rule above an `otherwise` has one. Rules are for words,
