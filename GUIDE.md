@@ -368,6 +368,14 @@ It says `2`. `def-phrase proofs FILE` shows each line, and the phrases that prov
 - `the tip` uses `share`, which needs more than 0 people. The rule above that line shows it: with 0 or less, the def has ended.
 - `the result` is what a def gives. `share` proves its own, so `the tip` can rest on it.
 
+A question asked until its answer fits shows a need too. After these lines, `people` is at least 1:
+
+```
+ask for people
+until it is at least 1
+    say "Somebody has to pay."
+```
+
 Any phrase may stand in these lines. The compiler knows it by what it proves of itself, so a phrase that proves nothing helps
 nothing. Without the rule in `the tip`, the compiler says so:
 
