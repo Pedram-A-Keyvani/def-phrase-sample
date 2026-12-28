@@ -13,7 +13,9 @@ Example: the bmi of 70 and 175
          → 22.9
 -------------------------------------------------------------------
 def the bmi of WEIGHT and HEIGHT
-    WEIGHT ÷ (HEIGHT as meters)², rounded to 1 place
+    area is (HEIGHT as meters)²
+    give up because "a height is more than 0" when area = 0
+    WEIGHT ÷ area, rounded to 1 place
 
 "underweight", "healthy" or "overweight" for a BMI.
 Example: the verdict for 22.9
@@ -35,6 +37,7 @@ resources
     lib/language
     lib/forms
     lib/console
+    lib/errors
     lib/joined
     lib/comparison
     lib/math

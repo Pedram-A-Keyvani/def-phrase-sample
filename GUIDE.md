@@ -266,11 +266,12 @@ machine A exceeds B
 
 ### The parts of a def
 
-A def may say more of itself, on lines under three titles, in this order:
+A def may say more of itself, on lines under four titles, in this order:
 
 - **`Phrase:`** how its phrase is said, a line for each flag below. `Body:` goes over its steps then.
 - **`Body:`** its steps. With nothing under `Phrase:`, they need no title.
-- **`Proofs:`** what always holds, a question on each line: of its places, or of what it gives.
+- **`Needs:`** what whoever uses it shows first, a question on each line.
+- **`Proofs:`** what always holds once it ends, a question on each line.
 
 A flag is a short sentence about the word or one of its places. A word in C has them in brackets: `machine[NAME is set] ask for NAME`.
 
@@ -329,7 +330,7 @@ It says `a door in green`, though no `green` was set.
 
 **`REST is 0 when left out`** — a line may leave the place out, and this is its value then.
 
-**`REST is less than 100`**, under `Proofs:` — a limit, which tells the compiler how to read a line:
+**`REST is less than 100`**, under `Needs:` — a limit, which tells the compiler how to read a line:
 
 ```
 def AMOUNT pounds REST
@@ -337,12 +338,12 @@ def AMOUNT pounds REST
     REST is 0 when left out
     Body:
     AMOUNT × 100 + REST
-    Proofs:
+    Needs:
     REST is less than 100
 
 def AMOUNT pence
     AMOUNT
-    Proofs:
+    Needs:
     AMOUNT is less than 100
 
 say 2 pounds
@@ -353,52 +354,42 @@ It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be 
 But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. The compiler still asks about `2 pounds x pence`, as it
 cannot know `x` yet: write `2 pounds (x pence)`. A limit may be said in any words, `REST is at most 99` too.
 
-**Any question of the places** may stand under `Proofs:`. Each line holds at every use of the def:
+**`Needs:` and `Proofs:`** make a chain. A def says what it needs and what it proves, and the def that uses it builds on that:
 
 ```
 def share AMOUNT among PEOPLE
-    Body:
     AMOUNT / PEOPLE
+    Needs:
+    PEOPLE is more than 0
     Proofs:
-    PEOPLE is at least 1
-    PEOPLE is at most AMOUNT
+    the result is at least 0 when AMOUNT is at least 0
 
-for each people in numbers from 1 to 3
-    say share 12 among people
-
-guests is the length of ""
-say share 12 among guests
-it did not work?
-    say the reason
-```
-
-It says `12`, `6`, `4`, then ``PEOPLE of `share AMOUNT among PEOPLE` is at least 1, and here it is 0``. Without `it did not work?`,
-the program stops there, and the error shows the line that used the def.
-
-The compiler proves what it can and leaves that check out: a number in the line, the numbers a loop goes through, a remainder,
-what a question or a rule above the line said (`guests < 100?`), and what the def around the line promises itself.
-A line it cannot prove is asked as the program runs, one question at each use.
-
-**`the result`**, under `Proofs:`, is what the def gives:
-
-```
-def the discount on PRICE
-    Body:
-    0 when PRICE is less than 100.
-    PRICE - 90
+def the tip for each of PEOPLE on BILL
+    0 when PEOPLE is at most 0.
+    share BILL / 10 among PEOPLE
     Proofs:
-    PRICE is at least 0
-    the result is at least 0
+    the result is at least 0 when BILL is at least 0
 
-say the discount on 120
+say the tip for each of 4 on 80
 ```
 
-It says `30`. Such a line is about the def itself, so it is asked once, as the def ends, and an error shows that line of the def with the
-values it was given. Here the compiler proves it: `0` is at least 0, and below the first line PRICE is 100 or more. A line that uses
-the def relies on it, so more is proved there.
+It says `2`. `def-phrase proofs FILE` shows each line, and the phrases that prove it:
 
-`def-phrase proofs FILE` lists each line under `Proofs:`, and whether it is *proved* or *checked while running*. The editor shows
-the same at the end of the line.
+- `share` divides, and `A / B` needs a B that is not 0. `PEOPLE is more than 0` shows that.
+- `the tip` uses `share`, which needs more than 0 people. The rule above that line shows it: with 0 or less, the def has ended.
+- `the result` is what a def gives. `share` proves its own, so `the tip` can rest on it.
+
+Any phrase may stand in these lines. The compiler knows it by what it proves of itself, so a phrase that proves nothing helps
+nothing. Without the rule in `the tip`, the compiler says so:
+
+```text
+line 8: the tip for each of PEOPLE on BILL
+    line 9: `share (BILL / 10) among PEOPLE` needs `PEOPLE is more than 0`, and nothing before it shows that
+```
+
+`def-phrase run` still runs such a program: it says how many lines are not proven, and asks what is needed as it goes. A need that
+does not hold stops the program there, or is caught by `it did not work?`. `def-phrase build` makes an app only when all is proven.
+Proofs are of a def that ends: that a loop does end is not proven.
 
 **`for each NAME in [...]`** — makes one word for each:
 

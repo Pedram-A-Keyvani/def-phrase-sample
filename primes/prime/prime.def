@@ -7,6 +7,8 @@ Example: 3 divides 12
 ----------------------------------------------------
 def DIVISOR divides N
     (N ÷ DIVISOR) is a whole number
+    Needs:
+    DIVISOR > 0
 
 True if N is a prime number: a whole number above 1 that only 1 and itself divide.
 Example: 13 is prime
@@ -19,6 +21,8 @@ def N is prime
         false when divisor divides N.
         divisor goes up by 1
     true
+    Proofs:
+    divisor > 0
 
 How many prime numbers there are from 2 up to LIMIT.
 Example: primes up to 10
