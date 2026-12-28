@@ -4,16 +4,16 @@ A loop up to the size you give, that adds and takes away as it goes.
 A total that each number from 1 to LAST is taken from, or added to with 7 when it is not smaller.
 -------------------------------------------------------------------------------------------------
 def walk to LAST
-    total is 0
-    for each n in numbers from 1 to LAST
-        total is total - n if total > n otherwise total + n + 7
-    total
+    Total is 0.
+    For each n in numbers from 1 to LAST:
+        Total is total - n if total > n otherwise total + n + 7.
+    Total.
 
-give size
-say walk to size
+Give size.
+Say walk to size.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/comparison

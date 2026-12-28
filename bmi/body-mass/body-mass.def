@@ -6,35 +6,34 @@ Example: 175 as meters
          → 1.75
 -------------------------------------------------------------------------------------
 def HEIGHT as meters
-    HEIGHT ÷ 100 if HEIGHT > 3 otherwise HEIGHT
+    HEIGHT ÷ 100 if HEIGHT > 3 otherwise HEIGHT.
 
 The BMI for a weight in kg and a height in m or cm, to one decimal.
 Example: the bmi of 70 and 175
          → 22.9
 -------------------------------------------------------------------
 def the bmi of WEIGHT and HEIGHT
-    area is (HEIGHT as meters)²
-    give up because "a height is more than 0" when area = 0
-    WEIGHT ÷ area, rounded to 1 place
+    Area is (HEIGHT as meters)².
+    Give up because "a height is more than 0" when area = 0.
+    WEIGHT ÷ area, rounded to 1 place.
 
 "underweight", "healthy" or "overweight" for a BMI.
 Example: the verdict for 22.9
          → "healthy"
 ---------------------------------------------------
 def the verdict for BMI
-    "underweight" when BMI < 18.5.
-    "overweight" when BMI ≥ 25.
+    "underweight" when BMI < 18.5;
+    "overweight" when BMI ≥ 25;
     otherwise "healthy".
 
 Says the BMI for a weight and a height, and its verdict.
 --------------------------------------------------------
 def tell bmi of WEIGHT and HEIGHT
-    bmi is the bmi of WEIGHT and HEIGHT
-    say "Your BMI is " bmi
-    say "That is " the verdict for bmi
+    Bmi is the bmi of WEIGHT and HEIGHT.
+    Say "Your BMI is " bmi. Say "That is " the verdict for bmi.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/errors

@@ -15,7 +15,7 @@ compiler tell you what is wrong.**
 | To write | Use |
 |---|---|
 | a whole program | `def-phrase plan "ask for the weight and the height. say the weight divided by the height squared"` |
-| one line | `def-phrase find "add 3 to the list and then say the sum of the list"` |
+| one sentence | `def-phrase find "add 3 to the list and then say the sum of the list"` |
 | the body of a word | `def-phrase plan` with the `def` line, and the steps indented under it |
 | the comment over a word | `def-phrase describe LINE FILE` |
 
@@ -31,29 +31,32 @@ compiler tell you what is wrong.**
 
   | Not | But |
   |---|---|
-  | a chain of `if` for one value | rules: `"bust" when the total of HAND > 21.` |
-  | the same line before and in a loop | `until it ...` under the line |
+  | a chain of `if` for one value | rules: `"bust" when the total of HAND > 21; otherwise "fine".` |
+  | the same step before and in a loop | `until it ...` after it |
   | a table built by hand | a thing: `a horse has name and odds` |
   | a loop that fills a list | `the odds of each horse in horses` |
   | `math.sqrt(...)` | `√(a² + b²)` |
 
-- **End the file with its `resources`**, `lib/language` always among them. A file does not get those of the files it uses.
+- **End each sentence with a dot.** What belongs to one comes after its `?` or `:`. `;` is only between rules.
+- **Put sentences that belong together on one line or in one paragraph**, with an empty line between paragraphs.
+- **End the file with its `resources`**, `lib/grammar` always among them. A file does not get those of the files it uses.
 - **Keep `def` out of the story.** Words go in chapters, a folder for each subject, each with a comment and an `Example:` over it.
-- **Use brackets where you are not sure** how a line is grouped.
+- **Use brackets where you are not sure** how a sentence is grouped.
 - **Keep names apart from the words of phrases.**
 
-## 4. Run, a few lines at a time
+## 4. Run, a few sentences at a time
 
-One line that does not read stops the whole file. `def-phrase problems FILE` says the first:
+One sentence that does not read stops the whole file. `def-phrase problems FILE` says the first:
 
 | The error says | Do |
 |---|---|
-| `cannot read this line without the resource `lib/lists`` | add `lib/lists` under `resources` |
-| `cannot read this line without the resource `NAME from FILE`` | a name another file shares: add `NAME from FILE` under `resources` |
-| `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the line as the phrases would write it (tried to read there first, or with the resource it needs): take it if it means what you meant, or look for another with `def-phrase find` |
+| `this sentence has no end` | put a `.` after it, or a `:` when something belongs to it |
+| `cannot read this sentence without the resource `lib/lists`` | add `lib/lists` under `resources` |
+| `cannot read this sentence without the resource `NAME from FILE`` | a name another file shares: add `NAME from FILE` under `resources` |
+| `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the sentence as the phrases would write it (tried to read there first, or with the resource it needs): take it if it means what you meant, or look for another with `def-phrase find` |
 | the same, with no suggestion | a name may be unset, or the phrase is not written the way any word is: `def-phrase find` the idea in other words |
-| `does not take a whole number`, with `read as: ...` | the line was grouped another way than you meant: add parentheses where `read as` is wrong |
-| `this line reads two ways: ..., and ...` | it shows both readings: write parentheses (or a comma) for the one you meant |
+| `does not take a whole number`, with `read as: ...` | the sentence was grouped another way than you meant: add parentheses where `read as` is wrong |
+| `this sentence reads two ways: ..., and ...` | it shows both readings: write parentheses (or a comma) for the one you meant |
 | `two words read this equally well: FILE:LINE and FILE:LINE` | two libraries define the same phrase: leave one resource out, or give the file its own word |
 
 When a phrase fails, `find` the idea before you try another spelling.

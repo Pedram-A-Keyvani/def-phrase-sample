@@ -1,18 +1,18 @@
-Two words written alike: the `+` of plus and lib/math's, and how a line chooses one.
+Two words written alike: the `+` of plus and lib/math's, and how a sentence chooses one.
 ========================================================================================
 
-prefer plus
-say "From plus: 1 + 2 = " + 3
+Prefer plus.
+Say "From plus: 1 + 2 = " + 3.
 
-from lib/math:
-    x is 1 + 2
-    say "From lib/math: 1 + 2 = " x
+From lib/math:
+    x is 1 + 2.
+    Say "From lib/math: 1 + 2 = " x.
 
-say "Combined: 1 + 2 = " + (1 + 2 from lib/math)
+Say "Combined: 1 + 2 = " + (1 + 2 from lib/math).
 
 resources
     lib/console
-    lib/language
+    lib/grammar
     lib/joined
     lib/math
     lib/forms

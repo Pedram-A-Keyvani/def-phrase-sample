@@ -6,32 +6,32 @@ Example: 3 divides 12
          → True
 ----------------------------------------------------
 def DIVISOR divides N
-        DIVISOR > 0
-    (N ÷ DIVISOR) is a whole number
+        DIVISOR > 0.
+    (N ÷ DIVISOR) is a whole number.
 
 True if N is a prime number: a whole number above 1 that only 1 and itself divide.
 Example: 13 is prime
          → True
 ----------------------------------------------------------------------------------
 def N is prime
-    false when N < 2.
-    divisor is 2
-    repeat while divisor² ≤ N
-        false when divisor divides N.
-        divisor goes up by 1
-    true
+    Finish with false when N < 2.
+    Divisor is 2.
+    Repeat while divisor² ≤ N:
+        Finish with false when divisor divides N.
+        Divisor goes up by 1.
+    True.
     Proofs:
-    divisor > 0
+    Divisor > 0.
 
 How many prime numbers there are from 2 up to LIMIT.
 Example: primes up to 10
          → 4
 ----------------------------------------------------
 def primes up to LIMIT
-    the count of (each n in numbers from 2 to LIMIT that is prime)
+    The count of (each n in numbers from 2 to LIMIT that is prime).
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/math
     lib/formulas

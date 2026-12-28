@@ -1,15 +1,12 @@
 Asks for a weight and a height, and says the body mass index and what it says.
 ==============================================================================
 
-say "Your weight in kg and your height in m or cm:"
-give weight
-give height
-tell bmi of weight and height
-it did not work?
-    say "I cannot tell your BMI: " the reason
+Say "Your weight in kg and your height in m or cm:". Give weight. Give height.
+
+Tell bmi of weight and height. It did not work? Say "I cannot tell your BMI: " the reason.
 
 resources
-    lib/language
+    lib/grammar
     lib/console
     lib/joined
     lib/errors

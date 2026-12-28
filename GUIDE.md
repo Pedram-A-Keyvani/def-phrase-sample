@@ -13,7 +13,7 @@ everything on one page.
 8. [Prove a word](#8-prove-a-word)
 9. [Tell a story in chapters](#9-tell-a-story-in-chapters)
 10. [Names for the whole file](#10-names-for-the-whole-file)
-11. [When a line is not clear](#11-when-a-line-is-not-clear)
+11. [When a sentence is not clear](#11-when-a-sentence-is-not-clear)
 
 Then: [words in C, and flags](#more-words-in-c-and-flags).
 
@@ -40,25 +40,26 @@ def-phrase add my-app lib/lists
 Greets you, and says how long your name is.
 ===========================================
 
-ask for name
-size is the length of name
-say "Hello " name
-say "Your name has " size " letters."
+Ask for name. Say "Hello " name.
+
+Size is the length of name.
+Say "Your name has " size " letters.".
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/joined
     lib/text
 ```
 
-- **Each line does one thing**, from the top down.
-- **`name` and `size` are names.** They are in lower case, and `is` sets them.
+- **Each sentence does one thing**, and ends with a dot. The end of its line does not end it, so sentences that belong together can
+  make a paragraph.
+- **`name` and `size` are names.** They are in lower case, and `is` sets them. Any sentence may start with a capital.
 - **The lines with `===` or `---` under them are a comment.** `===` is for what the file is, `---` for all else. An empty
-  line comes before a comment, and nothing is written after a line.
+  line comes before a comment, and none is written beside a sentence.
 - **`resources` ends the file.** It lists the chapters of words the file uses: `say` is in `lib/console`, `is` in `lib/forms`.
-  `lib/language` is always there. When you miss one, the error names it.
+  `lib/grammar` is always there. When you miss one, the error names it.
 
 The next examples leave the resources out.
 
@@ -70,37 +71,33 @@ def-phrase find "the biggest number in a list"
 
 ## 3. Choose
 
-To run lines only when something is so, ask a question. The lines under it are its answer:
+To do something only when a question holds, ask it. What comes after the `?` belongs to it: one sentence beside it, or as many as you
+like, indented under it. A `:` does the same:
 
 ```
-score is 72
+Score is 72.
 
-score ≥ 50?
-    say "well done"
+Score ≥ 50? Say "well done".
 
-if score ≥ 90
-    say "excellent"
-otherwise
-    say "keep going"
+If score ≥ 90:
+    Say "excellent".
+    Say "You may skip the next test.".
+Otherwise: say "keep going".
 
-say "pass" if score ≥ 50 otherwise "fail"
+Say "pass" if score ≥ 50 otherwise "fail".
 ```
 
 ## 4. Do it again
 
 ```
-for each guest in ["Ada", "Bo"]
-    say "Welcome, " guest
+For each guest in ["Ada", "Bo"]: say "Welcome, " guest.
 
-repeat 3 times
-    say "knock"
+Repeat 3 times: say "knock".
 
-ask for answer
-until it equals "yes"
-    say "Please say yes."
+Ask for answer. Until it equals "yes": say "Please say yes.".
 ```
 
-`until it ...` does the line before it again, until what that line names is so.
+`until it ...` does the sentence before it again, until what that one names is so.
 
 ## 5. Write a word
 
@@ -112,20 +109,22 @@ Example: the area of 3 by 4
          → 12
 ---------------------------
 def the area of WIDTH by HEIGHT
-    WIDTH × HEIGHT
+    WIDTH × HEIGHT.
 
 "pass" or "fail" for a score.
 -----------------------------
 def the grade for SCORE
-    "pass" when SCORE ≥ 50.
+    "pass" when SCORE ≥ 50;
     otherwise "fail".
 
-say the area of 3 by 4
-say the grade for 72
+Say the area of 3 by 4.
+Say the grade for 72.
 ```
 
-- **Its value** is that of its last line.
-- **`VALUE when QUESTION.`** is a rule. With the full stop, the word ends there when the question holds. `otherwise` is the last rule.
+- **Its value** is that of its last sentence.
+- **`VALUE when QUESTION; otherwise VALUE.`** are rules, with "or else" for each `;`. The first that holds is the one.
+- **A rule can do something too:** `Say "low" when chips < 10; otherwise say "fine".`
+- **`Finish with VALUE when QUESTION.`** leaves the word early. Nothing else does.
 - **Names set in a word** are its own. A word cannot set what it was given.
 - **The comment** says what the word gives, with an `Example:`. `def-phrase describe LINE FILE` drafts one.
 - **Mathematics** is written as in mathematics (`lib/formulas`): `√(a² + b²)`, `7 ÷ 2`, `n!`, `∑ items`.
@@ -135,21 +134,21 @@ say the grade for 72
 A thing has parts (`lib/things`):
 
 ```
-a horse has name and odds
+A horse has name and odds.
 
-bo is a horse with name "Bo" and odds 3
-the odds of bo go up by 1
-say the name of bo " pays " the odds of bo
+Bo is a horse with name "Bo" and odds 3.
+The odds of bo go up by 1.
+Say the name of bo " pays " the odds of bo.
 ```
 
 `each` says one thing of many:
 
 ```
-a horse has name and odds
+A horse has name and odds.
 
-horses is [a horse with name "Bo" and odds 3, a horse with name "Max" and odds 9]
-say the odds of each horse in horses
-say the count of horses
+Horses is [a horse with name "Bo" and odds 3, a horse with name "Max" and odds 9].
+Say the odds of each horse in horses.
+Say the count of horses.
 ```
 
 To do something for each, use `for each horse in horses`. A list is copied when a name is set to it: changing one does not change
@@ -157,21 +156,19 @@ the other.
 
 ## 7. When it does not work
 
-The next line tells it (`lib/errors`):
+The next sentence tells it (`lib/errors`):
 
 ```
 The slices each of PEOPLE gets.
 -------------------------------
 def the share for PEOPLE
-    give up because "nobody came" when PEOPLE = 0
-    8 ÷ PEOPLE
+    Give up because "nobody came" when PEOPLE = 0.
+    8 ÷ PEOPLE.
 
-say the share for 0
-it did not work?
-    say "No pizza: " the reason
+Say the share for 0. It did not work? Say "No pizza: " the reason.
 ```
 
-- **`it did not work?`** asks about the line before it, with all the lines under that line.
+- **`it did not work?`** asks about the sentence before it, with all that is under that one.
 - **`give up because MESSAGE`** is how a word says that it cannot go on.
 - With no question, the program stops there and says why. What was done before stays done.
 
@@ -185,22 +182,20 @@ Example: the share of 50 for 4
          → 12.5
 ---------------------------------
 def the share of BILL for PEOPLE
-        BILL is at least 0
-        PEOPLE is at least 1
-    BILL ÷ PEOPLE
+        BILL is at least 0.
+        PEOPLE is at least 1.
+    BILL ÷ PEOPLE.
     Proofs:
-    the result is at least 0
+    The result is at least 0.
 
-ask for people
-until it is at least 1
-    say "Somebody has to pay."
-say the share of 50 for people
+Ask for people. Until it is at least 1: say "Somebody has to pay.".
+Say the share of 50 for people.
 ```
 
 - **A need** goes over the body, further in than it: `PEOPLE is at least 1`. Whoever uses the word shows it first, here with
-  `until it is at least 1`. A rule or a question before the line shows one too.
-- **`Proofs:`** goes last: what always holds once the word ends, a question a line. `the result` is what the word gives.
-- **`def-phrase proofs FILE`** says `is proven` at each line, or why not. Without the `until` lines above, it says:
+  `until it is at least 1`. A rule or a question before it shows one too.
+- **`Proofs:`** goes last: what always holds once the word ends, a question each. `the result` is what the word gives.
+- **`def-phrase proofs FILE`** says `is proven` of each, or why not. Without the `until` sentence above, it says:
 
 ```text
 the program's lines
@@ -211,24 +206,24 @@ Proofs make a chain: a word rests on what the words in it prove. The tip here re
 
 ```
 def the share of BILL for PEOPLE
-        BILL is at least 0
-        PEOPLE is at least 1
-    BILL ÷ PEOPLE
+        BILL is at least 0.
+        PEOPLE is at least 1.
+    BILL ÷ PEOPLE.
     Proofs:
-    the result is at least 0
+    The result is at least 0.
 
 def the tip of each of PEOPLE on BILL
-        BILL is at least 0
-    0 when PEOPLE < 1.
-    the share of (BILL ÷ 10) for PEOPLE
+        BILL is at least 0.
+    0 when PEOPLE < 1;
+    otherwise the share of (BILL ÷ 10) for PEOPLE.
     Proofs:
-    the result is at least 0
+    The result is at least 0.
 
-say the tip of each of 4 on 80
+Say the tip of each of 4 on 80.
 ```
 
 - **Any phrase** may stand under `Proofs:`, once it has proven something of itself.
-- **`def-phrase run`** runs a program that is not all proven. It says how many lines are left, and asks each need as it goes: one that
+- **`def-phrase run`** runs a program that is not all proven. It says how many are left, and asks each need as it goes: one that
   does not hold is an error, which `it did not work?` can tell.
 - **`def-phrase build`** makes an app only when all is proven.
 - That a loop ends is not proven.
@@ -258,18 +253,17 @@ See [black-jack.def](black-jack/black-jack.def) for a whole story.
 
 ## 10. Names for the whole file
 
-A name set in a word is that word's own. Two lines make one for all the words of the file:
+A name set in a word is that word's own. Two sentences make one for all the words of the file:
 
 ```
-buy-in is always 100
-shared total is 0
+Buy-in is always 100.
+Shared total is 0.
 
 def bet AMOUNT
-    total is total + AMOUNT
+    Total is total + AMOUNT.
 
-bet buy-in
-bet 20
-say total
+Bet buy-in. Bet 20.
+Say total.
 ```
 
 - **`is always`** names a value that never changes: a number, a text or a truth.
@@ -277,27 +271,26 @@ say total
 
 Another file takes such a name under its `resources`, with `total from counter`, or `total as visits from counter` to call it `visits`.
 
-## 11. When a line is not clear
+## 11. When a sentence is not clear
 
-The compiler never guesses. A line that can be read two ways is an error that shows both. Say which one you mean:
+The compiler never guesses. A sentence that can be read two ways is an error that shows both. Say which one you mean:
 
 - **with brackets:** `twice (3 + 1)`
 - **with a comma:** `total / 3, rounded to 1 place`
-- **with a name** for a part, on a line before
+- **with a name** for a part, in a sentence before
 
-`def-phrase read FILE` shows how each line was read. The card has [the rules](CARD.md#how-a-line-is-grouped) and
+`def-phrase read FILE` shows how each sentence was read. The card has [the rules](CARD.md#how-a-sentence-is-grouped) and
 [the traps](CARD.md#traps).
 
-When two files both have a phrase that fits, choose the file, for a part, for some lines, or for all that follows:
+When two files both have a phrase that fits, choose the file, for a part, for some sentences, or for all that follows:
 
 ```
-say (2 + 5 from lib/math)
+Say (2 + 5 from lib/math).
 
-from lib/math:
-    say 2 + 5
+From lib/math: say 2 + 5.
 
-prefer lib/math
-say 2 + 5
+Prefer lib/math.
+Say 2 + 5.
 ```
 
 ## More: words in C, and flags
@@ -331,7 +324,7 @@ machine A exceeds B
 Under its line, a def has:
 
 1. what is said of it, further in than the body, if anything: a **flag**, or a [**need**](#8-prove-a-word), which whoever uses the def shows first
-2. its steps
+2. its sentences
 3. [`Proofs:`](#8-prove-a-word) and what always holds once it ends, if anything
 
 A flag is a short sentence about the def or one of its places. These are the ones you use most. A word in C has them the same way.
@@ -340,63 +333,63 @@ A flag is a short sentence about the def or one of its places. These are the one
 
 ```
 def VALUE as HTML
-        HTML is a word
-    "<p>" VALUE "</p>"
+        HTML is a word.
+    "<p>" VALUE "</p>".
 
-say "hello" as HTML
+Say "hello" as HTML.
 ```
 
 **`NAME is set`** — the word sets the name it is given, to what the word gives:
 
 ```
 def keep twice VALUE as NAME
-        NAME is set
-    2 × VALUE
+        NAME is set.
+    2 × VALUE.
 
-keep twice 5 as size
-say size
+Keep twice 5 as size.
+Say size.
 ```
 
 **`ITEM is changed`** — the word changes a name that has a value:
 
 ```
 def double ITEM
-        ITEM is changed
-    ITEM is 2 × ITEM
+        ITEM is changed.
+    ITEM is 2 × ITEM.
 
-size is 5
-double size
-say size
+Size is 5.
+Double size.
+Say size.
 ```
 
 **`ITEM is taken as written`** — the place takes the word that is written there, as a text, and not the value of that name:
 
 ```
 def TEXT painted COLOR
-        COLOR is taken as written
-    TEXT " in " COLOR
+        COLOR is taken as written.
+    TEXT " in " COLOR.
 
-say "a door" painted green
+Say "a door" painted green.
 ```
 
 It says `a door in green`, though no `green` was set.
 
-**`REST is 0 when left out`** — a line may leave the place out, and this is its value then.
+**`REST is 0 when left out`** — a sentence may leave the place out, and this is its value then.
 
-**`REST is less than 100`** — a need. For a number it is a limit too, which tells the compiler how to read a line:
+**`REST is less than 100`** — a need. For a number it is a limit too, which tells the compiler how to read a sentence:
 
 ```
 def AMOUNT pounds REST
-        REST is 0 when left out
-        REST is less than 100
-    AMOUNT × 100 + REST
+        REST is 0 when left out.
+        REST is less than 100.
+    AMOUNT × 100 + REST.
 
 def AMOUNT pence
-        AMOUNT is less than 100
-    AMOUNT
+        AMOUNT is less than 100.
+    AMOUNT.
 
-say 2 pounds
-say 2 pounds 3 pence
+Say 2 pounds.
+Say 2 pounds 3 pence.
 ```
 
 It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
@@ -407,14 +400,14 @@ cannot know `x` yet: write `2 pounds (x pence)`. A limit may be said in any word
 
 ```
 def AMOUNT UNIT in meters
-        for each UNIT SIZE in [km 1000, cm 0.01]
-    AMOUNT × SIZE
+        For each UNIT SIZE in [km 1000, cm 0.01].
+    AMOUNT × SIZE.
 
-say 5 km in meters
-say 20 cm in meters
+Say 5 km in meters.
+Say 20 cm in meters.
 ```
 
 **`only in this chapter`** — a step of the chapter's other words, which no one else can say or find.
 
-The rest, mostly for words in C, are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/language/flags.def), each with a comment. For more, go on to
+The rest, mostly for words in C, are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/grammar/flags.def), each with a comment. For more, go on to
 [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md), the exact rules, or [KERNEL.md](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md), to add to the language itself.

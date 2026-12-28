@@ -24,12 +24,12 @@ css missing style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the missing part
-    part is missing view with "{style}" replaced by missing style
-    part
+    Part is missing view with "{style}" replaced by missing style.
+    Part.
 
 resources
     languages/html
     languages/css
-    lib/language
+    lib/grammar
     lib/text
     lib/forms

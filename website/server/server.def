@@ -137,8 +137,8 @@ Example: the number or text in "70"
          → 70
 ------------------------------------------------
 def the number or text in TEXT
-    number is the number TEXT holds
-    TEXT if number is nothing otherwise number
+    Number is the number TEXT holds.
+    TEXT if number is nothing otherwise number.
 
 the rest is def-phrase
 ----------------------
@@ -148,10 +148,9 @@ A visitor that asks for no address gets its answer here, and the next one is wai
 Example: the next request on port 8000
 ---------------------------------------------------------------------------------------------
 def the next request on port PORT
-    listen on port PORT
-    address is the address in what the next visitor asks
-    until it starts with "/"
-    address
+    Listen on port PORT.
+    Address is the address in what the next visitor asks. Until it starts with "/".
+    Address.
 
 The address a request ASKED asks for, like "/hello", by these rules in this order: the first that
 fits answers the visitor, who is then turned away with no address ("").
@@ -159,54 +158,51 @@ Example: the address in "GET /hello HTTP/1.1" (with its empty line)
          → "/hello"
 -------------------------------------------------------------------------------------------------
 def the address in ASKED
-    turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off.
-    hung up when ASKED never ended.
-    method is the method of ASKED
-    address is the address of ASKED
-    turned away with "405 Method Not Allowed" saying "Only GET is answered." when not (method = "GET").
-    turned away with "400 Bad Request" saying "An address starts with /." when address does not start with "/".
-    otherwise address.
+    Turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off;
+    hung up when ASKED never ended;
+    turned away with "405 Method Not Allowed" saying "Only GET is answered." when not ((the method of ASKED) = "GET");
+    turned away with "400 Bad Request" saying "An address starts with /." when (the address of ASKED) does not start with "/";
+    otherwise the address of ASKED.
 
 A request ends with an empty line.
 ----------------------------------
 def ASKED never ended
-    line is [the letter with code 13, a line break] put together
-    ASKED does not contain (line "" line)
+    Line is [the letter with code 13, a line break] put together.
+    ASKED does not contain (line "" line).
 
 What did not end in the 8 KB kept of it is too long.
 ----------------------------------------------------
 def ASKED was cut off
-    both (ASKED never ended) and ((the size of ASKED in bytes) >= 8191)
+    Both (ASKED never ended) and ((the size of ASKED in bytes) >= 8191).
 
 The first word of ASKED, a request, like "GET".
 -----------------------------------------------
 def the method of ASKED
-    asked is the words of ASKED
-    (item 1 of asked) if (the count of asked) > 0 otherwise ""
+    Asked is the words of ASKED.
+    (item 1 of asked) if (the count of asked) > 0 otherwise "".
 
 The second word of ASKED, a request: its address.
 -------------------------------------------------
 def the address of ASKED
-    asked is the words of ASKED
-    (item 2 of asked) if (the count of asked) > 1 otherwise ""
+    Asked is the words of ASKED.
+    (item 2 of asked) if (the count of asked) > 1 otherwise "".
 
 Answers the visitor with STATUS and MESSAGE as plain text, and gives no address.
 Example: turned away with "400 Bad Request" saying "no"
          → ""
 --------------------------------------------------------------------------------
 def turned away with STATUS saying MESSAGE
-    respond STATUS with MESSAGE typed "text/plain; charset=utf-8"
-    ""
+    Respond STATUS with MESSAGE typed "text/plain; charset=utf-8".
+    "".
 
 What an answer says when it has nothing else to say: what is wrong.
 -------------------------------------------------------------------
-a refusal has error
+A refusal has error.
 
 Closes the visitor with no answer, and gives no address.
 --------------------------------------------------------
 def hung up
-    close the visitor
-    ""
+    Close the visitor. "".
 
 What NAME is in the address ADDRESS: a number or a text, empty if it is not there. What
 follows the first `?` is `name=value` pairs with `&` between; the first pair for NAME counts.
@@ -214,51 +210,48 @@ Example: "weight" asked in "/api/bmi?weight=70"
          → 70
 ---------------------------------------------------------------------------------------------
 def NAME asked in ADDRESS
-    mark is the place of "?" in ADDRESS
-    query is (the part of ADDRESS from (mark + 1) to (the length of ADDRESS)) if mark > 0 otherwise ""
-    named is NAME "="
-    for each pair in query split by "&"
-        the number or text in decoded (the part of pair from ((the length of named) + 1) to (the length of pair)) when pair starts with named.
-    ""
+    Mark is the place of "?" in ADDRESS.
+    Query is (the part of ADDRESS from (mark + 1) to (the length of ADDRESS)) if mark > 0 otherwise "".
+    Named is NAME "=".
+    For each pair in query split by "&":
+        Finish with the number or text in decoded (the part of pair from ((the length of named) + 1) to (the length of pair)) when pair starts with named.
+    "".
 
 A value as an address writes it, as it is: `+` is a space and `%` with two hex digits is a byte.
 Example: decoded "J%C3%A9r%C3%B4me+B"
          → "Jérôme B"
 ------------------------------------------------------------------------------------------------
 def decoded TEXT
-    done is []
-    place is 1
-    last is the length of TEXT
-    repeat while place <= last
-        c is letter place of TEXT
-        high is (hex value of (letter (place + 1) of TEXT)) if place + 2 <= last otherwise -1
-        low is (hex value of (letter (place + 2) of TEXT)) if place + 2 <= last otherwise -1
-        escaped is both c = "%" and (both high >= 0 and low >= 0)
-        add ((the byte (high * 16 + low)) if escaped otherwise (" " if c = "+" otherwise c)) to done
-        place goes up by (3 if escaped otherwise 1)
-    done put together
+    Done is []. Place is 1. Last is the length of TEXT.
+    Repeat while place <= last:
+        c is letter place of TEXT.
+        High is (hex value of (letter (place + 1) of TEXT)) if place + 2 <= last otherwise -1.
+        Low is (hex value of (letter (place + 2) of TEXT)) if place + 2 <= last otherwise -1.
+        Escaped is both c = "%" and (both high >= 0 and low >= 0).
+        Add ((the byte (high * 16 + low)) if escaped otherwise (" " if c = "+" otherwise c)) to done.
+        Place goes up by (3 if escaped otherwise 1).
+    Done put together.
 
 The value of a hex digit, or -1 for a letter that is not one.
 Example: hex value of "b"
          → 11
 -------------------------------------------------------------
 def hex value of LETTER
-    (the place of (LETTER in lower case) in "0123456789abcdef") - 1
+    (the place of (LETTER in lower case) in "0123456789abcdef") - 1.
 
 Answers the visitor with the status STATUS and BODY, of the type TYPE, and sees them out. A 405
 says which method is answered.
 Example: respond "404 Not Found" with "<p>lost</p>" typed "text/html"
 -----------------------------------------------------------------------------------------------
 def respond STATUS with BODY typed TYPE
-    line is [the letter with code 13, a line break] put together
-    allow is ("Allow: GET" line) if STATUS starts with "405" otherwise ""
-    head is ["HTTP/1.1 " STATUS, "Content-Type: " TYPE, "Content-Length: " (the size of BODY in bytes), allow "Connection: close"]
-    write ((head joined with line) "" line "" line) to the visitor
-    write BODY to the visitor
-    close the visitor
+    Line is [the letter with code 13, a line break] put together.
+    Allow is ("Allow: GET" line) if STATUS starts with "405" otherwise "".
+    Head is ["HTTP/1.1 " STATUS, "Content-Type: " TYPE, "Content-Length: " (the size of BODY in bytes), allow "Connection: close"].
+    Write ((head joined with line) "" line "" line) to the visitor.
+    Write BODY to the visitor. Close the visitor.
 
 resources
-    lib/language
+    lib/grammar
     lib/things
     lib/forms
     lib/comparison

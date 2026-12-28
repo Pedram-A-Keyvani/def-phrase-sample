@@ -232,16 +232,16 @@ javascript web script
 The one page, with every view in a <template> of its own.
 ---------------------------------------------------------
 def the whole page
-    views is ""
-    for each part in [the home part, the hello part, the bmi part, the missing part]
-        views is views "<template>" part "</template>"
-    page is site page with "{style}" replaced by site style
-    page is page with "{nav}" replaced by the nav part
-    page is page with "{script}" replaced by web script
-    page with "{views}" replaced by views
+    Views is "".
+    For each part in [the home part, the hello part, the bmi part, the missing part]:
+        Views is views "<template>" part "</template>".
+    Page is site page with "{style}" replaced by site style.
+    Page is page with "{nav}" replaced by the nav part.
+    Page is page with "{script}" replaced by web script.
+    Page with "{views}" replaced by views.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/joined
     lib/lists

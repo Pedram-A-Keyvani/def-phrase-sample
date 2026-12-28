@@ -8,7 +8,7 @@ Example: fibonacci 10
          → 55
 --------------------------------------------------------------------------------------------------------
 def fibonacci N
-    N if N < 2 otherwise fibonacci (N - 1) + fibonacci (N - 2)
+    N if N < 2 otherwise fibonacci (N - 1) + fibonacci (N - 2).
 
 The Fibonacci number at place N by Binet's formula, which takes as long for any place. A computer
 keeps √5 to about 16 digits, so the number is exact up to place 70 and a little off from 71 on.
@@ -16,13 +16,12 @@ Example: fibonacci 10 by formula
          → 55
 -----------------------------------------------------------------------------------------------
 def fibonacci N by formula
-    φ is (1 + √5) ÷ 2
-    ψ is (1 - √5) ÷ 2
-    n is N
-    ((φⁿ - ψⁿ) ÷ √5) rounded
+    φ is (1 + √5) ÷ 2. ψ is (1 - √5) ÷ 2.
+    n is N.
+    ((φⁿ - ψⁿ) ÷ √5) rounded.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/comparison
     lib/math

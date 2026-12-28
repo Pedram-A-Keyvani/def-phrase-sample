@@ -7,15 +7,15 @@ Example: fibonacci 10
          → 55
 --------------------------------------------------------------------------------------------------------------
 def fibonacci N
-    one-before is N - 1
-    two-before is N - 2
-    N if N < 2 otherwise fibonacci one-before + fibonacci two-before
+    One-before is N - 1.
+    Two-before is N - 2.
+    N if N < 2 otherwise fibonacci one-before + fibonacci two-before.
 
-give size
-say fibonacci size
+Give size.
+Say fibonacci size.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/comparison

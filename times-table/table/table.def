@@ -6,11 +6,10 @@ Example: times table of 3
          → prints 1 × 3 = 3, 2 × 3 = 6 … 10 × 3 = 30
 ----------------------------------------------------
 def times table of N
-    for each n in numbers from 1 to 10
-        say n " × " N " = " n × N
+    For each n in numbers from 1 to 10: say n " × " N " = " n × N.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/joined

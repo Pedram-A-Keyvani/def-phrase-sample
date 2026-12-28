@@ -11,14 +11,13 @@ A website, as a program: run it with `def-phrase run website`, then open http://
   ../bmi/body-mass/   the body mass index, which the sample `bmi` works out too
 ===================================================================================
 
-site is the site of the whole page
-port is (the environment "PORT" or else "8000") as a number
-say "open http://localhost:" port " (Ctrl+C stops it)"
-repeat while true
-    answer (the next request on port port) from site
+Site is the site of the whole page. Port is (the environment "PORT" or else "8000") as a number.
+Say "open http://localhost:" port " (Ctrl+C stops it)".
+
+Repeat while true: answer (the next request on port port) from site.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/logic
     lib/console

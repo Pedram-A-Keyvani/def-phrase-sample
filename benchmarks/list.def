@@ -4,18 +4,18 @@ A list of the numbers up to the size you give, and its count, sum and largest.
 Makes a list of the numbers from 1 to LAST, and says its count, its sum and its largest.
 ----------------------------------------------------------------------------------------
 def build list to LAST
-    items is []
-    for each n in numbers from 1 to LAST
-        add n to items
-    say the count of items
-    say the sum of items
-    say the largest of items
+    Items is [].
+    For each n in numbers from 1 to LAST:
+        Add n to items.
+    Say the count of items.
+    Say the sum of items.
+    Say the largest of items.
 
-give size
-build list to size
+Give size.
+Build list to size.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/math

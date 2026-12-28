@@ -13,20 +13,20 @@ Example: the total of [10, 9]
          → 19
 -------------------------------
 def the total of HAND
-    the sum of HAND
+    The sum of HAND.
 
 "bust", "twenty-one", or the total of HAND.
 -------------------------------------------
 def what HAND is worth
-    "bust" when the total of HAND > 21.
-    "twenty-one" when the total of HAND = 21.
+    "bust" when the total of HAND > 21;
+    "twenty-one" when the total of HAND = 21;
     otherwise the total of HAND.
 
-hand is [10, 9, 5]
-say what hand is worth
+Hand is [10, 9, 5].
+Say what hand is worth.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/lists
@@ -37,12 +37,20 @@ It says `bust`.
 
 - **A comment** has `---` under it, or `===` under what the file is, and an empty line over it.
 - **Places are in CAPITALS**, names in lower case: `HAND` is what the word was given, `hand` is a name.
-- **A word gives** the value of its last line, or of the rule that ends it.
+- **A word gives** the value of its last sentence.
 - **`resources`** ends the file, and lists the chapters it uses.
 
-## Lines
+## Sentences
 
-"Under it" means the lines indented under that line.
+| Sign | Says |
+|---|---|
+| `.` | the sentence ends. The end of its line does not end it: some may share a line, and one may take two |
+| `?` or `:` | what comes after belongs to it: one sentence beside it, or those indented under it |
+| `;` | or else, between rules |
+
+A sentence may start with a capital: `Say` is `say`.
+
+## What they say
 
 | Names and values | |
 |---|---|
@@ -54,22 +62,21 @@ It says `bust`.
 
 | Choices | |
 |---|---|
-| `QUESTION?` | does what is under it when it holds |
-| `if QUESTION` ... `otherwise` | does what is under the one or the other |
+| `QUESTION?` | does what belongs to it when it holds |
+| `if QUESTION:` ... `otherwise:` | does what belongs to the one or the other |
 | `VALUE if QUESTION otherwise OTHER` | one of two values |
 
-| Rules, in a word | |
+| Rules | |
 |---|---|
-| `VALUE when QUESTION.` | when it holds, gives VALUE and ends the word |
-| `STEP when QUESTION` | no full stop: the next line is read too |
-| `otherwise VALUE.` | the last rule |
-| `finish with VALUE`, `finish` | ends the word there |
+| `VALUE when QUESTION; otherwise VALUE.` | the first that holds is what the word gives, at its end |
+| `STEP when QUESTION; otherwise STEP.` | the first that holds is done, anywhere |
+| `finish with VALUE`, `finish` | leaves the word there; `Finish with 0 when N < 1.` |
 
 | Again | |
 |---|---|
-| `for each ITEM in ITEMS` | does what is under it for each item |
-| `repeat COUNT times`, `repeat while QUESTION`, `repeat until QUESTION` | does what is under it again and again |
-| `until it QUESTION` | does the line before it again, until that is so; what is under it is done in between |
+| `for each ITEM in ITEMS:` | does what belongs to it for each item |
+| `repeat COUNT times:`, `repeat while QUESTION:`, `repeat until QUESTION:` | does what belongs to it again and again |
+| `until it QUESTION` | does the sentence before it again, until that is so; what belongs to it is done in between |
 
 | Things and lists | |
 |---|---|
@@ -81,32 +88,32 @@ It says `bust`.
 
 | Trouble | |
 |---|---|
-| `it did not work?` | does what is under it when the line before could not be done; `the reason` says why |
+| `it did not work?` | does what belongs to it when the sentence before could not be done; `the reason` says why |
 | `give up because MESSAGE` | stops, and says so |
 
 ## Needs and proofs
 
 ```
 def the share of BILL for PEOPLE
-        BILL is at least 0
-        PEOPLE is at least 1
-    BILL ÷ PEOPLE
+        BILL is at least 0.
+        PEOPLE is at least 1.
+    BILL ÷ PEOPLE.
     Proofs:
-    the result is at least 0
+    The result is at least 0.
 
-say the share of 50 for 4
+Say the share of 50 for 4.
 ```
 
 | Where | Says |
 |---|---|
-| over the body, further in than it | what the word needs: whoever uses it shows it, with a rule, a question or `until it ...` before the line |
+| over the body, further in than it | what the word needs: whoever uses it shows it, with a rule, a question or `until it ...` before |
 | under `Proofs:`, last | what always holds once the word ends; `the result` is what it gives |
 
 `def-phrase proofs FILE` says what is proven, and `def-phrase build` makes an app only when all is. [More](GUIDE.md#8-prove-a-word).
 
-## How a line is grouped
+## How a sentence is grouped
 
-Words say nothing about grouping: a line is read the one way where every word gets what it takes.
+Words say nothing about grouping: a sentence is read the one way where every word gets what it takes.
 
 | Rule | So |
 |---|---|
@@ -117,8 +124,8 @@ Words say nothing about grouping: a line is read the one way where every word ge
 | one with places at both ends reads from the left | `a minus b plus c` is `(a minus b) plus c` |
 | a comma closes all before it, as far as it can | `w / h squared, rounded to 1 place` is `(w / (h squared)), rounded to 1 place` |
 
-A line that still reads two ways is an error showing both. Parentheses group a line any other way.
-`def-phrase read FILE` shows how each line was grouped, and an error about a word given the wrong kind of value shows it too:
+A sentence that still reads two ways is an error showing both. Parentheses group it any other way.
+`def-phrase read FILE` shows how each was grouped, and an error about a word given the wrong kind of value shows it too:
 
 ```
 shop.def, line 6: `the count of ITEMS` does not take a whole number
@@ -132,9 +139,10 @@ shop.def, line 6: `the count of ITEMS` does not take a whole number
 - **Two names side by side** need text between them: `first "" second`, not `first second`.
 - **Two places in a row** are hard to read. Not `def paid AMOUNT BET` but `def paid AMOUNT on BET`.
 - **A name that is also a word of a phrase:** with a name `bust`, `hand is bust` sets `hand`. Pick another name.
-- **The full stop counts.** Without it, `"A" when n < 10` lets the next line speak too, and the last value wins.
+- **A dot inside quotes is the text's.** The sentence needs its own: `Say "Hello.".`
+- **Rules end the word only as its last sentence.** Before that, write `Finish with "A" when n < 10.`
 - **`each` may stop in two places.** Put brackets around what is said of each: `the count of (each card in HAND that is an ace)`.
 - **`is between` includes both ends.**
-- **Two files with the same phrase** stop the line: [choose one](GUIDE.md#11-when-a-line-is-not-clear).
+- **Two files with the same phrase** stop the sentence: [choose one](GUIDE.md#11-when-a-sentence-is-not-clear).
 
 [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) has the rules in full, and the compiler's README [every command](https://github.com/Pedram-A-Keyvani/def-phrase#commands).

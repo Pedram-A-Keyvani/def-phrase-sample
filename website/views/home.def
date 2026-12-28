@@ -22,28 +22,28 @@ css home style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the home part
-    part is home view with "{style}" replaced by home style
-    part
+    Part is home view with "{style}" replaced by home style.
+    Part.
 
 its data
 --------
 
-shared visits is 0
+Shared visits is 0.
 
 Counts a visit, and gives what the home view shows.
 ---------------------------------------------------
 def the visit data
-    visits is visits + 1
-    data is a new table
-    put visits in data at "visits"
-    put (the time) in data at "time"
-    put today in data at "today"
-    data
+    Visits is visits + 1.
+    Data is a new table.
+    Put visits in data at "visits".
+    Put (the time) in data at "time".
+    Put today in data at "today".
+    Data.
 
 resources
     languages/html
     languages/css
-    lib/language
+    lib/grammar
     lib/text
     lib/forms
     lib/math

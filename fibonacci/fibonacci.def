@@ -1,14 +1,14 @@
 The Fibonacci numbers, found two ways: as they are told, and by a formula.
 =========================================================================
 
-for each place in numbers from 0 to 10
-    say place ": " (fibonacci place) " as it is told, " (fibonacci place by formula) " by the formula"
+For each place in numbers from 0 to 10:
+    Say place ": " (fibonacci place) " as it is told, " (fibonacci place by formula) " by the formula".
 
-say "Place 25 as it is told: " (fibonacci 25)
-say "Place 70 by the formula: " (fibonacci 70 by formula)
+Say "Place 25 as it is told: " (fibonacci 25).
+Say "Place 70 by the formula: " (fibonacci 70 by formula).
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/joined

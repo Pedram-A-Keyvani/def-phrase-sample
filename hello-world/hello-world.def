@@ -1,8 +1,8 @@
 Says hello to the world.
 ========================
 
-say "Hello world!"
+Say "Hello world!".
 
 resources
-    lib/language
+    lib/grammar
     lib/console

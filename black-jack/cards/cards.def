@@ -6,49 +6,48 @@ Example: the count of a new deck
          → 52
 -------------------------------------------------------------------------------------
 def a new deck
-    deck is []
-    for each suit in ["♠", "♥", "♦", "♣"]
-        for each rank in ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
-            add rank "" suit to deck
-    deck
+    Deck is [].
+    For each suit in ["♠", "♥", "♦", "♣"]:
+        For each rank in ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]:
+            Add rank "" suit to deck.
+    Deck.
 
 Takes a card out of DECK at random, and gives it.
 Example: a card drawn from deck
          → a card like "7♦", and deck has one card fewer
 --------------------------------------------------------
 def a card drawn from DECK
-    place is a random number between 1 and the count of DECK
-    card is item place of DECK
-    remove item place of DECK
-    card
+    Place is a random number between 1 and the count of DECK.
+    Card is item place of DECK. Remove item place of DECK.
+    Card.
 
 Two cards drawn from DECK: a hand to start with.
 Example: the count of two cards from a new deck
          → 2
 ------------------------------------------------
 def two cards from DECK
-    [a card drawn from DECK, a card drawn from DECK]
+    [a card drawn from DECK, a card drawn from DECK].
 
 Too few cards for another round: under 15.
 ------------------------------------------
 def DECK is running low
-    the count of DECK < 15
+    The count of DECK < 15.
 
 The rank of CARD: the card without its suit.
 Example: the rank of "10♥"
          → "10"
 --------------------------------------------
 def the rank of CARD
-    the part of CARD from 1 to ((the length of CARD) - 1)
+    The part of CARD from 1 to ((the length of CARD) - 1).
 
 What CARD counts for: an ace 11, a jack, queen or king 10, any other card its number.
 Example: the value of "K♣"
          → 10
 -------------------------------------------------------------------------------------
 def the value of CARD
-    rank is the rank of CARD
-    11 when rank = "A".
-    10 when ["J", "Q", "K"] contains rank.
+    Rank is the rank of CARD.
+    11 when rank = "A";
+    10 when ["J", "Q", "K"] contains rank;
     otherwise rank as a number.
 
 What HAND counts for. An ace counts 1 instead of 11 for as long as the hand is over 21.
@@ -56,42 +55,41 @@ Example: the total of ["A♠", "9♥", "5♦"]
          → 15
 ---------------------------------------------------------------------------------------
 def the total of HAND
-    total is the sum of the value of each card in HAND
-    aces is the count of (each card in HAND that is an ace)
-    repeat while both total > 21 and aces > 0
-        total goes down by 10
-        aces go down by 1
-    total
+    Total is the sum of the value of each card in HAND.
+    Aces is the count of (each card in HAND that is an ace).
+    Repeat while both total > 21 and aces > 0:
+        Total goes down by 10. Aces go down by 1.
+    Total.
 
 An ace, of any suit.
 --------------------
 def CARD is an ace
-    (the rank of CARD) = "A"
+    (the rank of CARD) = "A".
 
 21 with the first two cards.
 ----------------------------
 def HAND is a blackjack
-    both (the count of HAND) = 2 and (the total of HAND) = 21
+    Both (the count of HAND) = 2 and (the total of HAND) = 21.
 
 Over 21.
 --------
 def HAND is bust
-    (the total of HAND) > 21
+    (the total of HAND) > 21.
 
 The cards of HAND, as they are shown: face up, and what they count for.
 Example: the cards of ["A♠", "K♥"]
          → "A♠ K♥ (21)", each card drawn as a card
 -----------------------------------------------------------------------
 def the cards of HAND
-    faces is the face of each card in HAND
-    (faces joined with " ") " (" (the total of HAND) ")"
+    Faces is the face of each card in HAND.
+    (faces joined with " ") " (" (the total of HAND) ")".
 
 What the dealer lets you see of HAND at first: one card face up, the other face down.
 Example: what ["A♠", "K♥"] lets you see
          → "A♠ ??", each card drawn as a card
 -------------------------------------------------------------------------------------
 def what HAND lets you see
-    (the face of (the first item of HAND)) " " a card face down
+    (the face of (the first item of HAND)) " " a card face down.
 
 CARD face up, as a white card: hearts and diamonds in red, spades and clubs in black. With the
 environment variable NO_COLOR set, the card as it is.
@@ -99,14 +97,14 @@ Example: the face of "Q♥"
          → " Q♥ " in red on white
 ----------------------------------------------------------------------------------------------
 def the face of CARD
-    CARD when colors are off.
-    (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦").
+    CARD when colors are off;
+    (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦");
     otherwise (" " CARD " ") in black on white.
 
 A card face down: its blue back.
 --------------------------------
 def a card face down
-    "??" when colors are off.
+    "??" when colors are off;
     otherwise " ?? " in white on blue.
 
 What the terminal calls COLOR, for text.
@@ -114,53 +112,53 @@ Example: the color code of "red"
          → "31"
 ----------------------------------------
 def the color code of COLOR
-    "30" when COLOR = "black".
-    "31" when COLOR = "red".
-    "32" when COLOR = "green".
-    "33" when COLOR = "yellow".
-    "34" when COLOR = "blue".
-    "37" when COLOR = "white".
-    give up because "no color is called " COLOR
+    "30" when COLOR = "black";
+    "31" when COLOR = "red";
+    "32" when COLOR = "green";
+    "33" when COLOR = "yellow";
+    "34" when COLOR = "blue";
+    "37" when COLOR = "white";
+    otherwise give up because "no color is called " COLOR.
 
 What the terminal calls COLOR, for what is behind the text.
 Example: the background code of "blue"
          → "44"
 -----------------------------------------------------------
 def the background code of COLOR
-    "44" when COLOR = "blue".
-    "107" when COLOR = "white".
-    give up because "nothing is drawn on " COLOR
+    "44" when COLOR = "blue";
+    "107" when COLOR = "white";
+    otherwise give up because "nothing is drawn on " COLOR.
 
 TEXT in bold in the color COLOR, one of the names above.
 Example: "You win." in green
          → "You win." in bold green
 --------------------------------------------------------
 def TEXT in COLOR
-        COLOR is taken as written
-    TEXT with the codes (the color code of COLOR)
+        COLOR is taken as written.
+    TEXT with the codes (the color code of COLOR).
 
 TEXT in bold in the color COLOR, on BACKGROUND.
 Example: " Q♥ " in red on white
          → " Q♥ " in bold red on white
 -----------------------------------------------
 def TEXT in COLOR on BACKGROUND
-        COLOR is taken as written
-        BACKGROUND is taken as written
-    TEXT with the codes ((the color code of COLOR) ";" (the background code of BACKGROUND))
+        COLOR is taken as written.
+        BACKGROUND is taken as written.
+    TEXT with the codes ((the color code of COLOR) ";" (the background code of BACKGROUND)).
 
 TEXT in bold, with the codes CODES of the terminal, like "31;107".
 ------------------------------------------------------------------
 def TEXT with the codes CODES
-    escape is the letter with code 27
-    escape "[1;" CODES "m" TEXT "" escape "[0m"
+    Escape is the letter with code 27.
+    Escape "[1;" CODES "m" TEXT "" escape "[0m".
 
 Whether colors are turned off, as the environment variable NO_COLOR asks.
 -------------------------------------------------------------------------
 def colors are off
-    (the environment "NO_COLOR") is not nothing
+    (the environment "NO_COLOR") is not nothing.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/comparison
     lib/logic

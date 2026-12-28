@@ -4,14 +4,14 @@ Replacing in a long text: give it words joined by ", ".
 Says how long TEXT is with "; " for each comma.
 -----------------------------------------------
 def churn TEXT
-    swapped is TEXT with "," replaced by "; "
-    say the length of swapped
+    Swapped is TEXT with "," replaced by "; ".
+    Say the length of swapped.
 
-give data
-churn data
+Give data.
+Churn data.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/math

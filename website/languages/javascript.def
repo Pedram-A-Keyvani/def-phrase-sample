@@ -1,11 +1,11 @@
 `javascript NAME` is written as `html NAME` is: the lines below it are the script.
 ==================================================================================
 
-kernel["languages"]["javascript"] is "html"
+Kernel["languages"]["javascript"] is "html".
 
 resources
     html
-    lib/language
+    lib/grammar
     lib/kernel
     lib/forms
     lib/tables

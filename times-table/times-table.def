@@ -1,13 +1,12 @@
 Asks for a number, and says its times table.
 ============================================
 
-give number
-times table of number
-it did not work?
-    say "There is no times table for that: " the reason
+Give number.
+
+Times table of number. It did not work? Say "There is no times table for that: " the reason.
 
 resources
-    lib/language
+    lib/grammar
     lib/console
     lib/errors
     lib/joined

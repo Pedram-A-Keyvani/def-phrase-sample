@@ -5,19 +5,19 @@ Give it a text of words, some with quotes, backslashes, tabs or letters past ASC
 Says how long the words of TEXT are as JSON, a table for each, and TEXT itself as JSON.
 ---------------------------------------------------------------------------------------
 def encode TEXT
-    rows is []
-    for each word in the words of TEXT
-        row is a new table
-        put word in row at "word"
-        add row to rows
-    say the length of (rows as json)
-    say the length of (TEXT as json)
+    Rows is [].
+    For each word in the words of TEXT:
+        Row is a new table.
+        Put word in row at "word".
+        Add row to rows.
+    Say the length of (rows as json).
+    Say the length of (TEXT as json).
 
-give data
-encode data
+Give data.
+Encode data.
 
 resources
-    lib/language
+    lib/grammar
     lib/forms
     lib/console
     lib/formats

@@ -43,8 +43,8 @@ css hello style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the hello part
-    part is hello view with "{style}" replaced by hello style
-    part with "{script}" replaced by count the characters left
+    Part is hello view with "{style}" replaced by hello style.
+    Part with "{script}" replaced by count the characters left.
 
 its data
 --------
@@ -53,19 +53,19 @@ Hello, and the name asked for, or stranger.
 Example: the greeting data for "/api/hello?name=Sam"
 ----------------------------------------------------
 def the greeting data for ADDRESS
-    name is ("name" asked in ADDRESS) as a text
-    name is "stranger" when name is empty
-    a welcome with greeting ("Hello, " name "!")
+    Name is ("name" asked in ADDRESS) as a text.
+    Name is "stranger" when name is empty.
+    A welcome with greeting ("Hello, " name "!").
 
 What the hello view is given to show.
 -------------------------------------
-a welcome has greeting
+A welcome has greeting.
 
 resources
     languages/html
     languages/css
     languages/javascript
-    lib/language
+    lib/grammar
     lib/text
     lib/forms
     lib/joined

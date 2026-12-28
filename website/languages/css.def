@@ -1,11 +1,11 @@
 `css NAME` is written as `html NAME` is: the lines below it are the style sheet.
 ================================================================================
 
-kernel["languages"]["css"] is "html"
+Kernel["languages"]["css"] is "html".
 
 resources
     html
-    lib/language
+    lib/grammar
     lib/kernel
     lib/forms
     lib/tables

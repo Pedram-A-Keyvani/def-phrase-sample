@@ -3,36 +3,37 @@ What the website answers: which addresses there are, and what each gives.
 
 What visitors are shown: its page, and its views, the addresses the page has a view for.
 ----------------------------------------------------------------------------------------
-a site has page and views
+A site has page and views.
 
 The site whose one page is PAGE.
 --------------------------------
 def the site of PAGE
-    a site with page PAGE and views (the paths of PAGE)
+    A site with page PAGE and views (the paths of PAGE).
 
 Answers one request, by the first rule that fits it: an address under /api/ gets its data, any
 other the page of SITE, which shows the view for the address.
 ----------------------------------------------------------------------------------------------
 def answer ADDRESS from SITE
-    path is the first item of (ADDRESS split by "?")
-    give data at path for ADDRESS when path starts with "/api/".
-    respond "404 Not Found" with (the page of SITE) typed "text/html; charset=utf-8" when (the views of SITE) does not contain (the view path of path).
+    Path is the first item of (ADDRESS split by "?").
+    Give data at path for ADDRESS when path starts with "/api/";
+    respond "404 Not Found" with (the page of SITE) typed "text/html; charset=utf-8" when (the views of SITE) does not contain (the view path of path);
     otherwise respond "200 OK" with (the page of SITE) typed "text/html; charset=utf-8".
 
 Answers with the data of an address PATH under /api/, as JSON.
 --------------------------------------------------------------
 def give data at PATH for ADDRESS
-    respond "404 Not Found" with (nothing at PATH) typed "application/json" when not (we have PATH).
-    data is the data at PATH for ADDRESS
-    respond "400 Bad Request" with (data as json) typed "application/json" when data has "error".
-    otherwise respond "200 OK" with (data as json) typed "application/json".
+    If we have PATH:
+        Data is the data at PATH for ADDRESS.
+        Respond "400 Bad Request" with (data as json) typed "application/json" when data has "error";
+        otherwise respond "200 OK" with (data as json) typed "application/json".
+    Otherwise: respond "404 Not Found" with (nothing at PATH) typed "application/json".
 
 What each address under /api/ gives.
 ------------------------------------
 def the data at PATH for ADDRESS
-    the visit data when PATH = "/api/visit".
-    the greeting data for ADDRESS when PATH = "/api/hello".
-    the bmi data for ADDRESS when PATH = "/api/bmi".
+    The visit data when PATH = "/api/visit";
+    the greeting data for ADDRESS when PATH = "/api/hello";
+    the bmi data for ADDRESS when PATH = "/api/bmi";
     otherwise a new table.
 
 True if there is data for PATH, an address under /api/.
@@ -40,41 +41,39 @@ Example: we have "/api/visit"
          → True
 -------------------------------------------------------
 def we have PATH
-    ["/api/visit", "/api/hello", "/api/bmi"] contains PATH
+    ["/api/visit", "/api/hello", "/api/bmi"] contains PATH.
 
 What an address under /api/ with no data says, as JSON.
 -------------------------------------------------------
 def nothing at PATH
-    refusal is a refusal with error ("There is nothing at " PATH ".")
-    refusal as json
+    Refusal is a refusal with error ("There is nothing at " PATH ".").
+    Refusal as json.
 
 The addresses the views of PAGE are for, from their `<view path="...">`, without `*`.
 Example: the paths of "<view path=\"/\"></view><view path=\"*\"></view>"
          → ["/"]
 -------------------------------------------------------------------------------------
 def the paths of PAGE
-    paths is []
-    marker is "<view path=" a quotation mark
-    pieces is PAGE split by marker
-    for each piece in pieces
-        end is the place of a quotation mark in piece
-        path is the part of piece from 1 to (end - 1)
-        both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*") ?
-            add path to paths
-    paths
+    Paths is [].
+    Marker is "<view path=" a quotation mark.
+    Pieces is PAGE split by marker.
+    For each piece in pieces:
+        End is the place of a quotation mark in piece.
+        Path is the part of piece from 1 to (end - 1).
+        Both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*")? Add path to paths.
+    Paths.
 
 The path as the page reads it: without the slashes at its end, and `/` for none.
 Example: the view path of "/hello/"
          → "/hello"
 --------------------------------------------------------------------------------
 def the view path of PATH
-    path is PATH
-    repeat while both (path ends with "/") and ((the length of path) > 1)
-        path is the part of path from 1 to ((the length of path) - 1)
-    path
+    Path is PATH.
+    Repeat while both (path ends with "/") and ((the length of path) > 1): path is the part of path from 1 to ((the length of path) - 1).
+    Path.
 
 resources
-    lib/language
+    lib/grammar
     lib/things
     lib/forms
     lib/comparison
