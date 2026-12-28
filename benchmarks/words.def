@@ -1,6 +1,8 @@
 The words of a long text, and how long they are: give it words joined by spaces.
 ================================================================================
 
+Says how many words TEXT has, and how many letters they have together.
+----------------------------------------------------------------------
 def measure TEXT
     letters is 0
     found is the words of TEXT

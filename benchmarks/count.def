@@ -1,11 +1,15 @@
 Counting words in a table: give it words joined by spaces.
 ==========================================================
 
+Counts WORD once more in COUNTS, a table of how often each word came.
+---------------------------------------------------------------------
 def seen WORD in COUNTS
     old is COUNTS at WORD
     new is old + 1 if COUNTS has WORD otherwise 1
     put new in COUNTS at WORD
 
+Says how many different words TEXT has, and how often two of them come.
+-----------------------------------------------------------------------
 def tally TEXT
     counts is a new table
     for each word in the words of TEXT

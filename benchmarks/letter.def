@@ -1,6 +1,8 @@
 Letters of many words, one by one: give it words joined by spaces.
 ==================================================================
 
+Says the codes of the second letters of the words of TEXT, added to the lengths of the words.
+---------------------------------------------------------------------------------------------
 def scan TEXT
     found is 0
     for each word in the words of TEXT

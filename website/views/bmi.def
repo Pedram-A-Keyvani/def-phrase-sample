@@ -49,6 +49,8 @@ What the BMI view is given to show.
 -----------------------------------
 an answer has bmi and verdict
 
+The part of the page that says the BMI for a weight in kg and a height in m or cm.
+----------------------------------------------------------------------------------
 def the result for WEIGHT and HEIGHT
     bmi is the bmi of WEIGHT and HEIGHT
     an answer with bmi bmi and verdict (the verdict for bmi)

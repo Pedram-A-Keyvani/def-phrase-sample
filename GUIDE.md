@@ -194,6 +194,9 @@ alone, or in another app. [PACKAGES.md](https://github.com/Pedram-A-Keyvani/def-
 
 See [black-jack.def](black-jack/black-jack.def) for a whole story.
 
+**When is it finished?** When the story has no `def`, each file and each word has a comment, and each word says what it needs and
+[what it proves](#more-words-in-c-and-flags). `def-phrase check` and `def-phrase proofs` say what is missing.
+
 ## 9. Names for the whole file
 
 A name set in a word is that word's own. Two lines make one for all the words of the file:

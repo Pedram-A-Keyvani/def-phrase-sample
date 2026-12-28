@@ -178,11 +178,14 @@ What did not end in the 8 KB kept of it is too long.
 def ASKED was cut off
     both (ASKED never ended) and ((the size of ASKED in bytes) >= 8191)
 
-The first word of a request, like "GET", and the second, its address.
----------------------------------------------------------------------
+The first word of ASKED, a request, like "GET".
+-----------------------------------------------
 def the method of ASKED
     asked is the words of ASKED
     (item 1 of asked) if (the count of asked) > 0 otherwise ""
+
+The second word of ASKED, a request: its address.
+-------------------------------------------------
 def the address of ASKED
     asked is the words of ASKED
     (item 2 of asked) if (the count of asked) > 1 otherwise ""

@@ -1,6 +1,8 @@
 A list of the numbers up to the size you give, and its count, sum and largest.
 ==============================================================================
 
+Makes a list of the numbers from 1 to LAST, and says its count, its sum and its largest.
+----------------------------------------------------------------------------------------
 def build list to LAST
     items is []
     for each n in numbers from 1 to LAST

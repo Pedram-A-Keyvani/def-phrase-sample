@@ -1,6 +1,8 @@
 A loop up to the size you give, that adds and takes away as it goes.
 ====================================================================
 
+A total that each number from 1 to LAST is taken from, or added to with 7 when it is not smaller.
+-------------------------------------------------------------------------------------------------
 def walk to LAST
     total is 0
     for each n in numbers from 1 to LAST

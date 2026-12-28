@@ -2,6 +2,8 @@ Writing JSON: a list of one-word tables, and the whole text as one JSON text.
 Give it a text of words, some with quotes, backslashes, tabs or letters past ASCII.
 ===================================================================================
 
+Says how long the words of TEXT are as JSON, a table for each, and TEXT itself as JSON.
+---------------------------------------------------------------------------------------
 def encode TEXT
     rows is []
     for each word in the words of TEXT

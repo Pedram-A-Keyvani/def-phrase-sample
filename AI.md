@@ -58,4 +58,12 @@ One line that does not read stops the whole file. `def-phrase problems FILE` say
 
 When a phrase fails, `find` the idea before you try another spelling.
 
-At the end, `def-phrase check FILE` says what could be cleaner.
+## 5. Finish
+
+A program that runs is not finished. It is when it has all of these:
+
+- [ ] **Chapters:** the story has no `def`; each word is in the folder of its subject.
+- [ ] **Comments:** one at the top of each file, and one over each `def`, with an `Example:`.
+- [ ] **Needs and `Proofs:`:** a word says what it needs, and what always holds of what it gives.
+- [ ] `def-phrase check FILE` says `0 findings`.
+- [ ] `def-phrase proofs FILE` says `all proven`.

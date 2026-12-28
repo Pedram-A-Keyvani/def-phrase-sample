@@ -26,6 +26,10 @@ def the data at PATH for ADDRESS
     the bmi data for ADDRESS when PATH = "/api/bmi".
     otherwise a new table.
 
+True if there is data for PATH, an address under /api/.
+Example: we have "/api/visit"
+         → True
+-------------------------------------------------------
 def we have PATH
     ["/api/visit", "/api/hello", "/api/bmi"] contains PATH
 

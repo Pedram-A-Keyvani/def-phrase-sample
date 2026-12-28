@@ -29,6 +29,8 @@ css site nav style
         border-bottom-color: var(--accent);
     }
 
+The part of the page with a link to each view.
+----------------------------------------------
 def the nav part
     site nav with "{style}" replaced by site nav style
 
