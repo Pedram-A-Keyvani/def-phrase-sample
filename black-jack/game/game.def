@@ -29,7 +29,10 @@ def HAND draws from DECK saying NOTE
 The player's turn with HAND: hit, stand or double, until they stand, double, or reach 21. A
 double doubles the bet BET, if the chips CHIPS allow it, and takes one card more.
 -------------------------------------------------------------------------------------------
-def[BET is changed] play HAND from DECK for BET out of CHIPS
+def play HAND from DECK for BET out of CHIPS
+    Phrase:
+    BET is changed
+    Body:
     repeat until the total of HAND >= 21
         move is the move chosen with HAND for BET out of CHIPS
         finish when move = "stand"

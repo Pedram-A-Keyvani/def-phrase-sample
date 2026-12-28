@@ -264,34 +264,48 @@ machine A exceeds B
 - `where` is the line that used the word, for `dl_error(where, ...)`.
 - The lines under `shared c` are C that words share.
 
-### Flags
+### The parts of a def
 
-A flag, in brackets after `def` or `machine`, is a short sentence about the word or one of its places. Several have commas
-between them.
+A def may say more of itself, on lines under three titles, in this order:
 
-**`[HTML is a word]`** — a word in capitals is a place, unless you say that it is a word of the phrase:
+- **`Phrase:`** how its phrase is said, a line for each flag below. `Body:` goes over its steps then.
+- **`Body:`** its steps. With nothing under `Phrase:`, they need no title.
+- **`Proofs:`** what always holds.
+
+A flag is a short sentence about the word or one of its places. A word in C has them in brackets: `machine[NAME is set] ask for NAME`.
+
+**`HTML is a word`** — a word in capitals is a place, unless you say that it is a word of the phrase:
 
 ```
-def[HTML is a word] VALUE as HTML
+def VALUE as HTML
+    Phrase:
+    HTML is a word
+    Body:
     "<p>" VALUE "</p>"
 
 say "hello" as HTML
 ```
 
-**`[NAME is set]`** — the word sets the name it is given, to what the word gives:
+**`NAME is set`** — the word sets the name it is given, to what the word gives:
 
 ```
-def[NAME is set] keep twice VALUE as NAME
+def keep twice VALUE as NAME
+    Phrase:
+    NAME is set
+    Body:
     2 × VALUE
 
 keep twice 5 as size
 say size
 ```
 
-**`[ITEM is changed]`** — the word changes a name that has a value:
+**`ITEM is changed`** — the word changes a name that has a value:
 
 ```
-def[ITEM is changed] double ITEM
+def double ITEM
+    Phrase:
+    ITEM is changed
+    Body:
     ITEM is 2 × ITEM
 
 size is 5
@@ -299,10 +313,13 @@ double size
 say size
 ```
 
-**`[ITEM is taken as written]`** — the place takes the word that is written there, as a text, and not the value of that name:
+**`ITEM is taken as written`** — the place takes the word that is written there, as a text, and not the value of that name:
 
 ```
-def[COLOR is taken as written] TEXT painted COLOR
+def TEXT painted COLOR
+    Phrase:
+    COLOR is taken as written
+    Body:
     TEXT " in " COLOR
 
 say "a door" painted green
@@ -310,16 +327,23 @@ say "a door" painted green
 
 It says `a door in green`, though no `green` was set.
 
-**`[REST is 0 when left out]`** — a line may leave the place out, and this is its value then.
+**`REST is 0 when left out`** — a line may leave the place out, and this is its value then.
 
-**`[REST is less than 100]`** — a limit, which tells the compiler how to read a line:
+**`REST is less than 100`**, under `Proofs:` — a limit, which tells the compiler how to read a line:
 
 ```
-def[REST is less than 100, REST is 0 when left out] AMOUNT pounds REST
+def AMOUNT pounds REST
+    Phrase:
+    REST is 0 when left out
+    Body:
     AMOUNT × 100 + REST
+    Proofs:
+    REST is less than 100
 
-def[AMOUNT is less than 100] AMOUNT pence
+def AMOUNT pence
     AMOUNT
+    Proofs:
+    AMOUNT is less than 100
 
 say 2 pounds
 say 2 pounds 3 pence
@@ -329,17 +353,20 @@ It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be 
 But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. A number known only when the program runs, as
 in `2 pounds x pence`, is not checked, and the compiler asks.
 
-**`[for each NAME in [...]]`** — makes one word for each:
+**`for each NAME in [...]`** — makes one word for each:
 
 ```
-def[for each UNIT SIZE in [km 1000, cm 0.01]] AMOUNT UNIT in meters
+def AMOUNT UNIT in meters
+    Phrase:
+    for each UNIT SIZE in [km 1000, cm 0.01]
+    Body:
     AMOUNT × SIZE
 
 say 5 km in meters
 say 20 cm in meters
 ```
 
-**`[only in this chapter]`** — a step of the chapter's other words, which no one else can say or find.
+**`only in this chapter`** — a step of the chapter's other words, which no one else can say or find.
 
 The rest, mostly for words in C, are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/language/flags.def), each with a comment. For more, go on to
 [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md), the exact rules, or [KERNEL.md](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md), to add to the language itself.
