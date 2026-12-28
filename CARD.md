@@ -84,6 +84,26 @@ It says `bust`.
 | `it did not work?` | does what is under it when the line before could not be done; `the reason` says why |
 | `give up because MESSAGE` | stops, and says so |
 
+## Needs and proofs
+
+```
+def the share of BILL for PEOPLE
+        BILL is at least 0
+        PEOPLE is at least 1
+    BILL ÷ PEOPLE
+    Proofs:
+    the result is at least 0
+
+say the share of 50 for 4
+```
+
+| Where | Says |
+|---|---|
+| over the body, further in than it | what the word needs: whoever uses it shows it, with a rule, a question or `until it ...` before the line |
+| under `Proofs:`, last | what always holds once the word ends; `the result` is what it gives |
+
+`def-phrase proofs FILE` says what is proven, and `def-phrase build` makes an app only when all is. [More](GUIDE.md#8-prove-a-word).
+
 ## How a line is grouped
 
 Words say nothing about grouping: a line is read the one way where every word gets what it takes.
@@ -115,6 +135,6 @@ shop.def, line 6: `the count of ITEMS` does not take a whole number
 - **The full stop counts.** Without it, `"A" when n < 10` lets the next line speak too, and the last value wins.
 - **`each` may stop in two places.** Put brackets around what is said of each: `the count of (each card in HAND that is an ace)`.
 - **`is between` includes both ends.**
-- **Two files with the same phrase** stop the line: [choose one](GUIDE.md#10-when-a-line-is-not-clear).
+- **Two files with the same phrase** stop the line: [choose one](GUIDE.md#11-when-a-line-is-not-clear).
 
 [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md) has the rules in full, and the compiler's README [every command](https://github.com/Pedram-A-Keyvani/def-phrase#commands).

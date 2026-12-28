@@ -1,6 +1,6 @@
 # The guide
 
-Learn def-phrase in ten short steps. Each example can be run. While you write, keep [the card](CARD.md) open: it has
+Learn def-phrase in eleven short steps. Each example can be run. While you write, keep [the card](CARD.md) open: it has
 everything on one page.
 
 1. [Start](#1-start)
@@ -10,9 +10,10 @@ everything on one page.
 5. [Write a word](#5-write-a-word)
 6. [Things and lists](#6-things-and-lists)
 7. [When it does not work](#7-when-it-does-not-work)
-8. [Tell a story in chapters](#8-tell-a-story-in-chapters)
-9. [Names for the whole file](#9-names-for-the-whole-file)
-10. [When a line is not clear](#10-when-a-line-is-not-clear)
+8. [Prove a word](#8-prove-a-word)
+9. [Tell a story in chapters](#9-tell-a-story-in-chapters)
+10. [Names for the whole file](#10-names-for-the-whole-file)
+11. [When a line is not clear](#11-when-a-line-is-not-clear)
 
 Then: [words in C, and flags](#more-words-in-c-and-flags).
 
@@ -174,7 +175,65 @@ it did not work?
 - **`give up because MESSAGE`** is how a word says that it cannot go on.
 - With no question, the program stops there and says why. What was done before stays done.
 
-## 8. Tell a story in chapters
+## 8. Prove a word
+
+An example shows that a word is right once. A proof shows it for every value, before the program runs:
+
+```
+What each of PEOPLE pays of BILL.
+Example: the share of 50 for 4
+         → 12.5
+---------------------------------
+def the share of BILL for PEOPLE
+        BILL is at least 0
+        PEOPLE is at least 1
+    BILL ÷ PEOPLE
+    Proofs:
+    the result is at least 0
+
+ask for people
+until it is at least 1
+    say "Somebody has to pay."
+say the share of 50 for people
+```
+
+- **A need** goes over the body, further in than it: `PEOPLE is at least 1`. Whoever uses the word shows it first, here with
+  `until it is at least 1`. A rule or a question before the line shows one too.
+- **`Proofs:`** goes last: what always holds once the word ends, a question a line. `the result` is what the word gives.
+- **`def-phrase proofs FILE`** says `is proven` at each line, or why not. Without the `until` lines above, it says:
+
+```text
+the program's lines
+    line 13: `the share of 50 for people` needs `people is at least 1`, and nothing before it shows that
+```
+
+Proofs make a chain: a word rests on what the words in it prove. The tip here rests on `the share`:
+
+```
+def the share of BILL for PEOPLE
+        BILL is at least 0
+        PEOPLE is at least 1
+    BILL ÷ PEOPLE
+    Proofs:
+    the result is at least 0
+
+def the tip of each of PEOPLE on BILL
+        BILL is at least 0
+    0 when PEOPLE < 1.
+    the share of (BILL ÷ 10) for PEOPLE
+    Proofs:
+    the result is at least 0
+
+say the tip of each of 4 on 80
+```
+
+- **Any phrase** may stand under `Proofs:`, once it has proven something of itself.
+- **`def-phrase run`** runs a program that is not all proven. It says how many lines are left, and asks each need as it goes: one that
+  does not hold is an error, which `it did not work?` can tell.
+- **`def-phrase build`** makes an app only when all is proven.
+- That a loop ends is not proven.
+
+## 9. Tell a story in chapters
 
 Keep the file a program starts in free of `def`: only what happens, in order. Its words go in chapters, a folder for each subject.
 Someone who has never seen the language can then read the program, and opens a chapter only to learn how something is done.
@@ -195,9 +254,9 @@ alone, or in another app. [PACKAGES.md](https://github.com/Pedram-A-Keyvani/def-
 See [black-jack.def](black-jack/black-jack.def) for a whole story.
 
 **When is it finished?** When the story has no `def`, each file and each word has a comment, and each word says what it needs and
-[what it proves](#more-words-in-c-and-flags). `def-phrase check` and `def-phrase proofs` say what is missing.
+[what it proves](#8-prove-a-word). `def-phrase check` and `def-phrase proofs` say what is missing.
 
-## 9. Names for the whole file
+## 10. Names for the whole file
 
 A name set in a word is that word's own. Two lines make one for all the words of the file:
 
@@ -218,7 +277,7 @@ say total
 
 Another file takes such a name under its `resources`, with `total from counter`, or `total as visits from counter` to call it `visits`.
 
-## 10. When a line is not clear
+## 11. When a line is not clear
 
 The compiler never guesses. A line that can be read two ways is an error that shows both. Say which one you mean:
 
@@ -271,9 +330,9 @@ machine A exceeds B
 
 Under its line, a def has:
 
-1. what is said of it, further in than the body, if anything: a **flag**, or a **need**, which whoever uses the def shows first
+1. what is said of it, further in than the body, if anything: a **flag**, or a [**need**](#8-prove-a-word), which whoever uses the def shows first
 2. its steps
-3. `Proofs:` and what always holds once it ends, if anything
+3. [`Proofs:`](#8-prove-a-word) and what always holds once it ends, if anything
 
 A flag is a short sentence about the def or one of its places. These are the ones you use most. A word in C has them the same way.
 
@@ -343,50 +402,6 @@ say 2 pounds 3 pence
 It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
 But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. The compiler still asks about `2 pounds x pence`, as it
 cannot know `x` yet: write `2 pounds (x pence)`. A limit may be said in any words, `REST is at most 99` too.
-
-**Needs and `Proofs:`** make a chain. A def says what it needs and what it proves, and the def that uses it builds on that:
-
-```
-def share AMOUNT among PEOPLE
-        PEOPLE is more than 0
-    AMOUNT / PEOPLE
-    Proofs:
-    the result is at least 0 when AMOUNT is at least 0
-
-def the tip for each of PEOPLE on BILL
-    0 when PEOPLE is at most 0.
-    share BILL / 10 among PEOPLE
-    Proofs:
-    the result is at least 0 when BILL is at least 0
-
-say the tip for each of 4 on 80
-```
-
-It says `2`. `def-phrase proofs FILE` shows each line, and the phrases that prove it:
-
-- `share` divides, and `A / B` needs a B that is not 0. `PEOPLE is more than 0` shows that.
-- `the tip` uses `share`, which needs more than 0 people. The rule above that line shows it: with 0 or less, the def has ended.
-- `the result` is what a def gives. `share` proves its own, so `the tip` can rest on it.
-
-A question asked until its answer fits shows a need too. After these lines, `people` is at least 1:
-
-```
-ask for people
-until it is at least 1
-    say "Somebody has to pay."
-```
-
-Any phrase may stand in these lines. The compiler knows it by what it proves of itself, so a phrase that proves nothing helps
-nothing. Without the rule in `the tip`, the compiler says so:
-
-```text
-line 8: the tip for each of PEOPLE on BILL
-    line 9: `share (BILL / 10) among PEOPLE` needs `PEOPLE is more than 0`, and nothing before it shows that
-```
-
-`def-phrase run` still runs such a program: it says how many lines are not proven, and asks what is needed as it goes. A need that
-does not hold stops the program there, or is caught by `it did not work?`. `def-phrase build` makes an app only when all is proven.
-Proofs are of a def that ends: that a loop does end is not proven.
 
 **`for each NAME in [...]`** — makes one word for each:
 
