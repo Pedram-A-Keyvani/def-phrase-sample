@@ -1,13 +1,13 @@
 start primes.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    language    v0.2.0
-    comparison  v0.2.0
+    language    v0.3.0
+    comparison  v0.3.0
     console     v0.2.0
     formulas    v0.2.0
-    forms       v0.2.0
+    forms       v0.3.0
     joined      v0.1.0
-    kinds       v0.1.0
+    kinds       v0.2.0
     lists       v0.2.0
     logic       v0.2.0
     math        v0.2.0
