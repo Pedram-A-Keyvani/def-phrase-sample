@@ -270,7 +270,7 @@ A def may say more of itself, on lines under three titles, in this order:
 
 - **`Phrase:`** how its phrase is said, a line for each flag below. `Body:` goes over its steps then.
 - **`Body:`** its steps. With nothing under `Phrase:`, they need no title.
-- **`Proofs:`** what always holds, a question of its places on each line.
+- **`Proofs:`** what always holds, a question on each line: of its places, or of what it gives.
 
 A flag is a short sentence about the word or one of its places. A word in C has them in brackets: `machine[NAME is set] ask for NAME`.
 
@@ -378,6 +378,27 @@ the program stops there, and the error shows the line that used the def.
 The compiler proves what it can and leaves that check out: a number in the line, the numbers a loop goes through, a remainder,
 what a question or a rule above the line said (`guests < 100?`), and what the def around the line promises itself.
 A line it cannot prove is asked as the program runs, one question at each use.
+
+**`the result`**, under `Proofs:`, is what the def gives:
+
+```
+def the discount on PRICE
+    Body:
+    0 when PRICE is less than 100.
+    PRICE - 90
+    Proofs:
+    PRICE is at least 0
+    the result is at least 0
+
+say the discount on 120
+```
+
+It says `30`. Such a line is about the def itself, so it is asked once, as the def ends, and an error shows that line of the def with the
+values it was given. Here the compiler proves it: `0` is at least 0, and below the first line PRICE is 100 or more. A line that uses
+the def relies on it, so more is proved there.
+
+`def-phrase proofs FILE` lists each line under `Proofs:`, and whether it is *proved* or *checked while running*. The editor shows
+the same at the end of the line.
 
 **`for each NAME in [...]`** — makes one word for each:
 
