@@ -270,7 +270,7 @@ A def may say more of itself, on lines under three titles, in this order:
 
 - **`Phrase:`** how its phrase is said, a line for each flag below. `Body:` goes over its steps then.
 - **`Body:`** its steps. With nothing under `Phrase:`, they need no title.
-- **`Proofs:`** what always holds.
+- **`Proofs:`** what always holds, a question of its places on each line.
 
 A flag is a short sentence about the word or one of its places. A word in C has them in brackets: `machine[NAME is set] ask for NAME`.
 
@@ -350,8 +350,34 @@ say 2 pounds 3 pence
 ```
 
 It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
-But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. A number known only when the program runs, as
-in `2 pounds x pence`, is not checked, and the compiler asks.
+But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. The compiler still asks about `2 pounds x pence`, as it
+cannot know `x` yet: write `2 pounds (x pence)`.
+
+**Any question of the places** may stand under `Proofs:`. Each line holds at every use of the def:
+
+```
+def share AMOUNT among PEOPLE
+    Body:
+    AMOUNT / PEOPLE
+    Proofs:
+    PEOPLE is at least 1
+    PEOPLE is at most AMOUNT
+
+for each people in numbers from 1 to 3
+    say share 12 among people
+
+guests is the length of ""
+say share 12 among guests
+it did not work?
+    say the reason
+```
+
+It says `12`, `6`, `4`, then ``PEOPLE of `share AMOUNT among PEOPLE` is at least 1, and here it is 0``. Without `it did not work?`,
+the program stops there, and the error shows the line that used the def.
+
+The compiler proves what it can and leaves that check out: a number in the line, the numbers a loop goes through, a remainder,
+what a question or a rule above the line said (`guests < 100?`), and what the def around the line promises itself.
+A line it cannot prove is asked as the program runs, one question at each use.
 
 **`for each NAME in [...]`** — makes one word for each:
 
