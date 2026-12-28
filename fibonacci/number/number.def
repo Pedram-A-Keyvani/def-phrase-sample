@@ -1,6 +1,6 @@
 The Fibonacci numbers, 0 1 1 2 3 5 8 13 ...: each is the two before it added together. Here are two ways
 to find one: as they are told, and by a formula.
-=======================================================================================================
+========================================================================================================
 
 The Fibonacci number at place N, as it is told: the two before it, added together. Each of them asks for
 the two before it in turn, so every place more takes about 1.6 times as long.
@@ -14,7 +14,7 @@ The Fibonacci number at place N by Binet's formula, which takes as long for any 
 keeps √5 to about 16 digits, so the number is exact up to place 70 and a little off from 71 on.
 Example: fibonacci 10 by formula
          → 55
------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
 def fibonacci N by formula
     φ is (1 + √5) ÷ 2. ψ is (1 - √5) ÷ 2.
     n is N.

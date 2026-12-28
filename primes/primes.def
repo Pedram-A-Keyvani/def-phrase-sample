@@ -5,7 +5,8 @@ and finds the first limit with more than 10000 primes up to it.
 Limits is [20000, 40000, 60000, 80000, 100000, 120000, 140000, 160000].
 
 Counts is limits. For each count in counts in parallel: count is primes up to count.
-For each n in numbers from 1 to the count of limits: say (item n of limits) ": " (item n of counts) " primes".
+For each n in numbers from 1 to the count of limits:
+    Say (item n of limits) ": " (item n of counts) " primes".
 
 Find limit in limits in parallel where (primes up to limit) > 10000.
 Say "The first limit with more than 10000 primes up to it is " limit ".".

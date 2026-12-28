@@ -22,11 +22,13 @@ Bet is a bet out of chips. Until it equals 0:
     Say "". Say "Dealer: " what dealer lets you see.
     Say "You: " the cards of (the hand of player).
 
-    If either (player has a blackjack) or (dealer is a blackjack): say "Dealer: " the cards of dealer.
+    If either (player has a blackjack) or (dealer is a blackjack):
+        Say "Dealer: " the cards of dealer.
     Otherwise:
         Play player from deck. Player is still in the game?
             Say "Dealer: " the cards of dealer.
-            Repeat until the total of dealer >= dealer-limit: dealer draws from deck saying "Dealer draws".
+            Repeat until the total of dealer >= dealer-limit:
+                Dealer draws from deck saying "Dealer draws".
 
     Result is the result of player against dealer. Announce result.
     Chips go up by (the bet of player * the odds of result, rounded).

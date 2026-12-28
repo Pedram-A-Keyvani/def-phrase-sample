@@ -16,7 +16,8 @@ other the page of SITE, which shows the view for the address.
 def answer ADDRESS from SITE
     Path is the first item of (ADDRESS split by "?").
     Give data at path for ADDRESS when path starts with "/api/";
-    respond "404 Not Found" with (the page of SITE) typed "text/html; charset=utf-8" when (the views of SITE) does not contain (the view path of path);
+    respond "404 Not Found" with (the page of SITE) typed "text/html; charset=utf-8"
+    when (the views of SITE) does not contain (the view path of path);
     otherwise respond "200 OK" with (the page of SITE) typed "text/html; charset=utf-8".
 
 Answers with the data of an address PATH under /api/, as JSON.
@@ -24,7 +25,8 @@ Answers with the data of an address PATH under /api/, as JSON.
 def give data at PATH for ADDRESS
     If we have PATH:
         Data is the data at PATH for ADDRESS.
-        Respond "400 Bad Request" with (data as json) typed "application/json" when data has "error";
+        Respond "400 Bad Request" with (data as json) typed "application/json"
+        when data has "error";
         otherwise respond "200 OK" with (data as json) typed "application/json".
     Otherwise: respond "404 Not Found" with (nothing at PATH) typed "application/json".
 
@@ -60,7 +62,8 @@ def the paths of PAGE
     For each piece in pieces:
         End is the place of a quotation mark in piece.
         Path is the part of piece from 1 to (end - 1).
-        Both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*")? Add path to paths.
+        Both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*")?
+            Add path to paths.
     Paths.
 
 The path as the page reads it: without the slashes at its end, and `/` for none.
@@ -69,7 +72,8 @@ Example: the view path of "/hello/"
 --------------------------------------------------------------------------------
 def the view path of PATH
     Path is PATH.
-    Repeat while both (path ends with "/") and ((the length of path) > 1): path is the part of path from 1 to ((the length of path) - 1).
+    Repeat while both (path ends with "/") and ((the length of path) > 1):
+        Path is the part of path from 1 to ((the length of path) - 1).
     Path.
 
 resources

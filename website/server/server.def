@@ -158,10 +158,13 @@ Example: the address in "GET /hello HTTP/1.1" (with its empty line)
          → "/hello"
 -------------------------------------------------------------------------------------------------
 def the address in ASKED
-    Turned away with "431 Request Header Fields Too Large" saying "The request is too long." when ASKED was cut off;
+    Turned away with "431 Request Header Fields Too Large" saying "The request is too long."
+    when ASKED was cut off;
     hung up when ASKED never ended;
-    turned away with "405 Method Not Allowed" saying "Only GET is answered." when not ((the method of ASKED) = "GET");
-    turned away with "400 Bad Request" saying "An address starts with /." when (the address of ASKED) does not start with "/";
+    turned away with "405 Method Not Allowed" saying "Only GET is answered."
+    when not ((the method of ASKED) = "GET");
+    turned away with "400 Bad Request" saying "An address starts with /."
+    when (the address of ASKED) does not start with "/";
     otherwise the address of ASKED.
 
 A request ends with an empty line.
@@ -211,10 +214,13 @@ Example: "weight" asked in "/api/bmi?weight=70"
 ---------------------------------------------------------------------------------------------
 def NAME asked in ADDRESS
     Mark is the place of "?" in ADDRESS.
-    Query is (the part of ADDRESS from (mark + 1) to (the length of ADDRESS)) if mark > 0 otherwise "".
+    Query is (the part of ADDRESS from (mark + 1) to (the length of ADDRESS)) if mark > 0
+    otherwise "".
     Named is NAME "=".
     For each pair in query split by "&":
-        Finish with the number or text in decoded (the part of pair from ((the length of named) + 1) to (the length of pair)) when pair starts with named.
+        Finish with the number or text in
+        decoded (the part of pair from ((the length of named) + 1) to (the length of pair))
+        when pair starts with named.
     "".
 
 A value as an address writes it, as it is: `+` is a space and `%` with two hex digits is a byte.
@@ -228,7 +234,8 @@ def decoded TEXT
         High is (hex value of (letter (place + 1) of TEXT)) if place + 2 <= last otherwise -1.
         Low is (hex value of (letter (place + 2) of TEXT)) if place + 2 <= last otherwise -1.
         Escaped is both c = "%" and (both high >= 0 and low >= 0).
-        Add ((the byte (high * 16 + low)) if escaped otherwise (" " if c = "+" otherwise c)) to done.
+        Add ((the byte (high * 16 + low)) if escaped otherwise (" " if c = "+" otherwise c))
+        to done.
         Place goes up by (3 if escaped otherwise 1).
     Done put together.
 
@@ -246,7 +253,8 @@ Example: respond "404 Not Found" with "<p>lost</p>" typed "text/html"
 def respond STATUS with BODY typed TYPE
     Line is [the letter with code 13, a line break] put together.
     Allow is ("Allow: GET" line) if STATUS starts with "405" otherwise "".
-    Head is ["HTTP/1.1 " STATUS, "Content-Type: " TYPE, "Content-Length: " (the size of BODY in bytes), allow "Connection: close"].
+    Head is ["HTTP/1.1 " STATUS, "Content-Type: " TYPE,
+    "Content-Length: " (the size of BODY in bytes), allow "Connection: close"].
     Write ((head joined with line) "" line "" line) to the visitor.
     Write BODY to the visitor. Close the visitor.
 

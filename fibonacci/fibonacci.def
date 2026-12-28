@@ -1,8 +1,9 @@
 The Fibonacci numbers, found two ways: as they are told, and by a formula.
-=========================================================================
+==========================================================================
 
 For each place in numbers from 0 to 10:
-    Say place ": " (fibonacci place) " as it is told, " (fibonacci place by formula) " by the formula".
+    Say place ": " (fibonacci place) " as it is told, " (fibonacci place by formula)
+    " by the formula".
 
 Say "Place 25 as it is told: " (fibonacci 25).
 Say "Place 70 by the formula: " (fibonacci 70 by formula).
