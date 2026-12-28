@@ -266,22 +266,19 @@ machine A exceeds B
 
 ### The parts of a def
 
-A def may say more of itself, on lines under four titles, in this order:
+Under its line, a def has:
 
-- **`Phrase:`** how its phrase is said, a line for each flag below. `Body:` goes over its steps then.
-- **`Body:`** its steps. With nothing under `Phrase:`, they need no title.
-- **`Needs:`** what whoever uses it shows first, a question on each line.
-- **`Proofs:`** what always holds once it ends, a question on each line.
+1. what is said of it, further in than the body, if anything: a **flag**, or a **need**, which whoever uses the def shows first
+2. its steps
+3. `Proofs:` and what always holds once it ends, if anything
 
-A flag is a short sentence about the word or one of its places. A word in C has them in brackets: `machine[NAME is set] ask for NAME`.
+A flag is a short sentence about the def or one of its places. These are the ones you use most. A word in C has them the same way.
 
 **`HTML is a word`** — a word in capitals is a place, unless you say that it is a word of the phrase:
 
 ```
 def VALUE as HTML
-    Phrase:
-    HTML is a word
-    Body:
+        HTML is a word
     "<p>" VALUE "</p>"
 
 say "hello" as HTML
@@ -291,9 +288,7 @@ say "hello" as HTML
 
 ```
 def keep twice VALUE as NAME
-    Phrase:
-    NAME is set
-    Body:
+        NAME is set
     2 × VALUE
 
 keep twice 5 as size
@@ -304,9 +299,7 @@ say size
 
 ```
 def double ITEM
-    Phrase:
-    ITEM is changed
-    Body:
+        ITEM is changed
     ITEM is 2 × ITEM
 
 size is 5
@@ -318,9 +311,7 @@ say size
 
 ```
 def TEXT painted COLOR
-    Phrase:
-    COLOR is taken as written
-    Body:
+        COLOR is taken as written
     TEXT " in " COLOR
 
 say "a door" painted green
@@ -330,21 +321,17 @@ It says `a door in green`, though no `green` was set.
 
 **`REST is 0 when left out`** — a line may leave the place out, and this is its value then.
 
-**`REST is less than 100`**, under `Needs:` — a limit, which tells the compiler how to read a line:
+**`REST is less than 100`** — a need. For a number it is a limit too, which tells the compiler how to read a line:
 
 ```
 def AMOUNT pounds REST
-    Phrase:
-    REST is 0 when left out
-    Body:
+        REST is 0 when left out
+        REST is less than 100
     AMOUNT × 100 + REST
-    Needs:
-    REST is less than 100
 
 def AMOUNT pence
+        AMOUNT is less than 100
     AMOUNT
-    Needs:
-    AMOUNT is less than 100
 
 say 2 pounds
 say 2 pounds 3 pence
@@ -354,13 +341,12 @@ It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be 
 But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. The compiler still asks about `2 pounds x pence`, as it
 cannot know `x` yet: write `2 pounds (x pence)`. A limit may be said in any words, `REST is at most 99` too.
 
-**`Needs:` and `Proofs:`** make a chain. A def says what it needs and what it proves, and the def that uses it builds on that:
+**Needs and `Proofs:`** make a chain. A def says what it needs and what it proves, and the def that uses it builds on that:
 
 ```
 def share AMOUNT among PEOPLE
+        PEOPLE is more than 0
     AMOUNT / PEOPLE
-    Needs:
-    PEOPLE is more than 0
     Proofs:
     the result is at least 0 when AMOUNT is at least 0
 
@@ -395,9 +381,7 @@ Proofs are of a def that ends: that a loop does end is not proven.
 
 ```
 def AMOUNT UNIT in meters
-    Phrase:
-    for each UNIT SIZE in [km 1000, cm 0.01]
-    Body:
+        for each UNIT SIZE in [km 1000, cm 0.01]
     AMOUNT × SIZE
 
 say 5 km in meters

@@ -6,9 +6,8 @@ Example: 3 divides 12
          → True
 ----------------------------------------------------
 def DIVISOR divides N
+        DIVISOR > 0
     (N ÷ DIVISOR) is a whole number
-    Needs:
-    DIVISOR > 0
 
 True if N is a prime number: a whole number above 1 that only 1 and itself divide.
 Example: 13 is prime
