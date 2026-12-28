@@ -19,27 +19,27 @@ say "Blackjack. You have " chips " chips."
 bet is a bet out of chips
 until it equals 0
     deck is a new deck when deck is running low
-    hand is two cards from deck
+    player is a player with hand (two cards from deck) and bet bet and chips chips
     dealer is two cards from deck
     say ""
     say "Dealer: " what dealer lets you see
-    say "You: " the cards of hand
+    say "You: " the cards of (the hand of player)
 
-    if either (hand is a blackjack) or (dealer is a blackjack)
+    if either (player has a blackjack) or (dealer is a blackjack)
         say "Dealer: " the cards of dealer
     otherwise
-        play hand from deck for bet out of chips
-        hand is still in the game?
+        play player from deck
+        player is still in the game?
             say "Dealer: " the cards of dealer
             repeat until the total of dealer >= dealer-limit
                 dealer draws from deck saying "Dealer draws"
 
-    result is the result of hand against dealer
+    result is the result of player against dealer
     announce result
-    chips go up by (bet * the odds of result, rounded)
+    chips go up by (the bet of player * the odds of result, rounded)
     say "You have " chips " chips."
 
-say goodbye with chips after coming with buy-in
+leave with chips after buy-in
 
 resources
     lib/language

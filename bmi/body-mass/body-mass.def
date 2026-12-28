@@ -28,7 +28,7 @@ def the verdict for BMI
 
 Says the BMI for a weight and a height, and its verdict.
 --------------------------------------------------------
-def tell the bmi of WEIGHT and HEIGHT
+def tell bmi of WEIGHT and HEIGHT
     bmi is the bmi of WEIGHT and HEIGHT
     say "Your BMI is " bmi
     say "That is " the verdict for bmi

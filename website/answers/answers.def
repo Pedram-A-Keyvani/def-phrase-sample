@@ -1,18 +1,27 @@
 What the website answers: which addresses there are, and what each gives.
 =========================================================================
 
+What visitors are shown: its page, and its views, the addresses the page has a view for.
+----------------------------------------------------------------------------------------
+a site has page and views
+
+The site whose one page is PAGE.
+--------------------------------
+def the site of PAGE
+    a site with page PAGE and views (the paths of PAGE)
+
 Answers one request, by the first rule that fits it: an address under /api/ gets its data, any
-other the page, which shows the view for the address. PATHS are the addresses of its views.
+other the page of SITE, which shows the view for the address.
 ----------------------------------------------------------------------------------------------
-def answer ADDRESS with PAGE of PATHS
+def answer ADDRESS from SITE
     path is the first item of (ADDRESS split by "?")
-    give the data at path for ADDRESS when path starts with "/api/".
-    respond "404 Not Found" with PAGE typed "text/html; charset=utf-8" when PATHS does not contain (the view path of path).
-    otherwise respond "200 OK" with PAGE typed "text/html; charset=utf-8".
+    give data at path for ADDRESS when path starts with "/api/".
+    respond "404 Not Found" with (the page of SITE) typed "text/html; charset=utf-8" when (the views of SITE) does not contain (the view path of path).
+    otherwise respond "200 OK" with (the page of SITE) typed "text/html; charset=utf-8".
 
 Answers with the data of an address PATH under /api/, as JSON.
 --------------------------------------------------------------
-def give the data at PATH for ADDRESS
+def give data at PATH for ADDRESS
     respond "404 Not Found" with (nothing at PATH) typed "application/json" when not (we have PATH).
     data is the data at PATH for ADDRESS
     respond "400 Bad Request" with (data as json) typed "application/json" when data has "error".
@@ -66,6 +75,7 @@ def the view path of PATH
 
 resources
     lib/language
+    lib/things
     lib/forms
     lib/comparison
     lib/logic

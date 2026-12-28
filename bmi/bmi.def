@@ -4,7 +4,7 @@ Asks for a weight and a height, and says the body mass index and what it says.
 say "Your weight in kg and your height in m or cm:"
 give weight
 give height
-tell the bmi of weight and height
+tell bmi of weight and height
 it did not work?
     say "I cannot tell your BMI: " the reason
 
