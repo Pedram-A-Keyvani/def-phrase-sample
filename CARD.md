@@ -38,6 +38,7 @@ It says `bust`.
 - **A comment** has `---` under it, or `===` under what the file is, and an empty line over it.
 - **Places are in CAPITALS**, names in lower case: `HAND` is what the word was given, `hand` is a name.
 - **A word gives** the value of its last sentence.
+- **A word may be inside another**, indented: a `def`, a `template`. Only that one says it, and it has its places.
 - **`resources`** ends the file, and lists the chapters it uses.
 
 ## Sentences
