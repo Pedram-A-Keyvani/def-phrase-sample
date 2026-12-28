@@ -351,7 +351,7 @@ say 2 pounds 3 pence
 
 It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
 But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. The compiler still asks about `2 pounds x pence`, as it
-cannot know `x` yet: write `2 pounds (x pence)`.
+cannot know `x` yet: write `2 pounds (x pence)`. A limit may be said in any words, `REST is at most 99` too.
 
 **Any question of the places** may stand under `Proofs:`. Each line holds at every use of the def:
 
