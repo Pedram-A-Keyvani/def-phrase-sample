@@ -6,7 +6,11 @@ Example: 175 as meters
          → 1.75
 -------------------------------------------------------------------------------------
 def HEIGHT as meters
-    HEIGHT ÷ 100 if HEIGHT > 3 otherwise HEIGHT.
+    HEIGHT ÷ 100 when HEIGHT > 3;
+    otherwise HEIGHT.
+    Proofs:
+    The result is at least 0 when HEIGHT is at least 0.
+    The result is at most 3 when HEIGHT is at most 3.
 
 The BMI for a weight in kg and a height in m or cm, to one decimal.
 Example: the bmi of 70 and 175

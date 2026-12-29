@@ -22,6 +22,7 @@ def N is prime
     True.
     Proofs:
     Divisor > 0.
+    Not (N is prime) when N < 2.
 
 How many prime numbers there are from 2 up to LIMIT.
 Example: primes up to 10
@@ -29,6 +30,8 @@ Example: primes up to 10
 ----------------------------------------------------
 def primes up to LIMIT
     The count of (each n in numbers from 2 to LIMIT that is prime).
+    Proofs:
+    The result is at least 0.
 
 resources
     lib/grammar

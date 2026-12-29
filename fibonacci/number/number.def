@@ -8,7 +8,11 @@ Example: fibonacci 10
          → 55
 --------------------------------------------------------------------------------------------------------
 def fibonacci N
-    N if N < 2 otherwise fibonacci (N - 1) + fibonacci (N - 2).
+        N is at least 0.
+    N when N < 2;
+    otherwise fibonacci (N - 1) + fibonacci (N - 2).
+    Proofs:
+    The result is at least 0.
 
 The Fibonacci number at place N by Binet's formula, which takes as long for any place. A computer
 keeps √5 to about 16 digits, so the number is exact up to place 70 and a little off from 71 on.

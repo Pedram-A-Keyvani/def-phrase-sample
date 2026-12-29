@@ -32,6 +32,8 @@ Too few cards for another round: under 15.
 ------------------------------------------
 def DECK is running low
     The count of DECK < 15.
+    Proofs:
+    (the count of DECK) is at least 15 when not (DECK is running low).
 
 The rank of CARD: the card without its suit.
 Example: the rank of "10♥"

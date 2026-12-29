@@ -8,6 +8,9 @@ def a bet out of CHIPS
     Say "Your bet, 1 to " CHIPS " (0 ends the game):". Give bet.
     Until it fits CHIPS: say "A bet is a whole number from 0 to " CHIPS ".".
     Bet.
+    Proofs:
+    The result is at least 0.
+    The result is at most CHIPS when CHIPS is at least 0.
 
 Whether BET can be paid out of CHIPS: a whole number from 0 to CHIPS.
 Example: 20 fits 100
@@ -16,6 +19,9 @@ Example: 20 fits 100
 def BET fits CHIPS
     False when BET is not a whole number;
     otherwise BET is between 0 and CHIPS.
+    Proofs:
+    BET is at least 0 when the result.
+    BET is at most CHIPS when the result.
 
 Draws a card from DECK into HAND, and says so after NOTE: "You draw 7♦: 7♦ 9♠ (16)".
 ------------------------------------------------------------------------------------
@@ -55,6 +61,8 @@ Example: (a player with hand ["5♠", "6♥"] and bet 10 and chips 100) can doub
 def PLAYER can double
     Both (the count of (the hand of PLAYER)) = 2 and ((the bet of PLAYER) * 2)
     <= (the chips of PLAYER).
+    Proofs:
+    ((the bet of PLAYER) * 2) is at most (the chips of PLAYER) when PLAYER can double.
 
 Asks QUESTION, and gives what is typed for it in small letters: an "H" is an "h".
 ---------------------------------------------------------------------------------

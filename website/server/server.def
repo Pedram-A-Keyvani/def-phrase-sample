@@ -238,6 +238,8 @@ def decoded TEXT
         to done.
         Place goes up by (3 if escaped otherwise 1).
     Done put together.
+    Proofs:
+    Place > 0.
 
 The value of a hex digit, or -1 for a letter that is not one.
 Example: hex value of "b"
