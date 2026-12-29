@@ -14,7 +14,7 @@ A website, as a program: run it with `def-phrase run website`, then open http://
 Site is the site of the whole page. Port is (the environment "PORT" or else "8000") as a number.
 Say "open http://localhost:" port " (Ctrl+C stops it)".
 
-Repeat while true: answer (the next request on port port) from site.
+Repeat while true: answer (the next request on port) from site.
 
 resources
     lib/grammar

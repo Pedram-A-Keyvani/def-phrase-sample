@@ -16,7 +16,7 @@ Say "Blackjack. You have " chips " chips.".
 
 Bet is a bet out of chips. Until it equals 0:
     Deck is a new deck when deck is running low.
-    Player is a player with hand (two cards from deck) and bet bet and chips chips.
+    Player is a player with hand (two cards from deck) and bet and chips.
     Dealer is two cards from deck.
 
     Say "". Say "Dealer: " what dealer lets you see.

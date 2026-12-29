@@ -141,6 +141,9 @@ The odds of bo go up by 1.
 Say the name of bo " pays " the odds of bo.
 ```
 
+A value with the name of its part is said once. When `odds` is a name you set, write `a horse with name "Bo" and odds`, not `odds odds`.
+It is so in every phrase where a place has the name of the word before it.
+
 `each` says one thing of many:
 
 ```

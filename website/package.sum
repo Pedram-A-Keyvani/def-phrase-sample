@@ -4,7 +4,7 @@ github.com/Pedram-A-Keyvani/def-phrase-lib errors/v0.3.0 df8e9921354454ec1468267
 github.com/Pedram-A-Keyvani/def-phrase-lib formats/v0.3.0 bf5c4c5a6096d23825fac4cb5ca53bbc449e72cf
 github.com/Pedram-A-Keyvani/def-phrase-lib forms/v0.4.0 ba10b24c54c191a189c6a4c1884b4bec6d83698c
 github.com/Pedram-A-Keyvani/def-phrase-lib formulas/v0.3.0 3341b11b75a18ecf5c9eb8f8e4fdc3ed3d9e7624
-github.com/Pedram-A-Keyvani/def-phrase-lib grammar/v0.1.0 9e42a8e835b6161c78fe8f91b1a7e004eb3c59ae
+github.com/Pedram-A-Keyvani/def-phrase-lib grammar/v0.2.0 f7a6c9651bf441667b6eb052603abb35e6befc16
 github.com/Pedram-A-Keyvani/def-phrase-lib joined/v0.2.0 0aa47d6c15100f565e6b4b5ab6f1b932856ea97e
 github.com/Pedram-A-Keyvani/def-phrase-lib kernel/v0.3.0 0ff1ff95e9068b6640049a2eb25ce43412a570da
 github.com/Pedram-A-Keyvani/def-phrase-lib kinds/v0.3.0 1f53c33a8caa34964b9049c53f1cc5e4de3ebd5e
@@ -14,5 +14,5 @@ github.com/Pedram-A-Keyvani/def-phrase-lib math/v0.3.0 b66d5a4e583d276d2835d0cd1
 github.com/Pedram-A-Keyvani/def-phrase-lib numbers/v0.3.0 5422cfa173b1f435e9ca4487984e68fdf5bc3743
 github.com/Pedram-A-Keyvani/def-phrase-lib tables/v0.3.0 fff2bf35885507266d7df5a49b64fa2efdf61932
 github.com/Pedram-A-Keyvani/def-phrase-lib text/v0.3.0 14550f9ef493505ca195d91807f8b6b38fd1785d
-github.com/Pedram-A-Keyvani/def-phrase-lib things/v0.4.0 a39b84ad136fb52794a5c10fc240c37c60a3cdc0
+github.com/Pedram-A-Keyvani/def-phrase-lib things/v0.5.0 36a7bf34f59c457db716e6703e2b600b52d699ad
 github.com/Pedram-A-Keyvani/def-phrase-lib time/v0.3.0 24a1afc711fb86cbc34d5e747d25e67069c0c754

@@ -83,6 +83,7 @@ A sentence may start with a capital: `Say` is `say`.
 |---|---|
 | `a size has width and height` | a thing and its parts (`lib/things`) |
 | `a size with width 3 and height 2` | makes one |
+| `a size with width and height 2` | the same, where `width` is a name you set: a value with the name of the word before it is said once |
 | `the width of SIZE` | a part of it, to read or to set |
 | `the width of each size in sizes` | a list: what is said of each |
 | `each size in sizes that is large` | those it is true of |

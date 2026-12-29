@@ -1,5 +1,5 @@
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    grammar     v0.1.0
+    grammar     v0.2.0
     comparison  v0.4.0
     console     v0.3.0
     formats     v0.3.0
