@@ -2,6 +2,13 @@
 
 **Code like a story**: programs told in [def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase), from the smallest up.
 
+**[See them all in color](https://github.com/Pedram-A-Keyvani/def-phrase-sample/tree/colors)**, as the editor shows them. This is the story of black-jack:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pedram-A-Keyvani/def-phrase-sample/colors/black-jack/black-jack.def.dark.svg">
+  <img alt="The code of black-jack.def" src="https://raw.githubusercontent.com/Pedram-A-Keyvani/def-phrase-sample/colors/black-jack/black-jack.def.light.svg">
+</picture>
+
 | Sample | Shows |
 |---|---|
 | [hello-world](hello-world/hello-world.def) | the smallest program |
