@@ -32,7 +32,7 @@ def-phrase run hello-world
 |---|---|
 | [GUIDE.md](GUIDE.md) | to learn the language, step by step |
 | [CARD.md](CARD.md) | while you write: the language on one page |
-| [AI.md](AI.md) | if you are an AI |
+| [AGENTS.md](AGENTS.md) | if you are an AI agent |
 
 An AI agent working in this folder finds three skills, in `.claude/skills` and `.github/skills`. The editor's
 **def-phrase: Add the skills to this folder** puts them in any other.

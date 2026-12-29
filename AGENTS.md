@@ -1,4 +1,7 @@
-# Writing def-phrase as an AI
+# Writing def-phrase, for AI agents
+
+This page is for writing programs. To add to the language itself, see
+[def-phrase-lib](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/AGENTS.md).
 
 def-phrase is not in your training data, and a phrase that sounds right is often not a word. **Look the words up, and let the
 compiler tell you what is wrong.**
