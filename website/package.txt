@@ -2,21 +2,21 @@ start website.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     grammar     v0.1.0
-    comparison  v0.3.0
-    console     v0.2.0
-    formats     v0.2.0
-    formulas    v0.2.0
-    forms       v0.3.0
-    joined      v0.1.0
-    kernel      v0.2.0
-    kinds       v0.2.0
-    lists       v0.2.0
-    logic       v0.2.0
-    math        v0.2.0
-    numbers     v0.2.0
-    tables      v0.2.0
-    text        v0.2.0
-    things      v0.3.0
-    time        v0.2.0
+    comparison  v0.4.0
+    console     v0.3.0
+    formats     v0.3.0
+    formulas    v0.3.0
+    forms       v0.4.0
+    joined      v0.2.0
+    kernel      v0.3.0
+    kinds       v0.3.0
+    lists       v0.3.0
+    logic       v0.3.0
+    math        v0.3.0
+    numbers     v0.3.0
+    tables      v0.3.0
+    text        v0.3.0
+    things      v0.4.0
+    time        v0.3.0
 
 bmi from ../bmi
