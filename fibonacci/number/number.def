@@ -23,6 +23,8 @@ def fibonacci N by formula
     φ is (1 + √5) ÷ 2. ψ is (1 - √5) ÷ 2.
     n is N.
     ((φⁿ - ψⁿ) ÷ √5) rounded.
+    Proofs:
+    The result is a number.
 
 resources
     lib/grammar
@@ -30,3 +32,4 @@ resources
     lib/comparison
     lib/math
     lib/formulas
+    lib/kinds

@@ -29,6 +29,8 @@ def HAND draws from DECK saying NOTE
     Card is a card drawn from DECK.
     Add card to HAND.
     Say NOTE " " (the face of card) ": " (the cards of HAND).
+    Proofs:
+    The count of HAND > 0 when it ends.
 
 Who plays against the dealer: the hand they hold, the bet on it, and the chips they came to the round with.
 -----------------------------------------------------------------------------------------------------------
@@ -63,12 +65,15 @@ def PLAYER can double
     <= (the chips of PLAYER).
     Proofs:
     ((the bet of PLAYER) * 2) is at most (the chips of PLAYER) when PLAYER can double.
+    (the count of (the hand of PLAYER)) = 2 when PLAYER can double.
 
 Asks QUESTION, and gives what is typed for it in small letters: an "H" is an "h".
 ---------------------------------------------------------------------------------
 def the letter typed for QUESTION
     Say QUESTION. Give move.
     (move as a text) in lower case.
+    Proofs:
+    The result is a text.
 
 MESSAGE in the color of what it brings, AMOUNT: green for a win, red for a loss, yellow when the
 bet comes back. With NO_COLOR set, as it is.

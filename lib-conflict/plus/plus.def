@@ -7,7 +7,10 @@ Example: 1 + 2
 ---------------------------
 def LEFT + RIGHT
     LEFT "" RIGHT.
+    Proofs:
+    The result is a text.
 
 resources
     lib/grammar
     lib/joined
+    lib/kinds

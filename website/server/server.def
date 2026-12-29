@@ -240,6 +240,7 @@ def decoded TEXT
     Done put together.
     Proofs:
     Place > 0.
+    The result is a text.
 
 The value of a hex digit, or -1 for a letter that is not one.
 Example: hex value of "b"

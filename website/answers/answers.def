@@ -50,6 +50,8 @@ What an address under /api/ with no data says, as JSON.
 def nothing at PATH
     Refusal is a refusal with error ("There is nothing at " PATH ".").
     Refusal as json.
+    Proofs:
+    The result is a text.
 
 The addresses the views of PAGE are for, from their `<view path="...">`, without `*`.
 Example: the paths of "<view path=\"/\"></view><view path=\"*\"></view>"
@@ -88,6 +90,7 @@ resources
     lib/tables
     lib/formats
     lib/math
+    lib/kinds
     server
     views/home
     views/hello

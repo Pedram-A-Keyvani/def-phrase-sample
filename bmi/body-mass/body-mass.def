@@ -20,6 +20,8 @@ def the bmi of WEIGHT and HEIGHT
     Area is (HEIGHT as meters)².
     Give up because "a height is more than 0" when area = 0.
     WEIGHT ÷ area, rounded to 1 place.
+    Proofs:
+    The result is at least 0 when WEIGHT is at least 0.
 
 "underweight", "healthy" or "overweight" for a BMI.
 Example: the verdict for 22.9
@@ -29,6 +31,8 @@ def the verdict for BMI
     "underweight" when BMI < 18.5;
     "overweight" when BMI ≥ 25;
     otherwise "healthy".
+    Proofs:
+    The result is a text.
 
 Says the BMI for a weight and a height, and its verdict.
 --------------------------------------------------------
@@ -45,3 +49,4 @@ resources
     lib/comparison
     lib/math
     lib/formulas
+    lib/kinds

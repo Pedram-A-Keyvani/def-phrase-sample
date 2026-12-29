@@ -11,6 +11,8 @@ def a new deck
         For each rank in ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]:
             Add rank "" suit to deck.
     Deck.
+    Proofs:
+    The result is a list.
 
 Takes a card out of DECK at random, and gives it.
 Example: a card drawn from deck
@@ -27,6 +29,8 @@ Example: the count of two cards from a new deck
 ------------------------------------------------
 def two cards from DECK
     [a card drawn from DECK, a card drawn from DECK].
+    Proofs:
+    The result is a list.
 
 Too few cards for another round: under 15.
 ------------------------------------------
@@ -41,6 +45,8 @@ Example: the rank of "10♥"
 --------------------------------------------
 def the rank of CARD
     The part of CARD from 1 to ((the length of CARD) - 1).
+    Proofs:
+    The result is a text.
 
 What CARD counts for: an ace 11, a jack, queen or king 10, any other card its number.
 Example: the value of "K♣"
@@ -51,6 +57,8 @@ def the value of CARD
     11 when rank = "A";
     10 when ["J", "Q", "K"] contains rank;
     otherwise rank as a number.
+    Proofs:
+    The result is a number.
 
 What HAND counts for. An ace counts 1 instead of 11 for as long as the hand is over 21.
 Example: the total of ["A♠", "9♥", "5♦"]
@@ -62,6 +70,8 @@ def the total of HAND
     Repeat while both total > 21 and aces > 0:
         Total goes down by 10. Aces go down by 1.
     Total.
+    Proofs:
+    The result is a number.
 
 An ace, of any suit.
 --------------------
@@ -72,6 +82,8 @@ def CARD is an ace
 ----------------------------
 def HAND is a blackjack
     Both (the count of HAND) = 2 and (the total of HAND) = 21.
+    Proofs:
+    (the count of HAND) = 2 when the result.
 
 Over 21.
 --------
@@ -85,6 +97,8 @@ Example: the cards of ["A♠", "K♥"]
 def the cards of HAND
     Faces is the face of each card in HAND.
     (faces joined with " ") " (" (the total of HAND) ")".
+    Proofs:
+    The result is a text.
 
 What the dealer lets you see of HAND at first: one card face up, the other face down.
 Example: what ["A♠", "K♥"] lets you see
@@ -121,6 +135,8 @@ def the color code of COLOR
     "34" when COLOR = "blue";
     "37" when COLOR = "white";
     otherwise give up because "no color is called " COLOR.
+    Proofs:
+    The result is a text.
 
 What the terminal calls COLOR, for what is behind the text.
 Example: the background code of "blue"
@@ -130,6 +146,8 @@ def the background code of COLOR
     "44" when COLOR = "blue";
     "107" when COLOR = "white";
     otherwise give up because "nothing is drawn on " COLOR.
+    Proofs:
+    The result is a text.
 
 TEXT in bold in the color COLOR, one of the names above.
 Example: "You win." in green
@@ -153,6 +171,8 @@ TEXT in bold, with the codes CODES of the terminal, like "31;107".
 def TEXT with the codes CODES
     Escape is the letter with code 27.
     Escape "[1;" CODES "m" TEXT "" escape "[0m".
+    Proofs:
+    The result is a text.
 
 Whether colors are turned off, as the environment variable NO_COLOR asks.
 -------------------------------------------------------------------------
