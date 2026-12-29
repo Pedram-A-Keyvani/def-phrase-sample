@@ -4,10 +4,10 @@ two cards, pays 3 to 2 (half a chip is rounded). The dealer draws until 17. A be
 Cards are drawn in color: set NO_COLOR (`NO_COLOR=1 def-phrase run black-jack`) for plain text.
 =====================================================================================================
 
-  black-jack.def      the game, from the first bet to the last
-  game.def            the words it is told in: a bet, a turn, a result
-  cards.def           the deck, the hands, and how they look
-======================================================================
+  black-jack.def     the game, from the first bet to the last
+  game/game.def      the words it is told in: a bet, a turn, a result
+  cards/cards.def    the deck, the hands, and how they look
+=====================================================================
 
 Buy-in is always 100. Dealer-limit is always 17.
 

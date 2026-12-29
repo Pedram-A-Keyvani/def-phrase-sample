@@ -1,5 +1,5 @@
-The words a game of blackjack is told in: a bet, the player's turn, and how a round ends.
-=========================================================================================
+The words blackjack is told in: a bet, the player's turn, and how a round ends.
+===============================================================================
 
 Asks for a bet until it is a whole number from 0 to CHIPS. With no chips left the bet is 0.
 -------------------------------------------------------------------------------------------
