@@ -142,6 +142,8 @@ shop.def, line 6: `the count of ITEMS` does not take a whole number
 - **A name that is also a word of a phrase:** with a name `bust`, `hand is bust` sets `hand`. Pick another name.
 - **A dot inside quotes is the text's.** The sentence needs its own: `Say "Hello.".`
 - **Rules end the word only as its last sentence.** Before that, write `Finish with "A" when n < 10.`
+- **What is under `if`, `for each` or `repeat` is done, and gives nothing.** A word that chooses its value says rules, or
+  `5 if n > 1 otherwise 6.`
 - **`each` may stop in two places.** Put brackets around what is said of each: `the count of (each card in HAND that is an ace)`.
 - **`is between` includes both ends.**
 - **Two files with the same phrase** stop the sentence: [choose one](GUIDE.md#11-when-a-sentence-is-not-clear).
