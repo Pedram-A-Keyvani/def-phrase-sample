@@ -33,6 +33,13 @@ def primes up to LIMIT
     Proofs:
     The result is at least 0.
 
+True if there are more than COUNT prime numbers from 2 up to LIMIT.
+Example: 10 has more than 3 primes
+         → True
+-------------------------------------------------------------------
+def LIMIT has more than COUNT primes
+    (primes up to LIMIT) > COUNT.
+
 resources
     lib/grammar
     lib/forms

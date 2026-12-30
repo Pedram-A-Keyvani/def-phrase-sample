@@ -8,7 +8,7 @@ Counts is limits. For each count in counts in parallel: count is primes up to co
 For each n in numbers from 1 to the count of limits:
     Say (item n of limits) ": " (item n of counts) " primes".
 
-Find limit in limits in parallel where (primes up to limit) > 10000.
+Find limit in limits in parallel that has more than 10000 primes.
 Say "The first limit with more than 10000 primes up to it is " limit ".".
 
 resources
