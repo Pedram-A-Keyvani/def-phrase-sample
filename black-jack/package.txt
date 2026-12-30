@@ -1,7 +1,7 @@
 start black-jack.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    grammar     v0.6.0
+    grammar     v0.7.0
     comparison  v0.7.1
     console     v0.4.1
     errors      v0.4.1
@@ -12,7 +12,7 @@ lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     logic       v0.5.1
     math        v0.6.1
     numbers     v0.5.1
-    random      v0.5.1
+    random      v0.6.0
     tables      v0.5.1
-    text        v0.5.1
+    text        v0.6.0
     things      v0.6.1

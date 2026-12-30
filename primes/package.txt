@@ -1,7 +1,7 @@
 start primes.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    grammar     v0.6.0
+    grammar     v0.7.0
     comparison  v0.7.1
     console     v0.4.1
     formulas    v0.5.1
@@ -11,4 +11,4 @@ lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     lists       v0.6.0
     logic       v0.5.1
     math        v0.6.1
-    parallel    v0.4.1
+    parallel    v0.5.0
