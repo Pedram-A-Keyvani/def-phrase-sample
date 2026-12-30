@@ -10,7 +10,7 @@ lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     joined      v0.3.1
     kernel      v0.4.1
     kinds       v0.6.1
-    lists       v0.5.1
+    lists       v0.6.0
     logic       v0.5.1
     math        v0.6.1
     numbers     v0.5.1
@@ -18,5 +18,6 @@ lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     text        v0.5.1
     things      v0.6.1
     time        v0.5.1
+    web         v0.1.0
 
 bmi from ../bmi

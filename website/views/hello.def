@@ -69,4 +69,4 @@ resources
     lib/lists
     lib/things
     lib/comparison
-    server
+    lib/web

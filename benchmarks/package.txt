@@ -4,7 +4,7 @@ lib from github.com/Pedram-A-Keyvani/def-phrase-lib
     console     v0.4.1
     formats     v0.5.1
     forms       v0.5.1
-    lists       v0.5.1
+    lists       v0.6.0
     math        v0.6.1
     tables      v0.5.1
     text        v0.5.1

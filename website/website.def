@@ -6,7 +6,6 @@ A website, as a program: run it with `def-phrase run website`, then open http://
   answers/            the addresses it answers, and what each gives
   page/               the one page: its HTML, style and script, and the views in it
   views/              one file per view: its HTML, style, script and data
-  server/             the web server words
   ../bmi/body-mass/   the body mass index, which the sample `bmi` works out too
 ===================================================================================
 
@@ -23,6 +22,6 @@ resources
     lib/joined
     lib/math
     lib/numbers
-    server
+    lib/web
     page
     answers

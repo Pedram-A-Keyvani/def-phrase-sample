@@ -10,7 +10,7 @@
 | [fibonacci](fibonacci/fibonacci.def) | one number found two ways: by a word that calls itself, and by a formula |
 | [black-jack](black-jack/black-jack.def) | a whole game, told in the words of its chapters |
 | [primes](primes/primes.def) | work in parallel |
-| [website](website/README.md) | a web server and a page, with languages of its own |
+| [website](website/README.md) | a web server and a page, with its HTML, CSS and script |
 | [benchmarks](benchmarks/README.md) | how fast it is, against C, Rust, Go, JavaScript and Python |
 
 ## Run one

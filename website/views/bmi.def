@@ -64,5 +64,5 @@ resources
     lib/math
     lib/kinds
     lib/things
-    server
+    lib/web
     bmi/body-mass

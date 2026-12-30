@@ -91,7 +91,7 @@ resources
     lib/formats
     lib/math
     lib/kinds
-    server
+    lib/web
     views/home
     views/hello
     views/bmi
