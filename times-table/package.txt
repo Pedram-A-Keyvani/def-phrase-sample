@@ -1,10 +1,10 @@
 start times-table.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    grammar   v0.8.0
-    console   v0.4.1
-    errors    v0.4.1
-    formulas  v0.5.1
-    forms     v0.5.1
-    joined    v0.3.1
-    math      v0.7.0
+    grammar   v0.9.0
+    console   v0.5.0
+    errors    v0.5.0
+    formulas  v0.6.0
+    forms     v0.6.0
+    joined    v0.4.0
+    math      v0.8.0
