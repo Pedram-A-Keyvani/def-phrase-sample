@@ -26,6 +26,16 @@ def-phrase run hello-world
 
 `install` downloads the words a sample uses, once for each sample. `def-phrase build hello-world hello` makes it an app, `./hello`.
 
+## Test them
+
+```console
+python3 tests/samples.py
+```
+
+Each sample is checked, proven, built and run, on Linux, Windows and Mac at every push. A new sample goes in `RUNS` of
+[tests/samples.py](tests/samples.py), with what it should say. The workflow **Samples**, under Actions, also tries a branch of the
+compiler or of the library.
+
 ## Write your own
 
 | Page | Read it |

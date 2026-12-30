@@ -1,0 +1,84 @@
+# Every sample, run on Linux, Windows and Mac with the released def-phrase: on each push, or Actions > Samples > Run workflow.
+# By hand it can also take a branch of the compiler or of the library: whether the samples still work, before that is released.
+name: Samples
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      compiler:
+        description: A branch of def-phrase to build; empty is the released one
+        default: ''
+      library:
+        description: A branch of def-phrase-lib to use; empty is the versions the samples list
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, windows-latest, macos-15-intel]
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Files as they are, with no line end changed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v5
+        with:
+          path: samples
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        if: ${{ inputs.library }}
+        with:
+          repository: ${{ github.repository_owner }}/def-phrase-lib
+          ref: ${{ inputs.library }}
+          path: library
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        if: ${{ inputs.compiler }}
+        with:
+          repository: ${{ github.repository_owner }}/def-phrase
+          ref: ${{ inputs.compiler }}
+          path: def-phrase
+          persist-credentials: false
+
+      - name: Install def-phrase
+        if: ${{ !inputs.compiler && runner.os != 'Windows' }}
+        run: |
+          curl -fsSL "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/def-phrase/releases/latest/download/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install def-phrase on Windows
+        if: ${{ !inputs.compiler && runner.os == 'Windows' }}
+        shell: powershell
+        run: |
+          irm "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY_OWNER/def-phrase/releases/latest/download/install.ps1" | iex
+          "$env:LOCALAPPDATA\Programs\def-phrase" | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Build def-phrase
+        if: ${{ inputs.compiler && runner.os != 'Windows' }}
+        run: make -C def-phrase && echo "$PWD/def-phrase" >> "$GITHUB_PATH"
+      - name: Build def-phrase on Windows
+        if: ${{ inputs.compiler && runner.os == 'Windows' }}
+        shell: C:\msys64\usr\bin\bash.exe -leo pipefail {0}
+        env:
+          MSYSTEM: UCRT64
+          CHERE_INVOKING: 1
+          MSYS2_PATH_TYPE: inherit
+        run: |
+          pacman -Sy --noconfirm --needed make mingw-w64-ucrt-x86_64-gcc
+          make -C def-phrase
+          cygpath -w /ucrt64/bin "$PWD/def-phrase" >> "$GITHUB_PATH"
+
+      # a checkout writes files in any order, and an index older than a .def file is refused
+      - if: ${{ inputs.library }}
+        run: touch library/*/find.index && echo "LIBRARY=$PWD/library" >> "$GITHUB_ENV"
+      - name: The samples
+        run: def-phrase --version && python3 samples/tests/samples.py
