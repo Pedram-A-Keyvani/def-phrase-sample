@@ -412,5 +412,5 @@ Say 20 cm in meters.
 
 **`only in this chapter`** — a step of the chapter's other words, which no one else can say or find.
 
-The rest, mostly for words in C, are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/grammar/flags.def), each with a comment. For more, go on to
+The rest, mostly for words in C, are in [flags.def](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/grammar/flags/flags.def), each with a comment. For more, go on to
 [READING.md](https://github.com/Pedram-A-Keyvani/def-phrase-lib/blob/main/READING.md), the exact rules, or [KERNEL.md](https://github.com/Pedram-A-Keyvani/def-phrase/blob/main/KERNEL.md), to add to the language itself.
