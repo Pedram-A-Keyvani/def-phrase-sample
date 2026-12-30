@@ -62,9 +62,6 @@ What the hello view is given to show.
 A welcome has greeting.
 
 resources
-    languages/html
-    languages/css
-    languages/javascript
     lib/grammar
     lib/text
     lib/forms

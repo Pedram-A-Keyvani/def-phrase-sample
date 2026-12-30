@@ -246,9 +246,6 @@ resources
     lib/joined
     lib/lists
     lib/text
-    languages/html
-    languages/css
-    languages/javascript
     views/nav
     views/home
     views/hello

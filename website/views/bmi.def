@@ -56,8 +56,6 @@ def the result for WEIGHT and HEIGHT
     An answer with bmi and verdict (the verdict for bmi).
 
 resources
-    languages/html
-    languages/css
     lib/grammar
     lib/text
     lib/forms

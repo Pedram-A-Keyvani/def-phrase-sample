@@ -41,8 +41,6 @@ def the visit data
     Data.
 
 resources
-    languages/html
-    languages/css
     lib/grammar
     lib/text
     lib/forms

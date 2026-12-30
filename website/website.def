@@ -7,7 +7,6 @@ A website, as a program: run it with `def-phrase run website`, then open http://
   page/               the one page: its HTML, style and script, and the views in it
   views/              one file per view: its HTML, style, script and data
   server/             the web server words
-  languages/          `html`, `css` and `javascript` blocks
   ../bmi/body-mass/   the body mass index, which the sample `bmi` works out too
 ===================================================================================
 

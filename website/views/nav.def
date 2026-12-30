@@ -35,8 +35,6 @@ def the nav part
     Site nav with "{style}" replaced by site nav style.
 
 resources
-    languages/html
-    languages/css
     lib/grammar
     lib/text
     lib/forms

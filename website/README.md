@@ -11,7 +11,6 @@ Then open http://localhost:8000; Ctrl+C stops it. It listens only to your own co
 
 | Chapter | Is |
 |---|---|
-| `languages/` | `html`, `css` and `javascript`: each makes a word of the text indented under it |
 | `server/` | waits for a request, reads it and answers it; only the network is C |
 | `answers/` | which request gets which page or data |
 | `views/` | a file for each view, with its HTML, style, script and data |
