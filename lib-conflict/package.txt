@@ -1,9 +1,9 @@
 start lib-conflict.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    grammar  v0.5.1
-    console  v0.4.0
-    forms    v0.5.0
-    joined   v0.3.0
-    kinds    v0.6.0
-    math     v0.6.0
+    grammar  v0.5.2
+    console  v0.4.1
+    forms    v0.5.1
+    joined   v0.3.1
+    kinds    v0.6.1
+    math     v0.6.1
