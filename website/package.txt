@@ -1,21 +1,21 @@
 start website.def
 
 lib from github.com/Pedram-A-Keyvani/def-phrase-lib
-    grammar     v0.7.0
-    comparison  v0.7.1
+    grammar     v0.8.0
+    comparison  v0.8.0
     console     v0.4.1
     formats     v0.5.1
     formulas    v0.5.1
     forms       v0.5.1
     joined      v0.3.1
     kernel      v0.4.1
-    kinds       v0.6.1
-    lists       v0.6.0
+    kinds       v0.7.0
+    lists       v0.7.0
     logic       v0.5.1
-    math        v0.6.1
-    numbers     v0.5.1
+    math        v0.7.0
+    numbers     v0.6.0
     tables      v0.5.1
-    text        v0.6.0
+    text        v0.7.0
     things      v0.6.1
     time        v0.6.0
     web         v0.2.0
