@@ -17,7 +17,7 @@ Example: the bmi of 70 and 175
          → 22.9
 -------------------------------------------------------------------
 def the bmi of WEIGHT and HEIGHT
-    Area is (HEIGHT as meters)².
+    Area is HEIGHT as meters².
     Give up because "a height is more than 0" when area = 0.
     WEIGHT ÷ area, rounded to 1 place.
     Proofs:

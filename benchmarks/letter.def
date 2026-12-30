@@ -6,8 +6,8 @@ Says the codes of the second letters of the words of TEXT, added to the lengths 
 def scan TEXT
     Found is 0.
     For each word in the words of TEXT:
-        Found is found + the code of (letter 2 of word).
-        Found is found + the length of (word trimmed).
+        Found is found + the code of letter 2 of word.
+        Found is found + the length of word trimmed.
     Say found.
 
 Give data.

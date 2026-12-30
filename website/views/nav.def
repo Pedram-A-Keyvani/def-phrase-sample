@@ -32,7 +32,7 @@ css site nav style
 The part of the page with a link to each view.
 ----------------------------------------------
 def the nav part
-    Site nav with "{style}" replaced by site nav style.
+    Site nav with "{{style}}" replaced by site nav style.
 
 resources
     lib/grammar

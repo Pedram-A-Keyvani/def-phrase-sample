@@ -5,8 +5,8 @@ Asks for a bet until it is a whole number from 0 to CHIPS. With no chips left th
 -------------------------------------------------------------------------------------------
 def a bet out of CHIPS
     Finish with 0 when CHIPS <= 0.
-    Say "Your bet, 1 to " CHIPS " (0 ends the game):". Give bet.
-    Until it fits CHIPS: say "A bet is a whole number from 0 to " CHIPS ".".
+    Say "Your bet, 1 to {CHIPS} (0 ends the game):". Give bet.
+    Until it fits CHIPS: say "A bet is a whole number from 0 to {CHIPS}.".
     Bet.
     Proofs:
     The result is at least 0.
@@ -28,7 +28,7 @@ Draws a card from DECK into HAND, and says so after NOTE: "You draw 7♦: 7♦ 9
 def HAND draws from DECK saying NOTE
     Card is a card drawn from DECK.
     Add card to HAND.
-    Say NOTE " " (the face of card) ": " (the cards of HAND).
+    Say "{NOTE} {the face of card}: {the cards of HAND}".
     Proofs:
     The count of HAND > 0 when it ends.
 
@@ -40,11 +40,11 @@ PLAYER's turn, with cards from DECK: hit, stand or double, until they stand, dou
 A double doubles the bet and takes one card more.
 -------------------------------------------------------------------------------------------------
 def play PLAYER from DECK
-    Repeat until the total of (the hand of PLAYER) >= 21:
+    Repeat until the total of the hand of PLAYER >= 21:
         Move is the move PLAYER chooses.
         Finish when move = "stand".
-        The bet of PLAYER is (the bet of PLAYER) * 2 when move = "double".
-        (the hand of PLAYER) draws from DECK saying "You draw".
+        The bet of PLAYER is the bet of PLAYER * 2 when move = "double".
+        The hand of PLAYER draws from DECK saying "You draw".
         Finish when move = "double".
 
 Asks for a move until it is one PLAYER may make: "hit", "stand" or "double".
@@ -52,7 +52,8 @@ Asks for a move until it is one PLAYER may make: "hit", "stand" or "double".
 def the move PLAYER chooses
     Moves is a new table. Put "hit" in moves at "h". Put "stand" in moves at "s".
     PLAYER can double? Put "double" in moves at "d".
-    Letter is the letter typed for "h: hit, s: stand" (", d: double" if moves has "d" otherwise "").
+    Letter is the letter typed for "h: hit, s: stand{more}", where more is ", d: double"
+    if moves has "d" otherwise "".
     Until moves has it.
     Moves at letter.
 
@@ -61,17 +62,17 @@ Example: (a player with hand ["5♠", "6♥"] and bet 10 and chips 100) can doub
          → True
 -------------------------------------------------------------------------------------
 def PLAYER can double
-    Both (the count of (the hand of PLAYER)) = 2 and ((the bet of PLAYER) * 2)
-    <= (the chips of PLAYER).
+    Both the count of the hand of PLAYER = 2 and the bet of PLAYER * 2
+    <= the chips of PLAYER.
     Proofs:
-    ((the bet of PLAYER) * 2) is at most (the chips of PLAYER) when PLAYER can double.
-    (the count of (the hand of PLAYER)) = 2 when PLAYER can double.
+    The bet of PLAYER * 2 is at most the chips of PLAYER when PLAYER can double.
+    The count of the hand of PLAYER = 2 when PLAYER can double.
 
 Asks QUESTION, and gives what is typed for it in small letters: an "H" is an "h".
 ---------------------------------------------------------------------------------
 def the letter typed for QUESTION
     Say QUESTION. Give move.
-    (move as a text) in lower case.
+    Move as a text in lower case.
     Proofs:
     The result is a text.
 
@@ -91,14 +92,14 @@ Example: (a player with hand ["A♠", "K♥"] and bet 10 and chips 100) has a bl
          → True
 -----------------------------------------------------------------------------------
 def PLAYER has a blackjack
-    (the hand of PLAYER) is a blackjack.
+    The hand of PLAYER is a blackjack.
 
 True if PLAYER did not go over 21, so the dealer has to play too.
 Example: (a player with hand ["9♠", "K♥"] and bet 10 and chips 100) is still in the game
          → True
 ----------------------------------------------------------------------------------------
 def PLAYER is still in the game
-    Not ((the hand of PLAYER) is bust).
+    Not the hand of PLAYER is bust.
 
 How a round ended: its news, and its odds, what it pays for each chip of the bet.
 ---------------------------------------------------------------------------------
@@ -107,20 +108,20 @@ A result has news and odds.
 Says the news of RESULT, in the color of what it pays.
 ------------------------------------------------------
 def announce RESULT
-    Say (the news of RESULT) colored by (the odds of RESULT).
+    Say the news of RESULT, colored by the odds of RESULT.
 
 How a round ended for PLAYER against the hand DEALER, by the first rule that fits. Blackjack pays 3 to 2.
 Example: the news of the result of (a player with hand ["K♠", "9♥"] and bet 10 and chips 100) against ["K♣", "8♦"]
          → "You win."
 ------------------------------------------------------------------------------------------------------------------
 def the result of PLAYER against DEALER
-    Mine is the total of (the hand of PLAYER).
+    Mine is the total of the hand of PLAYER.
     Theirs is the total of DEALER.
     A result with news "Both have blackjack: your bet comes back." and odds 0
-    when both (PLAYER has a blackjack) and (DEALER is a blackjack);
+    when both PLAYER has a blackjack and DEALER is a blackjack;
     a result with news "Blackjack! It pays 3 to 2." and odds 1.5 when PLAYER has a blackjack;
     a result with news "The dealer has blackjack." and odds -1 when DEALER is a blackjack;
-    a result with news "You went over 21." and odds -1 when (the hand of PLAYER) is bust;
+    a result with news "You went over 21." and odds -1 when the hand of PLAYER is bust;
     a result with news "The dealer went over 21: you win." and odds 1 when DEALER is bust;
     a result with news "You win." and odds 1 when mine > theirs;
     a result with news "The dealer wins." and odds -1 when mine < theirs;
@@ -129,7 +130,7 @@ def the result of PLAYER against DEALER
 What the player leaves with, CHIPS, in the color of what they won or lost since they came with START.
 -----------------------------------------------------------------------------------------------------
 def leave with CHIPS after START
-    If CHIPS > 0: say ("You leave with " CHIPS " chips.") colored by (CHIPS - START).
+    If CHIPS > 0: say "You leave with {CHIPS} chips." colored by (CHIPS - START).
     Otherwise: say "You have no chips left." colored by -1.
 
 resources

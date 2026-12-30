@@ -22,7 +22,7 @@ css home style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the home part
-    Part is home view with "{style}" replaced by home style.
+    Part is home view with "{{style}}" replaced by home style.
     Part.
 
 its data
@@ -36,7 +36,7 @@ def the visit data
     Visits is visits + 1.
     Data is a new table.
     Put visits in data at "visits".
-    Put (the time) in data at "time".
+    Put the time in data at "time".
     Put today in data at "today".
     Data.
 

@@ -29,7 +29,7 @@ css bmi style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the bmi part
-    Bmi view with "{style}" replaced by bmi style.
+    Bmi view with "{{style}}" replaced by bmi style.
 
 its data
 --------
@@ -41,8 +41,8 @@ def the bmi data for ADDRESS
     Weight is "weight" asked in ADDRESS.
     Height is "height" asked in ADDRESS.
     Wrong is a refusal with error "Write a weight and a height as numbers over 0.".
-    Wrong when not (both weight is a number and height is a number);
-    wrong when not (both weight between 1 and 1000 and height between 0.3 and 300);
+    Wrong when not both weight is a number and height is a number;
+    wrong when not both weight between 1 and 1000 and height between 0.3 and 300;
     otherwise the result for weight and height.
 
 What the BMI view is given to show.
@@ -53,7 +53,7 @@ The part of the page that says the BMI for a weight in kg and a height in m or c
 ----------------------------------------------------------------------------------
 def the result for WEIGHT and HEIGHT
     Bmi is the bmi of WEIGHT and HEIGHT.
-    An answer with bmi and verdict (the verdict for bmi).
+    An answer with bmi and verdict the verdict for bmi.
 
 resources
     lib/grammar

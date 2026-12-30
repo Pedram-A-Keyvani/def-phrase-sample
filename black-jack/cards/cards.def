@@ -37,14 +37,14 @@ Too few cards for another round: under 15.
 def DECK is running low
     The count of DECK < 15.
     Proofs:
-    (the count of DECK) is at least 15 when not (DECK is running low).
+    The count of DECK is at least 15 when not DECK is running low.
 
 The rank of CARD: the card without its suit.
 Example: the rank of "10♥"
          → "10"
 --------------------------------------------
 def the rank of CARD
-    The part of CARD from 1 to ((the length of CARD) - 1).
+    The part of CARD from 1 to (the length of CARD - 1).
     Proofs:
     The result is a text.
 
@@ -66,7 +66,7 @@ Example: the total of ["A♠", "9♥", "5♦"]
 ---------------------------------------------------------------------------------------
 def the total of HAND
     Total is the sum of the value of each card in HAND.
-    Aces is the count of (each card in HAND that is an ace).
+    Aces is the count of found, where found is each card in HAND that is an ace.
     Repeat while both total > 21 and aces > 0:
         Total goes down by 10. Aces go down by 1.
     Total.
@@ -76,19 +76,19 @@ def the total of HAND
 An ace, of any suit.
 --------------------
 def CARD is an ace
-    (the rank of CARD) = "A".
+    The rank of CARD = "A".
 
 21 with the first two cards.
 ----------------------------
 def HAND is a blackjack
-    Both (the count of HAND) = 2 and (the total of HAND) = 21.
+    Both the count of HAND = 2 and the total of HAND = 21.
     Proofs:
-    (the count of HAND) = 2 when the result.
+    The count of HAND = 2 when the result.
 
 Over 21.
 --------
 def HAND is bust
-    (the total of HAND) > 21.
+    The total of HAND > 21.
 
 The cards of HAND, as they are shown: face up, and what they count for.
 Example: the cards of ["A♠", "K♥"]
@@ -96,7 +96,7 @@ Example: the cards of ["A♠", "K♥"]
 -----------------------------------------------------------------------
 def the cards of HAND
     Faces is the face of each card in HAND.
-    (faces joined with " ") " (" (the total of HAND) ")".
+    "{shown} ({the total of HAND})", where shown is faces joined with " ".
     Proofs:
     The result is a text.
 
@@ -105,7 +105,7 @@ Example: what ["A♠", "K♥"] lets you see
          → "A♠ ??", each card drawn as a card
 -------------------------------------------------------------------------------------
 def what HAND lets you see
-    (the face of (the first item of HAND)) " " a card face down.
+    "{the face of the first item of HAND} {a card face down}".
 
 CARD face up, as a white card: hearts and diamonds in red, spades and clubs in black. With the
 environment variable NO_COLOR set, the card as it is.
@@ -114,8 +114,8 @@ Example: the face of "Q♥"
 ----------------------------------------------------------------------------------------------
 def the face of CARD
     CARD when colors are off;
-    (" " CARD " ") in red on white when either (CARD ends with "♥") or (CARD ends with "♦");
-    otherwise (" " CARD " ") in black on white.
+    " {CARD} " in red on white when either CARD ends with "♥" or CARD ends with "♦";
+    otherwise " {CARD} " in black on white.
 
 A card face down: its blue back.
 --------------------------------
@@ -155,7 +155,7 @@ Example: "You win." in green
 --------------------------------------------------------
 def TEXT in COLOR
         COLOR is taken as written.
-    TEXT with the codes (the color code of COLOR).
+    TEXT with the codes the color code of COLOR.
 
 TEXT in bold in the color COLOR, on BACKGROUND.
 Example: " Q♥ " in red on white
@@ -164,7 +164,7 @@ Example: " Q♥ " in red on white
 def TEXT in COLOR on BACKGROUND
         COLOR is taken as written.
         BACKGROUND is taken as written.
-    TEXT with the codes ((the color code of COLOR) ";" (the background code of BACKGROUND)).
+    TEXT with the codes "{the color code of COLOR};{the background code of BACKGROUND}".
 
 TEXT in bold, with the codes CODES of the terminal, like "31;107".
 ------------------------------------------------------------------
@@ -177,7 +177,7 @@ def TEXT with the codes CODES
 Whether colors are turned off, as the environment variable NO_COLOR asks.
 -------------------------------------------------------------------------
 def colors are off
-    (the environment "NO_COLOR") is not nothing.
+    The environment "NO_COLOR" is not nothing.
 
 resources
     lib/grammar

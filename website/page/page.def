@@ -235,10 +235,10 @@ def the whole page
     Views is "".
     For each part in [the home part, the hello part, the bmi part, the missing part]:
         Views is views "<template>" part "</template>".
-    Page is site page with "{style}" replaced by site style.
-    Page is page with "{nav}" replaced by the nav part.
-    Page is page with "{script}" replaced by web script.
-    Page with "{views}" replaced by views.
+    Page is site page with "{{style}}" replaced by site style.
+    Page is page with "{{nav}}" replaced by the nav part.
+    Page is page with "{{script}}" replaced by web script.
+    Page with "{{views}}" replaced by views.
 
 resources
     lib/grammar

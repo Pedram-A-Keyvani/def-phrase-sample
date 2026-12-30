@@ -7,7 +7,7 @@ Example: 3 divides 12
 ----------------------------------------------------
 def DIVISOR divides N
         DIVISOR > 0.
-    (N ÷ DIVISOR) is a whole number.
+    N ÷ DIVISOR is a whole number.
 
 True if N is a prime number: a whole number above 1 that only 1 and itself divide.
 Example: 13 is prime
@@ -22,14 +22,14 @@ def N is prime
     True.
     Proofs:
     Divisor > 0.
-    Not (N is prime) when N < 2.
+    Not N is prime when N < 2.
 
 How many prime numbers there are from 2 up to LIMIT.
 Example: primes up to 10
          → 4
 ----------------------------------------------------
 def primes up to LIMIT
-    The count of (each n in numbers from 2 to LIMIT that is prime).
+    The count of primes, where primes is each n in numbers from 2 to LIMIT that is prime.
     Proofs:
     The result is at least 0.
 
@@ -38,7 +38,7 @@ Example: 10 has more than 3 primes
          → True
 -------------------------------------------------------------------
 def LIMIT has more than COUNT primes
-    (primes up to LIMIT) > COUNT.
+    Primes up to LIMIT > COUNT.
 
 resources
     lib/grammar

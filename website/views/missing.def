@@ -24,7 +24,7 @@ css missing style
 The view with its style and script written into it.
 ---------------------------------------------------
 def the missing part
-    Part is missing view with "{style}" replaced by missing style.
+    Part is missing view with "{{style}}" replaced by missing style.
     Part.
 
 resources

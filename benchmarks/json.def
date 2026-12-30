@@ -10,8 +10,8 @@ def encode TEXT
         Row is a new table.
         Put word in row at "word".
         Add row to rows.
-    Say the length of (rows as json).
-    Say the length of (TEXT as json).
+    Say the length of rows as json.
+    Say the length of TEXT as json.
 
 Give data.
 Encode data.

@@ -12,17 +12,17 @@ Cards are drawn in color: set NO_COLOR (`NO_COLOR=1 def-phrase run black-jack`) 
 Buy-in is always 100. Dealer-limit is always 17.
 
 Chips is buy-in. Deck is a new deck.
-Say "Blackjack. You have " chips " chips.".
+Say "Blackjack. You have {chips} chips.".
 
 Bet is a bet out of chips. Until it equals 0:
     Deck is a new deck when deck is running low.
-    Player is a player with hand (two cards from deck) and bet and chips.
+    Hand is two cards from deck. Player is a player with hand and bet and chips.
     Dealer is two cards from deck.
 
     Say "". Say "Dealer: " what dealer lets you see.
-    Say "You: " the cards of (the hand of player).
+    Say "You: " the cards of the hand of player.
 
-    If either (player has a blackjack) or (dealer is a blackjack):
+    If either player has a blackjack or dealer is a blackjack:
         Say "Dealer: " the cards of dealer.
     Otherwise:
         Play player from deck. Player is still in the game?
@@ -32,7 +32,7 @@ Bet is a bet out of chips. Until it equals 0:
 
     Result is the result of player against dealer. Announce result.
     Chips go up by (the bet of player * the odds of result, rounded).
-    Say "You have " chips " chips.".
+    Say "You have {chips} chips.".
 
 Leave with chips after buy-in.
 

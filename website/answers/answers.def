@@ -8,27 +8,27 @@ A site has page and views.
 The site whose one page is PAGE.
 --------------------------------
 def the site of PAGE
-    A site with page PAGE and views (the paths of PAGE).
+    A site with page PAGE and views the paths of PAGE.
 
 Answers one request, by the first rule that fits it: an address under /api/ gets its data, any
 other the page of SITE, which shows the view for the address.
 ----------------------------------------------------------------------------------------------
 def answer ADDRESS from SITE
-    Path is the first item of (ADDRESS split by "?").
+    Path is the first item of ADDRESS split by "?".
     Give data at path for ADDRESS when path starts with "/api/";
-    respond "404 Not Found" with (the page of SITE) typed "text/html; charset=utf-8"
-    when (the views of SITE) does not contain (the view path of path);
-    otherwise respond "200 OK" with (the page of SITE) typed "text/html; charset=utf-8".
+    respond "404 Not Found" with the page of SITE typed "text/html; charset=utf-8"
+    when the views of SITE does not contain the view path of path;
+    otherwise respond "200 OK" with the page of SITE typed "text/html; charset=utf-8".
 
 Answers with the data of an address PATH under /api/, as JSON.
 --------------------------------------------------------------
 def give data at PATH for ADDRESS
     If we have PATH:
         Data is the data at PATH for ADDRESS.
-        Respond "400 Bad Request" with (data as json) typed "application/json"
+        Respond "400 Bad Request" with data as json typed "application/json"
         when data has "error";
-        otherwise respond "200 OK" with (data as json) typed "application/json".
-    Otherwise: respond "404 Not Found" with (nothing at PATH) typed "application/json".
+        otherwise respond "200 OK" with data as json typed "application/json".
+    Otherwise: respond "404 Not Found" with nothing at PATH typed "application/json".
 
 What each address under /api/ gives.
 ------------------------------------
@@ -48,7 +48,7 @@ def we have PATH
 What an address under /api/ with no data says, as JSON.
 -------------------------------------------------------
 def nothing at PATH
-    Refusal is a refusal with error ("There is nothing at " PATH ".").
+    Refusal is a refusal with error "There is nothing at {PATH}.".
     Refusal as json.
     Proofs:
     The result is a text.
@@ -64,7 +64,7 @@ def the paths of PAGE
     For each piece in pieces:
         End is the place of a quotation mark in piece.
         Path is the part of piece from 1 to (end - 1).
-        Both (both end > 1 and not (piece = the first item of pieces)) and not (path = "*")?
+        Both both end > 1 and not piece = the first item of pieces and not path = "*"?
             Add path to paths.
     Paths.
 
@@ -74,8 +74,8 @@ Example: the view path of "/hello/"
 --------------------------------------------------------------------------------
 def the view path of PATH
     Path is PATH.
-    Repeat while both (path ends with "/") and ((the length of path) > 1):
-        Path is the part of path from 1 to ((the length of path) - 1).
+    Repeat while both path ends with "/" and the length of path > 1:
+        Path is the part of path from 1 to (the length of path - 1).
     Path.
 
 resources
