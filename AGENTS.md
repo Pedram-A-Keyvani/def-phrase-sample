@@ -44,7 +44,7 @@ compiler tell you what is wrong.**
 - **Put sentences that belong together on one line or in one paragraph**, with an empty line between paragraphs.
 - **End the file with its `resources`**, `lib/grammar` always among them. A file does not get those of the files it uses.
 - **Keep `def` out of the story.** Words go in chapters, a folder for each subject, each with a comment and an `Example:` over it.
-- **Use brackets where you are not sure** how a sentence is grouped.
+- **Brackets are for formulas only.** Elsewhere name a part, `..., where part is ...`, or close it with a comma. A text holds values: `"You have {chips} chips."`.
 - **Keep names apart from the words of phrases.**
 
 ## 4. Run, a few sentences at a time
@@ -58,8 +58,8 @@ One sentence that does not read stops the whole file. `def-phrase problems FILE`
 | `cannot read this sentence without the resource `NAME from FILE`` | a name another file shares: add `NAME from FILE` under `resources` |
 | `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the sentence as the phrases would write it (tried to read there first, or with the resource it needs): take it if it means what you meant, or look for another with `def-phrase find` |
 | the same, with no suggestion | a name may be unset, or the phrase is not written the way any word is: `def-phrase find` the idea in other words |
-| `does not take a whole number`, with `read as: ...` | the sentence was grouped another way than you meant: add parentheses where `read as` is wrong |
-| `this sentence reads two ways: ..., and ...` | it shows both readings: write parentheses (or a comma) for the one you meant |
+| `does not take a whole number`, with `read as: ...` | the sentence was grouped another way than you meant: say the part that `read as` has wrong by a name, `..., where part is ...` |
+| `this sentence reads two ways: ..., and ...` | it shows both readings: name a part after `where`, or close one with a comma, for the one you meant |
 | `two words read this equally well: FILE:LINE and FILE:LINE` | two libraries define the same phrase: leave one resource out, or give the file its own word |
 
 When a phrase fails, `find` the idea before you try another spelling.

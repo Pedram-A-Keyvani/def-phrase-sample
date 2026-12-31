@@ -43,7 +43,7 @@ Greets you, and says how long your name is.
 Ask for name. Say "Hello " name.
 
 Size is the length of name.
-Say "Your name has " size " letters.".
+Say "Your name has {size} letters.".
 
 resources
     lib/grammar
@@ -154,7 +154,14 @@ Say the odds of each horse in horses.
 Say the count of horses.
 ```
 
-To do something for each, use `for each horse in horses`. A list is copied when a name is set to it: changing one does not change
+To take only some, say which after `that`, `who` or `whose`:
+
+```
+Say each n in numbers from 1 to 9 that is more than 6 and that is less than 9.
+Say the odds of each horse in horses whose odds is more than 5.
+```
+
+To do something for each, use `for each horse in horses`, with `that` and the others too. A list is copied when a name is set to it: changing one does not change
 the other.
 
 ## 7. When it does not work
@@ -278,9 +285,9 @@ Another file takes such a name under its `resources`, with `total from counter`,
 
 The compiler never guesses. A sentence that can be read two ways is an error that shows both. Say which one you mean:
 
-- **with brackets:** `twice (3 + 1)`
+- **with a name** for a part: `Say 2 pounds rest, where rest is x pence.`
 - **with a comma:** `total / 3, rounded to 1 place`
-- **with a name** for a part, in a sentence before
+- **with brackets,** in a formula: `twice (3 + 1)`
 
 `def-phrase read FILE` shows how each sentence was read. The card has [the rules](CARD.md#how-a-sentence-is-grouped) and
 [the traps](CARD.md#traps).
@@ -397,7 +404,7 @@ Say 2 pounds 3 pence.
 
 It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
 But that is 203 pence, over the limit, so only `2 pounds (3 pence)` is left. The compiler still asks about `2 pounds x pence`, as it
-cannot know `x` yet: write `2 pounds (x pence)`. A limit may be said in any words, `REST is at most 99` too.
+cannot know `x` yet: write `2 pounds rest, where rest is x pence`. A limit may be said in any words, `REST is at most 99` too.
 
 **`for each NAME in [...]`** — makes one word for each:
 

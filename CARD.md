@@ -86,7 +86,15 @@ A sentence may start with a capital: `Say` is `say`.
 | `a size with width and height 2` | the same, where `width` is a name you set: a value with the name of the word before it is said once |
 | `the width of SIZE` | a part of it, to read or to set |
 | `the width of each size in sizes` | a list: what is said of each |
-| `each size in sizes that is large` | those it is true of |
+| `each size in sizes that is large` | those it is true of; `who` for people; more after `and that`, `or that` |
+| `each size in sizes whose width > 3` | those a part of which is so |
+
+| Said after it | |
+|---|---|
+| `SENTENCE, where NAME is VALUE` | what a name in it is: `Say half, where half is total / 2.` |
+| `STEP while QUESTION` | does the step again, as long as that is so |
+| `whether QUESTION` | the yes or no itself: `Low is whether chips < 10.` |
+| `"You have {chips} chips."` | a text with values in it (`lib/joined`); `{{` is the sign itself |
 
 | Trouble | |
 |---|---|
@@ -124,9 +132,11 @@ Words say nothing about grouping: a sentence is read the one way where every wor
 | signs join whole phrases: `* /` before `+ -`, from the left | `the count of names + 1` is `(the count of names) + 1`; `a + b * c` is `a + (b * c)` |
 | a phrase that starts with a word takes all that follows | `say "x: " x` is `say ("x: " x)`; `half of n squared` is `half of (n squared)` |
 | one with places at both ends reads from the left | `a minus b plus c` is `(a minus b) plus c` |
+| it ends at the nearest name when nothing else reads | `the hand of player is bust` is `(the hand of player) is bust` |
 | a comma closes all before it, as far as it can | `w / h squared, rounded to 1 place` is `(w / (h squared)), rounded to 1 place` |
 
-A sentence that still reads two ways is an error showing both. Parentheses group it any other way.
+A sentence that still reads two ways is an error showing both: name a part after `where`, or close it with a comma. **Brackets are for
+formulas**, `2 * (a + b)`; elsewhere they are an error that shows how to say it.
 `def-phrase read FILE` shows how each was grouped, and an error about a word given the wrong kind of value shows it too:
 
 ```
@@ -145,7 +155,7 @@ shop.def, line 6: `the count of ITEMS` does not take a whole number
 - **Rules end the word only as its last sentence.** Before that, write `Finish with "A" when n < 10.`
 - **What is under `if`, `for each` or `repeat` is done, and gives nothing.** A word that chooses its value says rules, or
   `5 if n > 1 otherwise 6.`
-- **`each` may stop in two places.** Put brackets around what is said of each: `the count of (each card in HAND that is an ace)`.
+- **`each` may stop in two places.** Name what is said of each: `the count of aces, where aces is each card in HAND that is an ace`.
 - **`is between` includes both ends.**
 - **Two files with the same phrase** stop the sentence: [choose one](GUIDE.md#11-when-a-sentence-is-not-clear).
 
