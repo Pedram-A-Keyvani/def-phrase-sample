@@ -49,7 +49,7 @@ It says `bust`.
 | `?` or `:` | what comes after belongs to it: one sentence beside it, or those indented under it |
 | `;` | or else, between rules |
 
-A sentence may start with a capital: `Say` is `say`.
+A sentence may start with a capital: `Say` is `say`, and `Def` is `def`.
 
 ## What they say
 
