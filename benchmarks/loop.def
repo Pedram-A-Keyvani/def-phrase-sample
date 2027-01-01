@@ -1,6 +1,9 @@
 A loop up to the size you give, that adds and takes away as it goes.
 ====================================================================
 
+Give size.
+Say walk to size.
+
 A total that each number from 1 to LAST is taken from, or added to with 7 when it is not smaller.
 -------------------------------------------------------------------------------------------------
 def walk to LAST
@@ -8,9 +11,6 @@ def walk to LAST
     For each n in numbers from 1 to LAST:
         Total is total - n if total > n otherwise total + n + 7.
     Total.
-
-Give size.
-Say walk to size.
 
 resources
     lib/grammar

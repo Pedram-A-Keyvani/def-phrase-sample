@@ -1,6 +1,9 @@
 Splitting and replacing in a long text: give it words joined by ", ".
 =====================================================================
 
+Give data.
+Churn data.
+
 Says how many parts the commas of TEXT make, and how long it is with "; " for each comma.
 -----------------------------------------------------------------------------------------
 def churn TEXT
@@ -8,9 +11,6 @@ def churn TEXT
     Swapped is TEXT with "," replaced by "; ".
     Say the count of parts.
     Say the length of swapped.
-
-Give data.
-Churn data.
 
 resources
     lib/grammar

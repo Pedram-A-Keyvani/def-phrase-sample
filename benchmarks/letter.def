@@ -1,6 +1,9 @@
 Letters of many words, one by one: give it words joined by spaces.
 ==================================================================
 
+Give data.
+Scan data.
+
 Says the codes of the second letters of the words of TEXT, added to the lengths of the words.
 ---------------------------------------------------------------------------------------------
 def scan TEXT
@@ -9,9 +12,6 @@ def scan TEXT
         Found is found + the code of letter 2 of word.
         Found is found + the length of word trimmed.
     Say found.
-
-Give data.
-Scan data.
 
 resources
     lib/grammar

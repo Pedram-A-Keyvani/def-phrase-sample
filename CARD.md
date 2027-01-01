@@ -8,6 +8,9 @@ def-phrase on one page. [The guide](GUIDE.md) teaches it step by step.
 A hand of cards, and what it is worth.
 ======================================
 
+Hand is [10, 9, 5].
+Say what hand is worth.
+
 The total of the cards in HAND.
 Example: the total of [10, 9]
          → 19
@@ -22,9 +25,6 @@ def what HAND is worth
     "twenty-one" when the total of HAND = 21;
     otherwise the total of HAND.
 
-Hand is [10, 9, 5].
-Say what hand is worth.
-
 resources
     lib/grammar
     lib/forms
@@ -35,6 +35,7 @@ resources
 
 It says `bust`.
 
+- **It starts at the top:** what happens comes first, and its words under it.
 - **A comment** has `---` under it, or `===` under what the file is, and an empty line over it.
 - **Places are in CAPITALS**, names in lower case: `HAND` is what the word was given, `hand` is a name.
 - **A word gives** the value of its last sentence.
@@ -105,14 +106,14 @@ A sentence may start with a capital: `Say` is `say`, and `Def` is `def`.
 ## Needs and proofs
 
 ```
+Say the share of 50 for 4.
+
 def the share of BILL for PEOPLE
         BILL is at least 0.
         PEOPLE is at least 1.
     BILL ÷ PEOPLE.
     Proofs:
     The result is at least 0.
-
-Say the share of 50 for 4.
 ```
 
 | Where | Says |

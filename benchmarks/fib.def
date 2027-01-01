@@ -1,6 +1,9 @@
 Says the Fibonacci number of the size you give, worked out the slow way, to measure how fast a word calls itself.
 =================================================================================================================
 
+Give size.
+Say fibonacci size.
+
 The Fibonacci number at place N: the two before it, added together. The places have names of their own as this
 runs faster than `fibonacci (N - 1) + fibonacci (N - 2)`.
 Example: fibonacci 10
@@ -10,9 +13,6 @@ def fibonacci N
     One-before is N - 1.
     Two-before is N - 2.
     N if N < 2 otherwise fibonacci one-before + fibonacci two-before.
-
-Give size.
-Say fibonacci size.
 
 resources
     lib/grammar

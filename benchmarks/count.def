@@ -1,6 +1,9 @@
 Counting words in a table: give it words joined by spaces.
 ==========================================================
 
+Give data.
+Tally data.
+
 Counts WORD once more in COUNTS, a table of how often each word came.
 ---------------------------------------------------------------------
 def seen WORD in COUNTS
@@ -17,9 +20,6 @@ def tally TEXT
     Say the count of the names of counts.
     Say counts at "w7".
     Say counts at "w500".
-
-Give data.
-Tally data.
 
 resources
     lib/grammar

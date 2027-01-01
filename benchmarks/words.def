@@ -1,6 +1,9 @@
 The words of a long text, and how long they are: give it words joined by spaces.
 ================================================================================
 
+Give data.
+Measure data.
+
 Says how many words TEXT has, and how many letters they have together.
 ----------------------------------------------------------------------
 def measure TEXT
@@ -10,9 +13,6 @@ def measure TEXT
         Letters is letters + the length of word.
     Say the count of found.
     Say letters.
-
-Give data.
-Measure data.
 
 resources
     lib/grammar

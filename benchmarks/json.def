@@ -2,6 +2,9 @@ Writing JSON: a list of one-word tables, and the whole text as one JSON text.
 Give it a text of words, some with quotes, backslashes, tabs or letters past ASCII.
 ===================================================================================
 
+Give data.
+Encode data.
+
 Says how long the words of TEXT are as JSON, a table for each, and TEXT itself as JSON.
 ---------------------------------------------------------------------------------------
 def encode TEXT
@@ -12,9 +15,6 @@ def encode TEXT
         Add row to rows.
     Say the length of rows as json.
     Say the length of TEXT as json.
-
-Give data.
-Encode data.
 
 resources
     lib/grammar

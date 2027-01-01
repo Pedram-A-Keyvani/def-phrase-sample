@@ -104,6 +104,9 @@ Ask for answer. Until it equals "yes": say "Please say yes.".
 A word is a phrase with a body. What it is given is in CAPITALS:
 
 ```
+Say the area of 3 by 4.
+Say the grade for 72.
+
 The area of a rectangle.
 Example: the area of 3 by 4
          → 12
@@ -116,9 +119,6 @@ def the area of WIDTH by HEIGHT
 def the grade for SCORE
     "pass" when SCORE ≥ 50;
     otherwise "fail".
-
-Say the area of 3 by 4.
-Say the grade for 72.
 ```
 
 - **Its value** is that of its last sentence.
@@ -169,13 +169,13 @@ the other.
 The next sentence tells it (`lib/errors`):
 
 ```
+Say the share for 0. It did not work? Say "No pizza: " the reason.
+
 The whole slices each of PEOPLE gets.
 -------------------------------------
 def the share for PEOPLE
     No PEOPLE? Give up because "nobody came".
     ⌊8 ÷ PEOPLE⌋.
-
-Say the share for 0. It did not work? Say "No pizza: " the reason.
 ```
 
 - **`it did not work?`** asks about the sentence before it, with all that is under that one.
@@ -188,6 +188,9 @@ Say the share for 0. It did not work? Say "No pizza: " the reason.
 An example shows that a word is right once. A proof shows it for every value, before the program runs:
 
 ```
+Ask for people. Until it is at least 1: say "Somebody has to pay.".
+Say the share of 50 for people.
+
 What each of PEOPLE pays of BILL.
 Example: the share of 50 for 4
          → 12.5
@@ -198,9 +201,6 @@ def the share of BILL for PEOPLE
     BILL ÷ PEOPLE.
     Proofs:
     The result is at least 0.
-
-Ask for people. Until it is at least 1: say "Somebody has to pay.".
-Say the share of 50 for people.
 ```
 
 - **A need** goes over the body, further in than it: `PEOPLE is at least 1`. Whoever uses the word shows it first, here with
@@ -216,6 +216,8 @@ the program's lines
 Proofs make a chain: a word rests on what the words in it prove. The tip here rests on `the share`:
 
 ```
+Say the tip of each of 4 on 80.
+
 def the share of BILL for PEOPLE
         BILL is at least 0.
         PEOPLE is at least 1.
@@ -229,8 +231,6 @@ def the tip of each of PEOPLE on BILL
     otherwise the share of (BILL ÷ 10) for PEOPLE.
     Proofs:
     The result is at least 0.
-
-Say the tip of each of 4 on 80.
 ```
 
 - **Any phrase** may stand under `Proofs:`, once it has proven something of itself.
@@ -270,11 +270,11 @@ A name set in a word is that word's own. Two sentences make one for all the word
 Buy-in is always 100.
 Shared total is 0.
 
-def bet AMOUNT
-    Total is total + AMOUNT.
-
 Bet buy-in. Bet 20.
 Say total.
+
+def bet AMOUNT
+    Total is total + AMOUNT.
 ```
 
 - **`is always`** names a value that never changes: a number, a text or a truth.
@@ -343,44 +343,44 @@ A flag is a short sentence about the def or one of its places. These are the one
 **`HTML is a word`** — a word in capitals is a place, unless you say that it is a word of the phrase:
 
 ```
+Say "hello" as HTML.
+
 def VALUE as HTML
         HTML is a word.
     "<p>" VALUE "</p>".
-
-Say "hello" as HTML.
 ```
 
 **`NAME is set`** — the word sets the name it is given, to what the word gives:
 
 ```
+Keep twice 5 as size.
+Say size.
+
 def keep twice VALUE as NAME
         NAME is set.
     2 × VALUE.
-
-Keep twice 5 as size.
-Say size.
 ```
 
 **`ITEM is changed`** — the word changes a name that has a value:
 
 ```
-def double ITEM
-        ITEM is changed.
-    ITEM is 2 × ITEM.
-
 Size is 5.
 Double size.
 Say size.
+
+def double ITEM
+        ITEM is changed.
+    ITEM is 2 × ITEM.
 ```
 
 **`ITEM is taken as written`** — the place takes the word that is written there, as a text, and not the value of that name:
 
 ```
+Say "a door" painted green.
+
 def TEXT painted COLOR
         COLOR is taken as written.
     TEXT " in " COLOR.
-
-Say "a door" painted green.
 ```
 
 It says `a door in green`, though no `green` was set.
@@ -390,6 +390,9 @@ It says `a door in green`, though no `green` was set.
 **`REST is less than 100`** — a need. For a number it is a limit too, which tells the compiler how to read a sentence:
 
 ```
+Say 2 pounds.
+Say 2 pounds 3 pence.
+
 def AMOUNT pounds REST
         REST is 0 when left out.
         REST is less than 100.
@@ -398,9 +401,6 @@ def AMOUNT pounds REST
 def AMOUNT pence
         AMOUNT is less than 100.
     AMOUNT.
-
-Say 2 pounds.
-Say 2 pounds 3 pence.
 ```
 
 It says `200`, then `203`. Without the limits, `2 pounds 3 pence` could also be `(2 pounds 3) pence`, and the compiler would ask which.
@@ -410,12 +410,12 @@ cannot know `x` yet: write `2 pounds rest, where rest is x pence`. A limit may b
 **`for each NAME in [...]`** — makes one word for each:
 
 ```
+Say 5 km in meters.
+Say 20 cm in meters.
+
 def AMOUNT UNIT in meters
         For each UNIT SIZE in [km 1000, cm 0.01].
     AMOUNT × SIZE.
-
-Say 5 km in meters.
-Say 20 cm in meters.
 ```
 
 **`only in this chapter`** — a step of the chapter's other words, which no one else can say or find.

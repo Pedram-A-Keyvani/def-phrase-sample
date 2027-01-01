@@ -54,6 +54,7 @@ One sentence that does not read stops the whole file. `def-phrase problems FILE`
 | The error says | Do |
 |---|---|
 | `this sentence has no end` | put a `.` after it, or a `:` when something belongs to it |
+| `a program starts at the top of its file, and its words come under it` | put the sentence above the first `def` |
 | `cannot read this sentence without the resource `lib/lists`` | add `lib/lists` under `resources` |
 | `cannot read this sentence without the resource `NAME from FILE`` | a name another file shares: add `NAME from FILE` under `resources` |
 | `no word fits it, or it uses a name that is never set`, then `did you mean ...` | it lists the sentence as the phrases would write it (tried to read there first, or with the resource it needs): take it if it means what you meant, or look for another with `def-phrase find` |

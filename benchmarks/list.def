@@ -1,6 +1,9 @@
 A list of the numbers up to the size you give, and its count, sum and largest.
 ==============================================================================
 
+Give size.
+Build list to size.
+
 Makes a list of the numbers from 1 to LAST, and says its count, its sum and its largest.
 ----------------------------------------------------------------------------------------
 def build list to LAST
@@ -10,9 +13,6 @@ def build list to LAST
     Say the count of items.
     Say the sum of items.
     Say the largest of items.
-
-Give size.
-Build list to size.
 
 resources
     lib/grammar
