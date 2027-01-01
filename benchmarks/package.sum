@@ -3,7 +3,7 @@ github.com/Pedram-A-Keyvani/def-phrase-lib console/v0.7.0 c6bd0c186748264db7f49f
 github.com/Pedram-A-Keyvani/def-phrase-lib errors/v0.7.0 7f11174e651f052b0e52e5bf3c998ff603afaca5
 github.com/Pedram-A-Keyvani/def-phrase-lib formats/v0.8.0 7bdecd02236a7f0e7f89d732dce05c6a9aecbfd1
 github.com/Pedram-A-Keyvani/def-phrase-lib forms/v0.8.0 a58792b3a0a5c267570ee1d618759976b152ba95
-github.com/Pedram-A-Keyvani/def-phrase-lib grammar/v0.11.0 e7862cac13d955a611b44cd721d3182cbafa201e
+github.com/Pedram-A-Keyvani/def-phrase-lib grammar/v0.12.0 54d03715af1e87bbed83afdfe6ae8aa4c417b12b
 github.com/Pedram-A-Keyvani/def-phrase-lib joined/v0.6.0 375118d707624a1bd8cc10c6b0584486c2cd38e1
 github.com/Pedram-A-Keyvani/def-phrase-lib kinds/v0.10.0 23c6abf75b1463a1720d89f50dfd3673ecc17360
 github.com/Pedram-A-Keyvani/def-phrase-lib lists/v0.10.0 42dbce6c6cc32770802d8e3b22f2d96e27d07bfb

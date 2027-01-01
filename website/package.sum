@@ -4,7 +4,7 @@ github.com/Pedram-A-Keyvani/def-phrase-lib errors/v0.7.0 7f11174e651f052b0e52e5b
 github.com/Pedram-A-Keyvani/def-phrase-lib formats/v0.8.0 7bdecd02236a7f0e7f89d732dce05c6a9aecbfd1
 github.com/Pedram-A-Keyvani/def-phrase-lib forms/v0.8.0 a58792b3a0a5c267570ee1d618759976b152ba95
 github.com/Pedram-A-Keyvani/def-phrase-lib formulas/v0.8.0 f55aa169723c11bee66e441f0235119299fb3110
-github.com/Pedram-A-Keyvani/def-phrase-lib grammar/v0.11.0 e7862cac13d955a611b44cd721d3182cbafa201e
+github.com/Pedram-A-Keyvani/def-phrase-lib grammar/v0.12.0 54d03715af1e87bbed83afdfe6ae8aa4c417b12b
 github.com/Pedram-A-Keyvani/def-phrase-lib joined/v0.6.0 375118d707624a1bd8cc10c6b0584486c2cd38e1
 github.com/Pedram-A-Keyvani/def-phrase-lib kernel/v0.7.0 b321b9b312dd485d9503594413166630244f8c74
 github.com/Pedram-A-Keyvani/def-phrase-lib kinds/v0.10.0 23c6abf75b1463a1720d89f50dfd3673ecc17360
@@ -12,9 +12,9 @@ github.com/Pedram-A-Keyvani/def-phrase-lib lists/v0.10.0 42dbce6c6cc32770802d8e3
 github.com/Pedram-A-Keyvani/def-phrase-lib logic/v0.8.0 b7610e935fb49537176e55c3ee169e9849196a02
 github.com/Pedram-A-Keyvani/def-phrase-lib math/v0.10.0 d239a4c30dd895484937ca75a692ed2cae2d2a81
 github.com/Pedram-A-Keyvani/def-phrase-lib numbers/v0.9.0 b4f141696042a51899080b3e0475f2334d14e3dc
-github.com/Pedram-A-Keyvani/def-phrase-lib system/v0.4.0 04f2a3d40f9a689b761a98955f50fcaafde5bda2
+github.com/Pedram-A-Keyvani/def-phrase-lib system/v0.5.0 16fff494c5f33645109fb8e58b97b1aaa6dc2741
 github.com/Pedram-A-Keyvani/def-phrase-lib tables/v0.8.0 ce7dc5eeeddd12232bd874c3498b797dcdf2e1bf
 github.com/Pedram-A-Keyvani/def-phrase-lib text/v0.10.0 2bb0716d605f35f4f7c88a5ec62fd9e987ab9eb9
-github.com/Pedram-A-Keyvani/def-phrase-lib things/v0.9.0 76398ebfafedbde3cb58e26905c845ac646ccef6
+github.com/Pedram-A-Keyvani/def-phrase-lib things/v0.10.0 5adba0b1497647fa2c4504796d469b2ddaa729f6
 github.com/Pedram-A-Keyvani/def-phrase-lib time/v0.9.0 52eb18ae2e8ac641298875742f410ef55c6d6587
-github.com/Pedram-A-Keyvani/def-phrase-lib web/v0.5.0 060c309531886da1032dc43b55f29c3294a401b9
+github.com/Pedram-A-Keyvani/def-phrase-lib web/v0.6.0 f20455bfe3d9b735991d76d40a60d65a1d677a85
