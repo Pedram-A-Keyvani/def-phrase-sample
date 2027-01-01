@@ -141,6 +141,20 @@ The odds of bo go up by 1.
 Say the name of bo " pays " the odds of bo.
 ```
 
+One with more to say has its parts under it. One that is left out is not there, and a part may be a thing with its own parts under it:
+
+```
+A horse has name, odds and owner.
+An owner has name.
+
+Bo is a horse with:
+    Name is "Bo".
+    Odds is 3.
+    Owner is an owner with:
+        Name is "Ann".
+Say the name of the owner of bo.
+```
+
 A value with the name of its part is said once. When `odds` is a name you set, write `a horse with name "Bo" and odds`, not `odds odds`.
 It is so in every phrase where a place has the name of the word before it.
 

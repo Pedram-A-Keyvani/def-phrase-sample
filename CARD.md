@@ -83,6 +83,7 @@ A sentence may start with a capital: `Say` is `say`, and `Def` is `def`.
 | Things and lists | |
 |---|---|
 | `a size has width and height` | a thing and its parts (`lib/things`) |
+| `NAME is a size with:`, and under it `Width is 3.` | one, its parts under it |
 | `a size with width 3 and height 2` | makes one |
 | `a size with width and height 2` | the same, where `width` is a name you set: a value with the name of the word before it is said once |
 | `the width of SIZE` | a part of it, to read or to set |
