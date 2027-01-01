@@ -169,11 +169,11 @@ the other.
 The next sentence tells it (`lib/errors`):
 
 ```
-The slices each of PEOPLE gets.
--------------------------------
+The whole slices each of PEOPLE gets.
+-------------------------------------
 def the share for PEOPLE
     Give up because "nobody came" when PEOPLE = 0.
-    8 ÷ PEOPLE.
+    ⌊8 ÷ PEOPLE⌋.
 
 Say the share for 0. It did not work? Say "No pizza: " the reason.
 ```
