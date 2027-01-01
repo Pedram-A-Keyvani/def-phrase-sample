@@ -172,14 +172,15 @@ The next sentence tells it (`lib/errors`):
 The whole slices each of PEOPLE gets.
 -------------------------------------
 def the share for PEOPLE
-    Give up because "nobody came" when PEOPLE = 0.
+    No PEOPLE? Give up because "nobody came".
     ⌊8 ÷ PEOPLE⌋.
 
 Say the share for 0. It did not work? Say "No pizza: " the reason.
 ```
 
 - **`it did not work?`** asks about the sentence before it, with all that is under that one.
-- **`give up because MESSAGE`** is how a word says that it cannot go on.
+- **`give up because MESSAGE`** is how a word says that it cannot go on. What makes it give up is asked first, as it happens: `No PEOPLE? Give up because ...`.
+- **`no THINGS`** holds for 0, and for an empty list, table or text (`lib/lists`): `No cards?`
 - With no question, the program stops there and says why. What was done before stays done.
 
 ## 8. Prove a word

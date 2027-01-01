@@ -99,7 +99,8 @@ A sentence may start with a capital: `Say` is `say`, and `Def` is `def`.
 | Trouble | |
 |---|---|
 | `it did not work?` | does what belongs to it when the sentence before could not be done; `the reason` says why |
-| `give up because MESSAGE` | stops, and says so |
+| `QUESTION? Give up because MESSAGE.` | stops, and says so: `No PEOPLE? Give up because "nobody came".` |
+| `no THINGS` | 0, or an empty list, table or text (`lib/lists`) |
 
 ## Needs and proofs
 
