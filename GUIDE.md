@@ -22,7 +22,7 @@ Then: [words in C, and flags](#more-words-in-c-and-flags).
 [Install def-phrase](https://github.com/Pedram-A-Keyvani/def-phrase#install), then:
 
 ```console
-def-phrase new my-app
+def-phrase new my-app from github.com/Pedram-A-Keyvani/def-phrase-lib
 def-phrase run my-app
 ```
 
